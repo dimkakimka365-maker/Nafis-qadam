@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { Play, Sparkles, Volume2, User, Star } from 'lucide-react';
-import { GameType, UserProfile, AgeGroup, getAgeGroup } from '../types';
+import React, { useState, useEffect } from 'react';
+import { Play, User, Users } from 'lucide-react';
+import { GameType, UserProfile } from '../types';
 import { DailyTaskId } from '../utils/dailyTasks';
-import { soundFx, speakUzbek } from '../utils/audio';
+import { soundFx, speakUzbek, setDualArenaQuietSpeech, stopSpeech } from '../utils/audio';
 import { PatternTestView } from './pattern/PatternTestView';
 import { MemoryMatrixGame } from './games/MemoryMatrixGame';
 import { VisualMatrixTestView } from './pattern/VisualMatrixTestView';
@@ -11,7 +11,10 @@ import { OddOneOutGame } from './games/OddOneOutGame';
 import { PictureQuizGame } from './games/PictureQuizGame';
 import { SizeCompareGame } from './games/SizeCompareGame';
 import { CountingGame } from './games/CountingGame';
+import { SortingGame } from './games/SortingGame';
+import { ColoringGame } from './games/ColoringGame';
 import { LetterNumberWritingView } from './writing/LetterNumberWritingView';
+import { TwoPlayerGameArena } from './games/TwoPlayerGameArena';
 
 interface GamesHubProps {
   onEarnStars: (stars: number) => void;
@@ -32,23 +35,43 @@ interface GameCardConfig {
   cardShadowHex: string;
   textShadowHex: string;
   starsReward: number;
+  dualTargetScore: number;
   voiceIntro: string;
-  ageGroups: AgeGroup[];
-  ageTag: string;
 }
 
 const ALL_GAMES: GameCardConfig[] = [
   {
+    id: 'coloring',
+    title: "Rasm Bo'yash",
+    emoji: '🎨',
+    cardBgHex: '#10B981',
+    cardShadowHex: '#059669',
+    textShadowHex: '#064E3B',
+    starsReward: 3,
+    dualTargetScore: 3,
+    voiceIntro: "Rasm bo'yash o'yini! Rangsiz rasmlarni har xil chiroyli ranglarga bo'yaymiz!",
+  },
+  {
+    id: 'sorting',
+    title: 'Saralash',
+    emoji: '🧺',
+    cardBgHex: '#FF6B9D',
+    cardShadowHex: '#C83B6B',
+    textShadowHex: '#7B1136',
+    starsReward: 3,
+    dualTargetScore: 6,
+    voiceIntro: "Saralash o'yini! Har xil narsalarni ajratib, o'z savatchasiga joylaymiz!",
+  },
+  {
     id: 'picture_quiz',
-    title: 'Topishmoqlar & Test',
+    title: 'Topishmoqlar',
     emoji: '🌟',
     cardBgHex: '#54D66E',
     cardShadowHex: '#24A640',
     textShadowHex: '#0F5E22',
     starsReward: 3,
+    dualTargetScore: 8,
     voiceIntro: 'Qiziqarli topishmoqlar! Savollarga javob beramiz!',
-    ageGroups: ['junior', 'middle', 'senior'],
-    ageTag: 'Har bir yoshga mos',
   },
   {
     id: 'odd_one_out',
@@ -58,33 +81,30 @@ const ALL_GAMES: GameCardConfig[] = [
     cardShadowHex: '#16B4CA',
     textShadowHex: '#096976',
     starsReward: 2,
-    voiceIntro: 'Ortiqchasini top! Mos kelmaydigan rasmni ko\'rsat!',
-    ageGroups: ['junior', 'middle'],
-    ageTag: '3-6 yosh uchun a\'lo',
+    dualTargetScore: 8,
+    voiceIntro: "Ortiqchasini top! Mos kelmaydigan rasmni ko'rsat!",
   },
   {
     id: 'memory',
-    title: 'Juftini Top (Xotira)',
+    title: 'Juftini Top',
     emoji: '🃏',
     cardBgHex: '#FFA35C',
     cardShadowHex: '#D97023',
     textShadowHex: '#7A3606',
     starsReward: 2,
+    dualTargetScore: 5,
     voiceIntro: 'Juftini top! Bir xil kartalarni ochamiz!',
-    ageGroups: ['junior', 'middle', 'senior'],
-    ageTag: '2x2, 3x2, 4x2 kartalar',
   },
   {
     id: 'pattern',
-    title: 'Shaklni Yasa (Mozaika)',
+    title: 'Shaklni Yasa',
     emoji: '🎯',
     cardBgHex: '#FFB82E',
     cardShadowHex: '#D18A08',
     textShadowHex: '#784A00',
     starsReward: 3,
+    dualTargetScore: 6,
     voiceIntro: 'Shaklni yasa! Namunaga qarab teramiz!',
-    ageGroups: ['junior', 'middle', 'senior'],
-    ageTag: '2x2 va 3x3 kataklar',
   },
   {
     id: 'memory_matrix',
@@ -94,53 +114,51 @@ const ALL_GAMES: GameCardConfig[] = [
     cardShadowHex: '#1764D1',
     textShadowHex: '#0D3D8A',
     starsReward: 3,
-    voiceIntro: 'Xotira chiroqlari! Yonib o\'chgan kataklarni eslab qol!',
-    ageGroups: ['middle', 'senior'],
-    ageTag: '5+ yosh aqliy mashq',
+    dualTargetScore: 6,
+    voiceIntro: "Xotira chiroqlari! Yonib o'chgan kataklarni eslab qol!",
   },
   {
     id: 'visual_sequence',
-    title: 'Qatorni Top (Mantiq)',
+    title: 'Qatorni Top',
     emoji: '🧩',
     cardBgHex: '#B57CFF',
     cardShadowHex: '#8042D4',
     textShadowHex: '#4C1B8A',
     starsReward: 2,
+    dualTargetScore: 6,
     voiceIntro: 'Qatorni top! Yetishmayotgan rasmni topamiz!',
-    ageGroups: ['middle', 'senior'],
-    ageTag: '5+ yosh matritsa',
   },
   {
     id: 'writing',
-    title: 'Harf & Son Yozish',
+    title: 'Harf & Son',
     emoji: '✍️',
     cardBgHex: '#9784FF',
     cardShadowHex: '#6650D9',
     textShadowHex: '#3A2891',
     starsReward: 3,
-    voiceIntro: 'Harf va sonlarni yozish va o\'qishni o\'rganamiz!',
-    ageGroups: ['junior', 'middle'],
-    ageTag: '4-7 yosh chizish',
+    dualTargetScore: 6,
+    voiceIntro: "Harf va sonlarni yozish va o'qishni o'rganamiz!",
   },
 ];
 
 export const GamesHub: React.FC<GamesHubProps> = ({
   onEarnStars,
-  stars,
   onOpenCertificate,
   userName = 'Bolajon',
   userProfile,
   onTaskProgress,
   onAwardGift,
-  onOpenProfile,
 }) => {
   const [activeGame, setActiveGame] = useState<GameType | null>(null);
+  const [playerMode, setPlayerMode] = useState<1 | 2>(1);
 
-  const childAge = userProfile?.age || 5;
-  const childAgeGroup: AgeGroup = getAgeGroup(childAge);
-
-  // All interactive games
   const displayedGames = ALL_GAMES;
+
+  useEffect(() => {
+    return () => {
+      setDualArenaQuietSpeech(false);
+    };
+  }, []);
 
   const handleGameEarnStars = (amount: number) => {
     onEarnStars(amount);
@@ -150,187 +168,296 @@ export const GamesHub: React.FC<GamesHubProps> = ({
   const handleStartGame = (game: GameCardConfig) => {
     soundFx.playClick();
     setActiveGame(game.id);
-    speakUzbek(game.voiceIntro);
+    if (playerMode === 1) {
+      setDualArenaQuietSpeech(false);
+      speakUzbek(game.voiceIntro);
+    } else {
+      setDualArenaQuietSpeech(true);
+    }
   };
 
   const handleBackToHub = () => {
     soundFx.playClick();
+    stopSpeech();
+    setDualArenaQuietSpeech(false);
     setActiveGame(null);
   };
 
-  // Render individual games with back button
-  if (activeGame === 'writing') {
-    return (
-      <LetterNumberWritingView
-        onEarnStars={onEarnStars}
-        onBack={handleBackToHub}
-        initialStage="letters_numbers"
-        onTaskProgress={onTaskProgress}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
+  const handleSwitchMode = (nextMode: 1 | 2) => {
+    soundFx.playClick();
+    setPlayerMode(nextMode);
+    if (nextMode === 2 && activeGame !== null) {
+      setDualArenaQuietSpeech(true);
+    } else {
+      setDualArenaQuietSpeech(false);
+    }
+  };
 
-  if (activeGame === 'pattern') {
-    return (
-      <PatternTestView
-        onEarnStars={handleGameEarnStars}
-        onOpenCertificate={onOpenCertificate}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
+  const renderGameInstance = (
+    gameId: GameType,
+    isDual: boolean,
+    customOnEarnStars: (stars: number) => void,
+    customOnAwardGift?: () => void
+  ) => {
+    switch (gameId) {
+      case 'writing':
+        return (
+          <LetterNumberWritingView
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            initialStage="letters_numbers"
+            onTaskProgress={isDual ? undefined : onTaskProgress}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'pattern':
+        return (
+          <PatternTestView
+            onEarnStars={customOnEarnStars}
+            onOpenCertificate={isDual ? undefined : onOpenCertificate}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'memory_matrix':
+        return (
+          <MemoryMatrixGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'visual_sequence':
+        return (
+          <VisualMatrixTestView
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'memory':
+        return (
+          <MemoryGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'odd_one_out':
+        return (
+          <OddOneOutGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'picture_quiz':
+        return (
+          <PictureQuizGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            onOpenCertificate={isDual ? undefined : onOpenCertificate}
+            userProfile={userProfile}
+            userName={userName}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'size_compare':
+        return (
+          <SizeCompareGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'counting':
+        return (
+          <CountingGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'sorting':
+        return (
+          <SortingGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+      case 'coloring':
+        return (
+          <ColoringGame
+            onEarnStars={customOnEarnStars}
+            onBack={handleBackToHub}
+            userProfile={userProfile}
+            onAwardGift={customOnAwardGift}
+            isDualPlayer={isDual}
+          />
+        );
+    }
+  };
 
-  if (activeGame === 'memory_matrix') {
-    return (
-      <MemoryMatrixGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
+  // Active game view: supports both 1-player and 2-player simultaneous competition
+  if (activeGame !== null) {
+    const activeMeta = ALL_GAMES.find((g) => g.id === activeGame) || {
+      id: activeGame,
+      title: activeGame === 'size_compare' ? 'Katta-Kichik' : 'Sanash',
+      emoji: activeGame === 'size_compare' ? '📏' : '🔢',
+      starsReward: 2,
+      dualTargetScore: 6,
+    };
 
-  if (activeGame === 'visual_sequence') {
-    return (
-      <VisualMatrixTestView
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
+    if (playerMode === 2) {
+      return (
+        <TwoPlayerGameArena
+          gameTitle={activeMeta.title}
+          gameEmoji={activeMeta.emoji}
+          targetScore={activeMeta.dualTargetScore}
+          starsReward={activeMeta.starsReward}
+          onBack={handleBackToHub}
+          onSwitchToSingle={() => handleSwitchMode(1)}
+          onEarnStars={handleGameEarnStars}
+          onAwardGift={onAwardGift}
+          renderPlayer={(_playerNum, onPlayerScore, onPlayerGift) =>
+            renderGameInstance(activeGame, true, onPlayerScore, onPlayerGift)
+          }
+        />
+      );
+    }
 
-  if (activeGame === 'memory') {
     return (
-      <MemoryGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
-
-  if (activeGame === 'odd_one_out') {
-    return (
-      <OddOneOutGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
-
-  if (activeGame === 'picture_quiz') {
-    return (
-      <PictureQuizGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        onOpenCertificate={onOpenCertificate}
-        userProfile={userProfile}
-        userName={userName}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
-
-  if (activeGame === 'size_compare') {
-    return (
-      <SizeCompareGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
-    );
-  }
-
-  if (activeGame === 'counting') {
-    return (
-      <CountingGame
-        onEarnStars={handleGameEarnStars}
-        onBack={handleBackToHub}
-        userProfile={userProfile}
-        onAwardGift={onAwardGift}
-      />
+      <div className="w-full">
+        {/* Compact Mode Switcher Bar in 1-Player Game */}
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 mb-2 flex justify-end">
+          <div className="inline-flex items-center p-1 rounded-2xl bg-white/95 border border-slate-200 shadow-xs">
+            <button
+              type="button"
+              className="px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 bg-indigo-600 text-white shadow-xs whitespace-nowrap"
+            >
+              <User className="w-3.5 h-3.5" />
+              <span>1 Bola</span>
+            </button>
+            <button
+              onClick={() => handleSwitchMode(2)}
+              className="px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <Users className="w-3.5 h-3.5 text-orange-500" />
+              <span>2 Bola</span>
+            </button>
+          </div>
+        </div>
+        {renderGameInstance(
+          activeGame,
+          false,
+          activeGame === 'writing' ? onEarnStars : handleGameEarnStars,
+          onAwardGift
+        )}
+      </div>
     );
   }
 
   return (
     <div className="relative min-h-[calc(100vh-140px)] w-full pb-12 select-none">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4">
+        {/* Top Mode Toggle: 1 Bola vs 2 Bola */}
+        <div className="flex justify-center mb-4 sm:mb-5">
+          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-[22px] bg-white/95 border-2 border-white shadow-md">
+            <button
+              onClick={() => handleSwitchMode(1)}
+              className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+                playerMode === 1
+                  ? 'bg-indigo-600 text-white shadow-sm'
+                  : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <User className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span>1 Bola</span>
+            </button>
+            <button
+              onClick={() => handleSwitchMode(2)}
+              className={`min-h-[44px] px-4 sm:px-6 py-2 rounded-2xl font-black text-sm sm:text-base flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+                playerMode === 2
+                  ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-sm'
+                  : 'text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              <Users className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span>2 Bola</span>
+            </button>
+          </div>
+        </div>
+
         {/* 3D Tactile Games Grid (Claymorphic Style) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3 sm:gap-5 md:gap-6">
-          {displayedGames.map((game) => {
-            const isTailored = game.ageGroups.includes(childAgeGroup);
-            return (
-              <button
-                key={game.id}
-                id={`btn-game-${game.id}`}
-                onClick={() => handleStartGame(game)}
+          {displayedGames.map((game) => (
+            <button
+              key={game.id}
+              id={`btn-game-${game.id}`}
+              onClick={() => handleStartGame(game)}
+              style={{
+                backgroundColor: game.cardBgHex,
+                boxShadow: `0 10px 0px ${game.cardShadowHex}, 0 16px 22px rgba(0,0,0,0.22)`,
+              }}
+              className="group relative rounded-[28px] sm:rounded-[34px] p-4 sm:p-6 flex flex-col items-center justify-between border-2 border-white/60 transition-all duration-150 transform hover:-translate-y-1 hover:brightness-105 active:translate-y-2 active:brightness-95 select-none overflow-hidden cursor-pointer"
+            >
+              {/* Top glossy reflection rim */}
+              <div className="absolute inset-x-4 top-1 h-3 bg-gradient-to-b from-white/40 to-transparent rounded-full pointer-events-none" />
+
+              {/* Top-Right Star Pill Badge */}
+              <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-white rounded-full px-2 sm:px-2.5 py-0.5 shadow-sm flex items-center gap-1 border border-amber-100/60 z-10">
+                <span className="text-amber-500 text-xs sm:text-sm">⭐</span>
+                <span className="text-amber-600 font-black text-xs sm:text-sm tracking-tight tabular-nums">
+                  +{game.starsReward}
+                </span>
+              </div>
+
+              {/* Giant 3D Toy Emoji Visual */}
+              <div className="w-full flex items-center justify-center my-2 sm:my-3 filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)] group-hover:scale-110 group-active:scale-95 transition-transform duration-200">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/25 backdrop-blur-xs border-2 border-white/60 flex items-center justify-center text-5xl sm:text-6xl shadow-inner">
+                  {game.emoji}
+                </div>
+              </div>
+
+              {/* Clean Title with Heavy 3D Text Outline */}
+              <h3
+                className="text-white font-black text-base sm:text-xl tracking-tight text-center leading-tight mb-3 select-none"
                 style={{
-                  backgroundColor: game.cardBgHex,
-                  boxShadow: `0 10px 0px ${game.cardShadowHex}, 0 16px 22px rgba(0,0,0,0.22)`,
+                  textShadow: `0 2px 0 ${game.textShadowHex}, 0 3px 0 ${game.textShadowHex}, 0 4px 6px rgba(0,0,0,0.35)`,
                 }}
-                className="group relative rounded-[28px] sm:rounded-[34px] p-4 sm:p-6 flex flex-col items-center justify-between border-2 border-white/60 transition-all duration-150 transform hover:-translate-y-1 hover:brightness-105 active:translate-y-2 active:brightness-95 select-none overflow-hidden cursor-pointer"
               >
-                {/* Top glossy reflection rim */}
-                <div className="absolute inset-x-4 top-1 h-3 bg-gradient-to-b from-white/40 to-transparent rounded-full pointer-events-none" />
+                {game.title}
+              </h3>
 
-                {/* Top-Left: Tailored Badge if matching */}
-                {isTailored && (
-                  <div className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-amber-400 text-slate-950 font-black text-[10px] sm:text-xs rounded-full px-2 py-0.5 shadow-sm flex items-center gap-1 border border-white z-10 animate-bounce-gentle">
-                    <span>🎯</span>
-                    <span className="hidden sm:inline">{childAge} yoshga mos</span>
-                  </div>
-                )}
-
-                {/* Top-Right Star Pill Badge */}
-                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-white rounded-full px-2 sm:px-2.5 py-0.5 shadow-sm flex items-center gap-1 border border-amber-100/60 z-10">
-                  <span className="text-amber-500 text-xs sm:text-sm">⭐</span>
-                  <span className="text-amber-600 font-black text-xs sm:text-sm tracking-tight">
-                    +{game.starsReward}
-                  </span>
-                </div>
-
-                {/* Giant 3D Toy Emoji Visual */}
-                <div className="w-full flex items-center justify-center my-2 sm:my-3 filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)] group-hover:scale-110 group-active:scale-95 transition-transform duration-200">
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/25 backdrop-blur-xs border-2 border-white/60 flex items-center justify-center text-5xl sm:text-6xl shadow-inner">
-                    {game.emoji}
-                  </div>
-                </div>
-
-                {/* Clean Title with Heavy 3D Text Outline */}
-                <h3
-                  className="text-white font-black text-base sm:text-xl tracking-tight text-center leading-tight mb-1 select-none"
-                  style={{
-                    textShadow: `0 2px 0 ${game.textShadowHex}, 0 3px 0 ${game.textShadowHex}, 0 4px 6px rgba(0,0,0,0.35)`,
-                  }}
-                >
-                  {game.title}
-                </h3>
-
-                {/* Subtitle / Age Tag */}
-                <div className="text-[11px] sm:text-xs font-bold text-white/90 mb-2.5 line-clamp-1">
-                  {game.ageTag}
-                </div>
-
-                {/* Bottom Pill Button: "🎮 O'ynash" */}
-                <div className="w-auto px-4 sm:px-6 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center gap-1.5 text-slate-800 font-black text-xs sm:text-sm group-hover:bg-amber-50 group-active:scale-95 transition-all">
-                  <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 shrink-0" />
-                  <span>O'ynash</span>
-                </div>
-              </button>
-            );
-          })}
+              {/* Bottom Pill Button: "O'ynash" */}
+              <div className="w-auto px-4 sm:px-6 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center gap-1.5 text-slate-800 font-black text-xs sm:text-sm group-hover:bg-amber-50 group-active:scale-95 transition-all whitespace-nowrap">
+                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 shrink-0" />
+                <span>{playerMode === 2 ? '2 Bola' : "O'ynash"}</span>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
     </div>
   );
 };
+

@@ -5,6 +5,7 @@ import { getEndlessQuizQuestion } from '../../data/testsData';
 import { UserProfile } from '../../types';
 import { soundFx, speakUzbek } from '../../utils/audio';
 import { playAchievementVoice } from '../../utils/encouragementAudio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 
 interface PictureQuizGameProps {
   onEarnStars: (stars: number) => void;
@@ -13,6 +14,7 @@ interface PictureQuizGameProps {
   userProfile?: UserProfile | null;
   userName?: string;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
@@ -22,6 +24,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
   userProfile,
   userName = 'Bolajon',
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const age = userProfile?.age || 4;
   const [currentIdx, setCurrentIdx] = useState<number>(0);
@@ -69,6 +72,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
 
     if (opt.isCorrect) {
       soundFx.playSuccess();
+      recordTopicAttempt('words_nature', true, q.question);
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.65 } });
       setStreak((s) => s + 1);
       onEarnStars(2);
@@ -103,6 +107,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
       }, 1600);
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('words_nature', false, q.question);
       speakUzbek("Yana urinib ko'r!");
       setStreak(0);
     }
@@ -121,19 +126,21 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
       : `${tierNumber}-bosqich: Zukko 👑`;
 
   return (
-    <div className="max-w-2xl mx-auto px-3 sm:px-4 pb-8 select-none">
+    <div className={`${isDualPlayer ? 'w-full px-1 pb-2' : 'max-w-2xl mx-auto px-3 sm:px-4 pb-8'} select-none`}>
       {/* Top Back Navigation Bar */}
       <div className="flex items-center justify-between mb-3">
-        <button
-          onClick={() => {
-            soundFx.playClick();
-            onBack();
-          }}
-          className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-black text-sm flex items-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
-        >
-          <ArrowLeft className="w-5 h-5 text-slate-600" />
-          <span className="hidden sm:inline">Chiqish</span>
-        </button>
+        {!isDualPlayer && (
+          <button
+            onClick={() => {
+              soundFx.playClick();
+              onBack();
+            }}
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-black text-sm flex items-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
+          >
+            <ArrowLeft className="w-5 h-5 text-slate-600" />
+            <span className="hidden sm:inline">Chiqish</span>
+          </button>
+        )}
 
         {/* Difficulty Badge & Streak */}
         <div className="flex items-center gap-2">

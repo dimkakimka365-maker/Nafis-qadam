@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { CellPattern, PatternPuzzle, UserProfile } from '../../types';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import {
   DIFFICULTY_TIERS,
   getTierForDay,
@@ -36,6 +37,7 @@ interface PatternTestViewProps {
   onBack?: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 const CYCLE_ORDER: CellPattern[] = ['empty', 'solid', 'tl', 'tr', 'bl', 'br'];
@@ -50,9 +52,11 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   // Current active training day (1 to 20+)
   const [currentDay, setCurrentDay] = useState<number>(() => {
+    if (isDualPlayer) return 1;
     try {
       const saved = localStorage.getItem('kids_pattern_current_day');
       return saved ? Math.max(1, parseInt(saved, 10)) : 1;
@@ -66,6 +70,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
   // Highest unlocked day
   const [highestUnlockedDay, setHighestUnlockedDay] = useState<number>(() => {
+    if (isDualPlayer) return 1;
     try {
       const saved = localStorage.getItem('kids_pattern_unlocked_day');
       return saved ? Math.max(1, parseInt(saved, 10)) : 1;
@@ -76,6 +81,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
   // Completed days set
   const [completedDays, setCompletedDays] = useState<number[]>(() => {
+    if (isDualPlayer) return [];
     try {
       const saved = localStorage.getItem('kids_pattern_completed_days');
       return saved ? JSON.parse(saved) : [];
@@ -86,6 +92,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
   // Daily streak
   const [streak, setStreak] = useState<number>(() => {
+    if (isDualPlayer) return 1;
     try {
       const saved = localStorage.getItem('kids_pattern_streak');
       return saved ? parseInt(saved, 10) : 1;
@@ -129,12 +136,13 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
   // Save current day
   useEffect(() => {
+    if (isDualPlayer) return;
     try {
       localStorage.setItem('kids_pattern_current_day', currentDay.toString());
     } catch {
       // ignore
     }
-  }, [currentDay]);
+  }, [currentDay, isDualPlayer]);
 
   // Initialize empty user grid matching active puzzle
   const initGrid = (p: PatternPuzzle) => {
@@ -184,6 +192,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
     if (matches) {
       soundFx.playSuccess();
+      recordTopicAttempt('shapes', true, activePuzzle.name);
       confetti({ particleCount: 90, spread: 85, origin: { y: 0.6 } });
       setIsSuccess(true);
       onEarnStars(3);
@@ -195,11 +204,13 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
         setCompletedDays(nextCompleted);
         const newStreak = streak + 1;
         setStreak(newStreak);
-        try {
-          localStorage.setItem('kids_pattern_completed_days', JSON.stringify(nextCompleted));
-          localStorage.setItem('kids_pattern_streak', newStreak.toString());
-        } catch {
-          // ignore
+        if (!isDualPlayer) {
+          try {
+            localStorage.setItem('kids_pattern_completed_days', JSON.stringify(nextCompleted));
+            localStorage.setItem('kids_pattern_streak', newStreak.toString());
+          } catch {
+            // ignore
+          }
         }
       }
 
@@ -207,10 +218,12 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
       const nextDay = currentDay + 1;
       if (nextDay > highestUnlockedDay) {
         setHighestUnlockedDay(nextDay);
-        try {
-          localStorage.setItem('kids_pattern_unlocked_day', nextDay.toString());
-        } catch {
-          // ignore
+        if (!isDualPlayer) {
+          try {
+            localStorage.setItem('kids_pattern_unlocked_day', nextDay.toString());
+          } catch {
+            // ignore
+          }
         }
       }
 
@@ -242,6 +255,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
       }, 1800);
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('shapes', false, activePuzzle.name);
       setShowHint(true);
       speakUzbek("Namunaga diqqat bilan qarang va yana bir bor urinib ko'ring!");
     }
@@ -310,13 +324,13 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2 pb-8 select-none">
+    <div className={`${isDualPlayer ? 'w-full px-1 py-1 pb-2' : 'max-w-4xl mx-auto px-3 sm:px-4 py-2 pb-8'} select-none`}>
       {/* Top Banner: Day Streak & Adaptive Difficulty Progression Guide */}
       <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-amber-200/80 shadow-sm mb-4">
         {/* Tier badge & Streak Row */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-amber-100">
           <div className="flex items-center gap-2">
-            {onBack && (
+            {onBack && !isDualPlayer && (
               <button
                 onClick={() => {
                   soundFx.playClick();
@@ -334,7 +348,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
               <span>{currentTier.name}</span>
             </span>
 
-            {userProfile && (
+            {userProfile && !isDualPlayer && (
               <span className="hidden sm:inline-flex items-center gap-1 text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-300">
                 <span>{userProfile.avatar}</span>
                 <span>{userProfile.firstName} ({userProfile.age} yosh)</span>

@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundFx, speakUzbek } from '../../utils/audio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 
 interface BigWordsProgressiveViewProps {
   onEarnStars: (stars: number) => void;
@@ -543,6 +544,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
         // SUCCESS!
         setIsSuccess(true);
         soundFx.playSuccess();
+        recordTopicAttempt('reading_syllables', true, currentWord.word);
         confetti({
           particleCount: 50,
           spread: 70,
@@ -563,6 +565,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
         // WRONG ORDER!
         setShakeWrong(true);
         soundFx.playGentleRetry();
+        recordTopicAttempt('reading_syllables', false, currentWord.word);
         speakUzbek('Qayta urinib ko\'ring!');
         setTimeout(() => {
           setShakeWrong(false);

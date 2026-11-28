@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { getOddOneOutLevel } from '../../data/gamesData';
 import { soundFx, speakUzbek } from '../../utils/audio';
 import { playAchievementVoice } from '../../utils/encouragementAudio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 
 interface OddOneOutGameProps {
@@ -11,6 +12,7 @@ interface OddOneOutGameProps {
   onBack: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
@@ -18,6 +20,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const [currentLevelIdx, setCurrentLevelIdx] = useState<number>(0);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
@@ -72,6 +75,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
 
     if (item.isOdd) {
       soundFx.playSuccess();
+      recordTopicAttempt('sorting_logic', true, level.question);
       setLevelPassed(true);
       confetti({ particleCount: 55, spread: 70, origin: { y: 0.7 } });
       speakUzbek(`Barakalla! ${item.reason}`);
@@ -107,6 +111,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
       }, 1600);
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('sorting_logic', false, `${level.question} (${item.name})`);
       speakUzbek(`Bu to'g'ri keladi. Qani yana qidiring, qaysi biri boshqalardan ajralib turibdi?`);
       setStreak(0);
     }
@@ -127,16 +132,18 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
       : { title: `${tierNumber}-bosqich: Zukko Chempion 👑`, color: 'bg-indigo-100 text-indigo-800 border-indigo-300' };
 
   return (
-    <div className="max-w-3xl mx-auto p-4 sm:p-6 bg-white rounded-3xl border-2 border-blue-200 shadow-sm select-none">
+    <div className={`${isDualPlayer ? 'w-full p-3 sm:p-4' : 'max-w-3xl mx-auto p-4 sm:p-6'} bg-white rounded-3xl border-2 border-blue-200 shadow-sm select-none`}>
       {/* Top bar */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-100 gap-2">
-        <button
-          onClick={onBack}
-          className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
-          title="Chiqish"
-        >
-          <ArrowLeft className="w-5 h-5 text-slate-700" />
-        </button>
+        {!isDualPlayer && (
+          <button
+            onClick={onBack}
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+            title="Chiqish"
+          >
+            <ArrowLeft className="w-5 h-5 text-slate-700" />
+          </button>
+        )}
 
         {/* Dynamic Difficulty & Streak Pill */}
         <div className="flex items-center gap-2">

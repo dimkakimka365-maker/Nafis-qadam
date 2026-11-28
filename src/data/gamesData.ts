@@ -28,6 +28,24 @@ export const GAMES_LIST: GameMetadata[] = [
     difficulty: 'oson',
     benefit: 'Umumlashtirish, tushunchalarni farqlash qobiliyatini oshiradi',
   },
+  {
+    id: 'sorting',
+    title: "Saralash (Joyiga Qo'y)",
+    description: "Har xil narsalarni turlarga ajratib, o'z savatchasiga joylang.",
+    icon: 'Layers',
+    color: 'from-pink-500 to-rose-500',
+    difficulty: 'oson',
+    benefit: "Guruhlash, mantiqiy saralash va nozik motorikani rivojlantiradi",
+  },
+  {
+    id: 'coloring',
+    title: "Rasm Bo'yash",
+    description: "Rangsiz chizilgan rasmlarni turli xil yorqin ranglar bilan o'zingiz bo'yang.",
+    icon: 'Palette',
+    color: 'from-emerald-400 to-teal-500',
+    difficulty: 'juda_oson',
+    benefit: "Ijodkorlik, ranglarni ajratish va nozik qo'l harakatlarini rivojlantiradi",
+  },
 ];
 
 // Memory Game card sets

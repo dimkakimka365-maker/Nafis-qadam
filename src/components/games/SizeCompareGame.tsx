@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { SIZE_COMPARE_LEVELS } from '../../data/gamesData';
 import { soundFx, speakUzbek } from '../../utils/audio';
 import { playAchievementVoice } from '../../utils/encouragementAudio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 
 interface SizeCompareGameProps {
@@ -11,6 +12,7 @@ interface SizeCompareGameProps {
   onBack: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
@@ -18,6 +20,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const [levelIdx, setLevelIdx] = useState<number>(0);
   const [selectedItem, setSelectedItem] = useState<'A' | 'B' | null>(null);
@@ -37,6 +40,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
 
     if (item.isTarget) {
       soundFx.playSuccess();
+      recordTopicAttempt('shapes', true, `${item.name}`);
       setIsPassed(true);
       confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
       const praise = currentLevel.target === 'big' ? `To'g'ri! ${item.name} ancha KATTA!` : `Ofarin! ${item.name} ancha KICHIK!`;
@@ -56,6 +60,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
       }
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('shapes', false, `Katta-kichik: ${item.name}`);
       const retryText = currentLevel.target === 'big' ? 'Bu kichikroq. Kattasini tanlab ko\'ring!' : 'Bu kattaroq. Kichigini tanlang!';
       setFeedback(retryText);
       speakUzbek(retryText);
@@ -80,16 +85,18 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-4 sm:p-6 bg-white rounded-3xl border-2 border-emerald-200 shadow-sm">
+    <div className={`${isDualPlayer ? 'w-full p-3 sm:p-4' : 'max-w-3xl mx-auto p-4 sm:p-6'} bg-white rounded-3xl border-2 border-emerald-200 shadow-sm`}>
       {/* Top Bar */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 gap-2">
-        <button
-          onClick={onBack}
-          className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
-          title="Chiqish"
-        >
-          <ArrowLeft className="w-5 h-5 text-slate-700" />
-        </button>
+        {!isDualPlayer && (
+          <button
+            onClick={onBack}
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
+            title="Chiqish"
+          >
+            <ArrowLeft className="w-5 h-5 text-slate-700" />
+          </button>
+        )}
 
         {/* Visual Progress Scale (O'tkazgich Shkalasi) */}
         <div className="flex items-center gap-1.5 sm:gap-2">

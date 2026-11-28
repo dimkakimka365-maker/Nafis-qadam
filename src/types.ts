@@ -1,4 +1,4 @@
-export type SectionType = 'lessons' | 'writing' | 'games' | 'tests' | 'achievements' | 'guide';
+export type SectionType = 'lessons' | 'writing' | 'tales' | 'games' | 'tests' | 'ai' | 'achievements' | 'guide';
 
 export type LessonCategory = 'colors' | 'shapes' | 'numbers' | 'animals' | 'fruits' | 'routine' | 'emotions';
 
@@ -68,7 +68,9 @@ export type GameType =
   | 'picture_quiz'
   | 'size_compare'
   | 'counting'
-  | 'shape_match';
+  | 'shape_match'
+  | 'sorting'
+  | 'coloring';
 
 export interface GameMetadata {
   id: GameType;

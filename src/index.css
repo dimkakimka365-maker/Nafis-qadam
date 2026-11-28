@@ -57,3 +57,51 @@
 .animate-pop-bounce {
   animation: pop-bounce 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
+
+/* Real Physical Storybook Styling */
+.font-storybook {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+}
+
+.book-perspective {
+  perspective: 2200px;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-paper-left {
+  background: linear-gradient(90deg, #f3ead4 0%, #fcf7eb 8%, #fffdf7 70%, #f5ebd4 96%, #e7d9bc 100%);
+}
+
+.book-paper-right {
+  background: linear-gradient(270deg, #f3ead4 0%, #fcf7eb 8%, #fffdf7 70%, #f5ebd4 96%, #e7d9bc 100%);
+}
+
+.book-page-stack-left {
+  box-shadow:
+    -3px 0 0 #efe6d0,
+    -4px 0 0 #d6c8aa,
+    -7px 0 0 #f6efe0,
+    -8px 0 0 #cbbca0,
+    -12px 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+.book-page-stack-right {
+  box-shadow:
+    3px 0 0 #efe6d0,
+    4px 0 0 #d6c8aa,
+    7px 0 0 #f6efe0,
+    8px 0 0 #cbbca0,
+    12px 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bg-pan,
+  .animate-bounce-gentle,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+

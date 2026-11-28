@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { COUNTING_LEVELS } from '../../data/gamesData';
 import { soundFx, speakUzbek } from '../../utils/audio';
 import { playAchievementVoice } from '../../utils/encouragementAudio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 
 interface CountingGameProps {
@@ -11,6 +12,7 @@ interface CountingGameProps {
   onBack: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 export const CountingGame: React.FC<CountingGameProps> = ({
@@ -18,6 +20,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const [levelIdx, setLevelIdx] = useState<number>(0);
   const [tappedIndices, setTappedIndices] = useState<number[]>([]);
@@ -46,6 +49,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
 
     if (num === currentLevel.count) {
       soundFx.playSuccess();
+      recordTopicAttempt('numbers', true, `${currentLevel.count} ta ${currentLevel.itemName}`);
       setIsPassed(true);
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.7 } });
       const msg = `To'g'ri! Jami ${currentLevel.count} ta ${currentLevel.itemName} bor!`;
@@ -65,6 +69,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
       }
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('numbers', false, `${currentLevel.count} ta ${currentLevel.itemName} (tanlandi: ${num})`);
       const msg = `Yana sanab ko'ring! Buyumlarning ustiga bosing: 1, 2, 3...`;
       setFeedback(msg);
       speakUzbek(msg);
@@ -90,16 +95,18 @@ export const CountingGame: React.FC<CountingGameProps> = ({
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-4 sm:p-6 bg-white rounded-3xl border-2 border-purple-200 shadow-sm">
+    <div className={`${isDualPlayer ? 'w-full p-3 sm:p-4' : 'max-w-3xl mx-auto p-4 sm:p-6'} bg-white rounded-3xl border-2 border-purple-200 shadow-sm`}>
       {/* Top Bar */}
       <div className="flex items-center justify-between pb-4 border-b border-slate-100 gap-2">
-        <button
-          onClick={onBack}
-          className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
-          title="Chiqish"
-        >
-          <ArrowLeft className="w-5 h-5 text-slate-700" />
-        </button>
+        {!isDualPlayer && (
+          <button
+            onClick={onBack}
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
+            title="Chiqish"
+          >
+            <ArrowLeft className="w-5 h-5 text-slate-700" />
+          </button>
+        )}
 
         {/* Visual Progress Scale (O'tkazgich Shkalasi) */}
         <div className="flex items-center gap-1.5 sm:gap-2">

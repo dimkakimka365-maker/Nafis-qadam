@@ -25,7 +25,7 @@ export const DailyTasksModal: React.FC<DailyTasksModalProps> = ({
 
   const progress = getDailyTasksProgress(tasksState);
 
-  const handleActionClick = (section: 'lessons' | 'writing' | 'games') => {
+  const handleActionClick = (section: 'lessons' | 'writing' | 'tales' | 'games') => {
     soundFx.playClick();
     onClose();
     onNavigateSection(section);

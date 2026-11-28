@@ -3,6 +3,7 @@ import { Volume2, RotateCcw, Trophy, ArrowRight, Sparkles, ArrowLeft } from 'luc
 import confetti from 'canvas-confetti';
 import { getEndlessSequence, COLOR_MATRIX_PUZZLES } from '../../data/visualSequencesData';
 import { soundFx, speakUzbek } from '../../utils/audio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 
 interface VisualMatrixTestViewProps {
@@ -10,6 +11,7 @@ interface VisualMatrixTestViewProps {
   onBack?: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 const PALETTE = ['#EF4444', '#3B82F6', '#EAB308', '#22C55E', '#EC4899', '#8B5CF6'];
@@ -19,6 +21,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const [activeTab, setActiveTab] = useState<'sequence' | 'color_grid'>('sequence');
 
@@ -70,6 +73,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
 
     if (opt.isCorrect) {
       soundFx.playSuccess();
+      recordTopicAttempt('sorting_logic', true, currentSeq.title);
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.6 } });
       onEarnStars(2);
 
@@ -98,6 +102,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
       }, 1600);
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('sorting_logic', false, currentSeq.title);
       speakUzbek("Yana bir bor o'ylab ko'ring!");
     }
   };
@@ -138,6 +143,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
 
     if (match) {
       soundFx.playSuccess();
+      recordTopicAttempt('shapes', true, currentColPuzzle.name);
       confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
       setColSuccess(true);
       onEarnStars(3);
@@ -158,6 +164,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
       }, 1600);
     } else {
       soundFx.playGentleRetry();
+      recordTopicAttempt('shapes', false, currentColPuzzle.name);
       speakUzbek("Ranglarni namunaga qarab yana tekshiring!");
     }
   };
@@ -167,10 +174,10 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
   const tierProgress = seqIdx % 4;
 
   return (
-    <div className="max-w-2xl mx-auto px-3 sm:px-4 py-2 pb-8 select-none">
+    <div className={`${isDualPlayer ? 'w-full px-1 py-1 pb-2' : 'max-w-2xl mx-auto px-3 sm:px-4 py-2 pb-8'} select-none`}>
       {/* Top Header with Back Button and Mode Tabs */}
       <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-amber-200">
-        {onBack && (
+        {onBack && !isDualPlayer && (
           <button
             onClick={() => {
               soundFx.playClick();

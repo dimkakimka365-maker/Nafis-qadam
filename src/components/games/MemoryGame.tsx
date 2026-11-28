@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { MEMORY_DECKS } from '../../data/gamesData';
 import { soundFx, speakUzbek } from '../../utils/audio';
 import { playAchievementVoice } from '../../utils/encouragementAudio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 
 interface MemoryGameProps {
@@ -11,6 +12,7 @@ interface MemoryGameProps {
   onBack: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 interface CardItem {
@@ -41,8 +43,10 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const getInitialLevel = (): MemoryDifficulty => {
+    if (isDualPlayer) return 'easy';
     if (!userProfile?.age) return 'easy';
     if (userProfile.age <= 4) return 'easy';
     if (userProfile.age <= 6) return 'medium';
@@ -138,6 +142,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
         // Matched!
         setTimeout(() => {
           soundFx.playSuccess();
+          recordTopicAttempt('memory_attention', true, `${first.name} jufti`);
           const newMatched = [...matchedCardIds, first.cardId];
           setMatchedCardIds(newMatched);
           setFlippedIndices([]);
@@ -175,6 +180,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
         // Not matched
         setTimeout(() => {
           soundFx.playGentleRetry();
+          recordTopicAttempt('memory_attention', false, `${first.name} != ${second.name}`);
           setFlippedIndices([]);
         }, 700);
       }
@@ -187,16 +193,18 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-3 sm:p-5 bg-white/95 backdrop-blur-md rounded-3xl border-3 border-amber-300 shadow-xl select-none">
+    <div className={`${isDualPlayer ? 'w-full p-3 sm:p-4' : 'max-w-2xl mx-auto p-3 sm:p-5'} bg-white/95 backdrop-blur-md rounded-3xl border-3 border-amber-300 shadow-xl select-none`}>
       {/* Top Bar with Back Button & Visual Level Stepper Scale */}
       <div className="flex items-center justify-between gap-2 pb-3 border-b border-amber-100">
-        <button
-          onClick={onBack}
-          className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
-          title="Chiqish"
-        >
-          <ArrowLeft className="w-5 h-5 text-slate-700" />
-        </button>
+        {!isDualPlayer && (
+          <button
+            onClick={onBack}
+            className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+            title="Chiqish"
+          >
+            <ArrowLeft className="w-5 h-5 text-slate-700" />
+          </button>
+        )}
 
         {/* Visual Level Progress Scale */}
         <div className="flex items-center gap-1 sm:gap-2">

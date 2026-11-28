@@ -7,12 +7,16 @@ import {
   ArrowLeft,
   Plus,
   Minus,
-  RotateCcw,
+  User,
+  Users,
+  BookOpen,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { AppLanguage } from '../../data/alphabetNumbersData';
 import { MATH_PROBLEMS, MathProblem } from '../../data/syllablesAndMathData';
-import { soundFx, speakLanguage, SupportedSpeechLang } from '../../utils/audio';
+import { soundFx, speakLanguage, stopSpeech, SupportedSpeechLang } from '../../utils/audio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
+import { MathPatrioticRace } from './MathPatrioticRace';
 
 interface VisualMathViewProps {
   onEarnStars: (stars: number) => void;
@@ -28,6 +32,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
   onAwardGift,
 }) => {
   const [lang, setLang] = useState<AppLanguage>('uz');
+  const [viewMode, setViewMode] = useState<'lesson' | 'race1' | 'race2'>('lesson');
   const [filterOp, setFilterOp] = useState<'+' | '-' | 'all'>('all');
   const [activeIdx, setActiveIdx] = useState<number>(0);
 
@@ -43,14 +48,14 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [evalResult, setEvalResult] = useState<'idle' | 'correct' | 'wrong'>('idle');
 
-  // Reset answer when changing problem, filter, or language and auto-speak prompt
+  // Reset answer when changing problem, filter, or language and auto-speak prompt in lesson mode
   useEffect(() => {
     setSelectedOption(null);
     setEvalResult('idle');
-    if (langDetail?.speechPrompt) {
+    if (viewMode === 'lesson' && langDetail?.speechPrompt) {
       speakLanguage(langDetail.speechPrompt, lang as SupportedSpeechLang);
     }
-  }, [activeIdx, filterOp, lang]);
+  }, [activeIdx, filterOp, lang, viewMode]);
 
   // Audio prompt handler
   const handleSpeakPrompt = () => {
@@ -66,18 +71,20 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
     if (choice === currentProblem.result) {
       setEvalResult('correct');
       soundFx.playSuccess();
+      recordTopicAttempt('math', true, `${currentProblem.num1} ${currentProblem.operation} ${currentProblem.num2}`);
       confetti({ particleCount: 60, spread: 70, origin: { y: 0.65 } });
       onEarnStars(2);
       onTaskProgress?.();
       speakLanguage(langDetail.correctFeedback, lang as SupportedSpeechLang);
 
-      // Auto-advance to next math problem after 1.5s
+      // Auto-advance to next math problem after praise finishes cleanly
       setTimeout(() => {
         handleNext();
-      }, 1500);
+      }, 2400);
     } else {
       setEvalResult('wrong');
       soundFx.playWrong();
+      recordTopicAttempt('math', false, `${currentProblem.num1} ${currentProblem.operation} ${currentProblem.num2} != ${choice}`);
       speakLanguage(langDetail.wrongFeedback, lang as SupportedSpeechLang);
     }
   };
@@ -113,73 +120,80 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-3 sm:px-4 py-2 pb-8 select-none">
-      {/* Top Header: Navigation & 3 Languages */}
-      <div className="bg-white/90 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-emerald-200/80 shadow-xs mb-4">
+    <div
+      className={`${
+        viewMode === 'race2' ? 'max-w-6xl' : 'max-w-4xl'
+      } mx-auto px-2 sm:px-4 py-2 pb-8 select-none transition-all`}
+    >
+      {/* Top Header: Navigation, Mode Switcher (Dars / 1 Bola / 2 Bola), Languages & Operator */}
+      <div className="bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 border border-emerald-200/80 shadow-xs mb-4 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {onBack ? (
             <button
               onClick={() => {
                 soundFx.playClick();
+                stopSpeech();
                 onBack();
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs sm:text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs sm:text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-4 h-4 text-emerald-600" />
               <span>Orqaga</span>
             </button>
           ) : (
-            <div className="flex items-center gap-1.5 text-emerald-900 font-black text-sm">
-              <span>➕➖</span>
+            <div className="flex items-center gap-1.5 text-emerald-900 font-black text-sm whitespace-nowrap shrink-0">
               <span>Qo'shish & Ayirish</span>
             </div>
           )}
 
-          {/* 3 Languages Switcher */}
-          <div className="flex items-center gap-1 bg-emerald-50 p-1 rounded-2xl border border-emerald-200">
+          {/* Mode Switcher: Dars | Gerb 1 Bola | Gerb 2 Bola */}
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-2xl border border-slate-200">
             <button
               onClick={() => {
                 soundFx.playClick();
-                setLang('uz');
+                stopSpeech();
+                setViewMode('lesson');
               }}
-              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer ${
-                lang === 'uz'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-emerald-900 hover:bg-emerald-100'
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                viewMode === 'lesson'
+                  ? 'bg-white text-emerald-800 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🇺🇿</span>
-              <span>O'zbek</span>
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>Dars</span>
             </button>
 
             <button
               onClick={() => {
                 soundFx.playClick();
-                setLang('ru');
+                stopSpeech();
+                setViewMode('race1');
               }}
-              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer ${
-                lang === 'ru'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-emerald-900 hover:bg-emerald-100'
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                viewMode === 'race1'
+                  ? 'bg-sky-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🇷🇺</span>
-              <span>Русский</span>
+              <User className="w-3.5 h-3.5" />
+              <span>1 Bola</span>
             </button>
 
             <button
               onClick={() => {
                 soundFx.playClick();
-                setLang('en');
+                stopSpeech();
+                setViewMode('race2');
               }}
-              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-emerald-900 hover:bg-emerald-100'
+              className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 ${
+                viewMode === 'race2'
+                  ? 'bg-amber-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🇬🇧</span>
-              <span>English</span>
+              <Users className="w-3.5 h-3.5" />
+              <span>2 Bola</span>
             </button>
           </div>
 
@@ -191,7 +205,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
                 setFilterOp('all');
                 setActiveIdx(0);
               }}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 filterOp === 'all'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -206,7 +220,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
                 setFilterOp('+');
                 setActiveIdx(0);
               }}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 filterOp === '+'
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -222,7 +236,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
                 setFilterOp('-');
                 setActiveIdx(0);
               }}
-              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 transition-all cursor-pointer ${
+              className={`px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1 transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                 filterOp === '-'
                   ? 'bg-rose-600 text-white shadow-xs'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
@@ -233,9 +247,70 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
             </button>
           </div>
         </div>
+
+        {/* 3 Languages Switcher */}
+        <div className="flex items-center justify-center">
+          <div className="flex items-center gap-1 bg-emerald-50 p-1 rounded-2xl border border-emerald-200">
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                setLang('uz');
+              }}
+              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                lang === 'uz'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-emerald-900 hover:bg-emerald-100'
+              }`}
+            >
+              <span>🇺🇿</span>
+              <span>O'zbek</span>
+            </button>
+
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                setLang('ru');
+              }}
+              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                lang === 'ru'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-emerald-900 hover:bg-emerald-100'
+              }`}
+            >
+              <span>🇷🇺</span>
+              <span>Русский</span>
+            </button>
+
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                setLang('en');
+              }}
+              className={`px-2.5 sm:px-3 py-1 rounded-xl text-xs sm:text-sm font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+                lang === 'en'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-emerald-900 hover:bg-emerald-100'
+              }`}
+            >
+              <span>🇬🇧</span>
+              <span>English</span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      {/* Main Math Card */}
+      {/* Patriotic Gerb -> Bayroq Mode (1-Player or 2-Player Simultaneous Race) */}
+      {viewMode !== 'lesson' ? (
+        <MathPatrioticRace
+          players={viewMode === 'race2' ? 2 : 1}
+          lang={lang}
+          filterOp={filterOp}
+          onEarnStars={onEarnStars}
+          onTaskProgress={onTaskProgress}
+          onAwardGift={onAwardGift}
+        />
+      ) : (
+      /* Main Math Card */
       <div className="bg-white/95 rounded-3xl p-5 sm:p-7 border-4 border-emerald-200 shadow-xl relative">
         {/* Navigation Bar */}
         <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-emerald-100">
@@ -468,6 +543,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
           })}
         </div>
       </div>
+      )}
     </div>
   );
 };

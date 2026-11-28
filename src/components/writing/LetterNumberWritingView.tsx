@@ -21,6 +21,7 @@ import {
   getAlphabetForLanguage,
 } from '../../data/alphabetNumbersData';
 import { soundFx, speakLanguage, SupportedSpeechLang } from '../../utils/audio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { SyllablesReadingView } from './SyllablesReadingView';
 import { VisualMathView } from './VisualMathView';
 import { BigWordsProgressiveView } from './BigWordsProgressiveView';
@@ -33,6 +34,7 @@ interface LetterNumberWritingViewProps {
   initialStage?: LearningStage;
   onTaskProgress?: (taskId: 'writing' | 'syllables' | 'math') => void;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 // 6 Fun Magic Pen Colors for Kids
@@ -51,6 +53,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
   initialStage = 'letters_numbers',
   onTaskProgress,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   // Top Stage Switcher: Harf & Son, Bo'g'inlab O'qish, Qo'shish & Ayirish
   const [currentStage, setCurrentStage] = useState<LearningStage>(initialStage);
@@ -109,21 +112,26 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
     }
   };
 
-  // Canvas Drawing Handlers
-  const getCanvasCoords = (e: React.MouseEvent | React.TouchEvent) => {
+  // Canvas Drawing Handlers (Pointer Events with coordinate scaling for multi-touch dual play)
+  const getCanvasCoords = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas) return { x: 0, y: 0 };
     const rect = canvas.getBoundingClientRect();
-    const clientX = 'touches' in e ? e.touches[0].clientX : (e as React.MouseEvent).clientX;
-    const clientY = 'touches' in e ? e.touches[0].clientY : (e as React.MouseEvent).clientY;
+    const scaleX = rect.width > 0 ? canvas.width / rect.width : 1;
+    const scaleY = rect.height > 0 ? canvas.height / rect.height : 1;
     return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
+      x: (e.clientX - rect.left) * scaleX,
+      y: (e.clientY - rect.top) * scaleY,
     };
   };
 
-  const handlePointerDown = (e: React.MouseEvent | React.TouchEvent) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     e.preventDefault();
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore capture failure cleanly
+    }
     setIsDrawing(true);
     const coords = getCanvasCoords(e);
     setDrawnPoints((prev) => [...prev, coords]);
@@ -143,7 +151,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
     ctx.stroke();
   };
 
-  const handlePointerMove = (e: React.MouseEvent | React.TouchEvent) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!isDrawing) return;
     e.preventDefault();
     const coords = getCanvasCoords(e);
@@ -172,6 +180,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
       const msg = currentLangDetail.wrongFeedback;
       setFeedbackMessage(msg);
       soundFx.playGentleRetry();
+      recordTopicAttempt('letters_writing', false, `${currentItem.symbol}`);
       speakLanguage(msg, lang as SupportedSpeechLang);
       return;
     }
@@ -254,6 +263,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
       const msg = currentLangDetail.correctFeedback;
       setFeedbackMessage(msg);
       soundFx.playSuccess();
+      recordTopicAttempt('letters_writing', true, `${currentItem.symbol}`);
       confetti({ particleCount: 65, spread: 75, origin: { y: 0.65 } });
       onEarnStars(2);
       onTaskProgress?.('writing');
@@ -268,6 +278,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
       const msg = currentLangDetail.wrongFeedback;
       setFeedbackMessage(msg);
       soundFx.playGentleRetry();
+      recordTopicAttempt('letters_writing', false, `${currentItem.symbol}`);
       speakLanguage(msg, lang as SupportedSpeechLang);
     }
   };
@@ -460,7 +471,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
   if (currentStage === 'math') {
     return (
       <div className="relative min-h-[calc(100vh-140px)] w-full pb-12 select-none">
-        <div className="max-w-5xl mx-auto px-3 sm:px-6 pt-2">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 pt-2">
           {stageHeader}
           <VisualMathView
             onEarnStars={onEarnStars}
@@ -477,27 +488,15 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
   const itemColor = currentItem?.color || '#388DFF';
 
   return (
-    <div className="relative min-h-[calc(100vh-140px)] w-full pb-12 select-none">
-      <div className="max-w-5xl mx-auto px-3 sm:px-6 pt-2">
+    <div className={`relative ${isDualPlayer ? 'w-full pb-2' : 'min-h-[calc(100vh-140px)] w-full pb-12'} select-none`}>
+      <div className={isDualPlayer ? 'w-full' : 'max-w-5xl mx-auto px-3 sm:px-6 pt-2'}>
         {/* Top 3 Learning Stages: Harf & Son -> Bo'g'inlab O'qish -> Qo'shish & Ayirish */}
-        {stageHeader}
-
-        {/* Cheerful Title Banner */}
-        <div className="text-center mb-3">
-          <div className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/95 text-slate-800 font-black text-sm sm:text-base shadow-md border-2 border-amber-300">
-            <span className="text-lg">✍️</span>
-            <span>Sehrli Harf & Sonlar</span>
-            <span className="text-amber-500 text-xs bg-amber-100 px-2 py-0.5 rounded-full font-bold">
-              Yozing & Sovg'a yuting! 🎁
-            </span>
-          </div>
-        </div>
+        {!isDualPlayer && stageHeader}
 
         {/* Claymorphic Controls Dashboard */}
         <div className="bg-white/95 backdrop-blur-md rounded-[28px] sm:rounded-[32px] p-3.5 sm:p-5 border-2 border-white/80 shadow-[0_8px_20px_rgba(0,0,0,0.08)] mb-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            {/* Left: Back button or icon */}
-            {onBack ? (
+            {onBack && !isDualPlayer && (
               <button
                 onClick={() => {
                   soundFx.playClick();
@@ -512,11 +511,6 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                 <ArrowLeft className="w-4 h-4 text-indigo-600" />
                 <span>Orqaga</span>
               </button>
-            ) : (
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-900 font-black text-xs sm:text-sm">
-                <span>🎨</span>
-                <span>Yozish & O'rganish</span>
-              </div>
             )}
 
             {/* 3 Languages Switcher (Tactile pills) */}
@@ -650,7 +644,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <PenTool className="w-4 h-4" />
-              <span>✍️ Yozish & Chizish</span>
+              <span>Yozish</span>
             </button>
 
             <button
@@ -672,7 +666,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>📖 O'qish & Eshitish</span>
+              <span>O'qish</span>
             </button>
 
             <button
@@ -694,7 +688,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
-              <span>🗂️ Barchasi ({items.length} ta)</span>
+              <span>Barchasi</span>
             </button>
           </div>
         </div>
@@ -801,7 +795,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                   title="Ovozli eshitish"
                 >
                   <Volume2 className="w-4 h-4 text-white animate-pulse" />
-                  <span className="hidden sm:inline">Eshitish 🔊</span>
+                  <span className="hidden sm:inline">Eshitish</span>
                 </button>
 
                 <button
@@ -823,10 +817,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               <div className="flex flex-col items-center">
                 {/* Magic Pen Colors Selector */}
                 <div className="flex items-center gap-2 sm:gap-3 mb-4 bg-slate-100/90 px-4 py-2 rounded-full border border-slate-200 shadow-xs">
-                  <span className="text-xs font-black text-slate-600 flex items-center gap-1">
-                    <Palette className="w-3.5 h-3.5 text-slate-500" />
-                    <span>Qalam rangi:</span>
-                  </span>
+                  <Palette className="w-4 h-4 text-slate-500" />
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     {PEN_COLORS.map((pen) => {
                       const isSel = selectedPenColor === pen.hex;
@@ -889,13 +880,10 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                       width={320}
                       height={320}
                       className="absolute inset-0 w-full h-full cursor-crosshair touch-none"
-                      onMouseDown={handlePointerDown}
-                      onMouseMove={handlePointerMove}
-                      onMouseUp={handlePointerUp}
-                      onMouseLeave={handlePointerUp}
-                      onTouchStart={handlePointerDown}
-                      onTouchMove={handlePointerMove}
-                      onTouchEnd={handlePointerUp}
+                      onPointerDown={handlePointerDown}
+                      onPointerMove={handlePointerMove}
+                      onPointerUp={handlePointerUp}
+                      onPointerCancel={handlePointerUp}
                     />
                   </div>
                 </div>
@@ -935,7 +923,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     className="px-5 py-2.5 rounded-2xl text-white font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all active:translate-y-1 cursor-pointer border border-white/60"
                   >
                     <RotateCcw className="w-4 h-4 text-white" />
-                    <span>Tozalash 🔄</span>
+                    <span>Tozalash</span>
                   </button>
 
                   {/* Tekshirish Button */}
@@ -948,7 +936,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     className="px-7 py-2.5 rounded-2xl text-white font-black text-sm sm:text-base flex items-center gap-2 transition-all active:translate-y-1 cursor-pointer border border-white/60 hover:brightness-105"
                   >
                     <Sparkles className="w-5 h-5 text-white animate-spin" />
-                    <span>Tekshirish 🪄</span>
+                    <span>Tekshirish</span>
                   </button>
 
                   {/* Keyingisi Button if correct */}
@@ -961,7 +949,8 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                       }}
                       className="px-6 py-2.5 rounded-2xl text-white font-black text-sm sm:text-base flex items-center gap-1.5 transition-all active:translate-y-1 cursor-pointer border border-white/60 animate-bounce-gentle"
                     >
-                      <span>Keyingi ➔</span>
+                      <span>Keyingi</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -1007,11 +996,6 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     {currentLangDetail.exampleWord}
                   </h2>
 
-                  {/* Phonetic / voice hint */}
-                  <p className="text-white/90 text-xs sm:text-sm font-bold mt-1 max-w-xs">
-                    "{currentLangDetail.voiceText}"
-                  </p>
-
                   {/* Giant 3D Audio Button */}
                   <button
                     onClick={handleSpeakCurrent}
@@ -1019,10 +1003,10 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                       backgroundColor: '#FFFFFF',
                       boxShadow: '0 5px 0px #CBD5E1, 0 8px 14px rgba(0,0,0,0.2)',
                     }}
-                    className="mt-6 px-7 py-3 rounded-full text-slate-800 font-black text-sm sm:text-base flex items-center gap-2 border border-slate-200 transition-all active:translate-y-1 cursor-pointer hover:bg-amber-50"
+                    className="mt-5 px-7 py-3 rounded-full text-slate-800 font-black text-sm sm:text-base flex items-center gap-2 border border-slate-200 transition-all active:translate-y-1 cursor-pointer hover:bg-amber-50"
                   >
                     <Volume2 className="w-5 h-5 text-orange-500 animate-pulse" />
-                    <span>Ovozli eshitish 🔊</span>
+                    <span>Eshitish</span>
                   </button>
                 </div>
 
@@ -1048,7 +1032,8 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     }}
                     className="px-5 py-2 rounded-2xl text-white font-black text-xs sm:text-sm flex items-center gap-1 border border-white/60 transition-all active:translate-y-1 cursor-pointer"
                   >
-                    <span>Keyingi ➔</span>
+                    <span>Keyingi</span>
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               </div>
@@ -1056,11 +1041,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
 
             {/* Bottom 3D Quick-Select Track (Bricks) */}
             <div className="mt-6 pt-4 border-t-2 border-slate-100">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-black text-slate-500 flex items-center gap-1">
-                  <span>💡</span>
-                  <span>Tezkor tanlash ({items.length} ta):</span>
-                </span>
+              <div className="flex items-center justify-end mb-2">
                 <button
                   onClick={() => {
                     soundFx.playClick();
@@ -1069,7 +1050,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                   className="text-xs font-black text-indigo-600 hover:text-indigo-800 cursor-pointer flex items-center gap-1"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>Jadvalda ko'rish</span>
+                  <span>Barchasi</span>
                 </button>
               </div>
 

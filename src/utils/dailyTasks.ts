@@ -1,4 +1,4 @@
-export type DailyTaskId = 'lessons' | 'writing' | 'syllables' | 'math' | 'games';
+export type DailyTaskId = 'lessons' | 'writing' | 'syllables' | 'math' | 'tales' | 'games';
 
 export interface DailyTaskItem {
   id: DailyTaskId;
@@ -8,7 +8,7 @@ export interface DailyTaskItem {
   current: number;
   unit: string;
   description: string;
-  section: 'lessons' | 'writing' | 'games';
+  section: 'lessons' | 'writing' | 'tales' | 'games';
 }
 
 export interface DailyTasksState {
@@ -29,7 +29,7 @@ export const getTodayDateKey = (): string => {
 
 export const TASK_CONFIG: Record<
   DailyTaskId,
-  { title: string; emoji: string; target: number; unit: string; description: string; section: 'lessons' | 'writing' | 'games' }
+  { title: string; emoji: string; target: number; unit: string; description: string; section: 'lessons' | 'writing' | 'tales' | 'games' }
 > = {
   lessons: {
     title: 'Rasmli darslar',
@@ -63,6 +63,14 @@ export const TASK_CONFIG: Record<
     description: 'Rasmli matematika masalalarini yechish',
     section: 'writing',
   },
+  tales: {
+    title: "O'zbek ertaklari",
+    emoji: '📚',
+    target: 1,
+    unit: 'ta ertak',
+    description: "Qiziqarli ertakni o'qish va tinglash",
+    section: 'tales',
+  },
   games: {
     title: "Aqlli o'yinlar",
     emoji: '🎮',
@@ -95,6 +103,7 @@ export const getDailyTasksState = (): DailyTasksState => {
       writing: 0,
       syllables: 0,
       math: 0,
+      tales: 0,
       games: 0,
     },
     unlockedDiploma: false,

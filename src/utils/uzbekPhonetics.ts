@@ -1,6 +1,6 @@
-// Uzbek phonetics & pronunciation normalizer
-// Ensures pure Uzbek pronunciation without foreign accents,
-// with unhurried pacing, natural pauses at punctuation, and warm human intonation.
+// Uzbek & multilingual speech phonetics and text normalizer
+// Ensures pure, clear pronunciation without foreign accent drift,
+// clean markdown/emoji stripping, natural punctuation pauses, and crisp short tokens.
 
 export const UZBEK_ALPHABET_LETTERS = new Set([
   'A', 'B', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
@@ -43,18 +43,14 @@ export function numberToUzbekWords(num: number): string {
 }
 
 /**
- * Converts Uzbek Latin text into standard Russian Cyrillic phonemes.
- * Specially designed for browser voice synthesizers without native Uzbek:
- * Maps special Uzbek sounds to standard Cyrillic so no letters are ever skipped or mispronounced.
+ * Converts Uzbek Latin text into standard Cyrillic phonemes for fallback synthesis.
  */
 export function uzbekLatinToCyrillic(latinText: string): string {
   if (!latinText) return "";
 
   let s = latinText;
-  // Normalize apostrophes
   s = s.replace(/[ʻʼ‘’`]/g, "'");
 
-  // Multi-character letters (case-insensitive with preserving casing)
   s = s.replace(/o[']/gi, (m) => (m[0] === 'O' ? 'О' : 'о'));
   s = s.replace(/g[']/gi, (m) => (m[0] === 'G' ? 'Г' : 'г'));
   s = s.replace(/sh/gi, (m) => (m[0] === 'S' ? 'Ш' : 'ш'));
@@ -79,8 +75,7 @@ export function uzbekLatinToCyrillic(latinText: string): string {
 }
 
 /**
- * Converts Uzbek Latin text into phonetic Turkish equivalents for Turkish TTS engines.
- * Maps Q -> K, X -> H, G' -> Ğ, O' -> O, SH -> Ş, CH -> Ç
+ * Converts Uzbek Latin text into phonetic Turkish equivalents for Turkish fallback engines.
  */
 export function uzbekLatinToTurkic(latinText: string): string {
   if (!latinText) return "";
@@ -136,11 +131,39 @@ export function formatWordSyllablesForSpeech(
 }
 
 /**
+ * Strips markdown tokens, decorative emojis, variation selectors, and excess symbols
+ * so the neural TTS reads cleanly without stuttering or pronouncing punctuation marks.
+ */
+function stripMarkdownAndSymbols(input: string): string {
+  let text = input;
+
+  // Strip Markdown formatting from AI responses or rich copy
+  text = text.replace(/```[\s\S]*?```/g, " ");
+  text = text.replace(/`([^`]*)`/g, "$1");
+  text = text.replace(/\*\*([^*]+)\*\*/g, "$1");
+  text = text.replace(/\*([^*]+)\*/g, "$1");
+  text = text.replace(/__([^_]+)__/g, "$1");
+  text = text.replace(/^\s{0,3}#{1,6}\s+/gm, "");
+  text = text.replace(/^\s*[-*•]\s+/gm, "");
+
+  // Remove zero-width joiners, variation selectors, and all emoji/dingbat Unicode ranges
+  text = text.replace(/[\u200D\uFE0E\uFE0F]/g, "");
+  text = text.replace(/[\u{1F000}-\u{1FAFF}]/gu, " ");
+  text = text.replace(/[\u{2600}-\u{27BF}]/gu, " ");
+  text = text.replace(/[\u{2300}-\u{23FF}]/gu, " ");
+
+  // Replace em/en dashes with natural breath commas
+  text = text.replace(/\s*[—–]\s*/g, ", ");
+
+  return text;
+}
+
+/**
  * Transforms raw text to conform strictly with Uzbek phonetic rules:
  * - Unhurried, smooth cadence with clear micro-pauses at punctuation
- * - Translates emojis and symbols into meaningful spoken words
- * - Handles loanwords and abbreviations properly
- * - Formats single letters and numbers for crystal-clear auditory recognition
+ * - Translates reward emojis and math/units into crisp spoken Uzbek words
+ * - Strips leftover emojis & markdown
+ * - Formats single letters, syllables, and numbers for crystal-clear auditory recognition
  */
 export function prepareUzbekSpeechText(rawText: string): string {
   if (!rawText || !rawText.trim()) return "";
@@ -150,42 +173,46 @@ export function prepareUzbekSpeechText(rawText: string): string {
   // Normalize all variations of apostrophes to standard quote '
   text = text.replace(/[ʻʼ‘’`]/g, "'");
 
-  // Remove or translate emojis into natural Uzbek speech
+  // Translate reward emojis into meaningful spoken Uzbek before stripping remaining emojis
   text = text.replace(/⭐\s*\+(\d+)/g, " qo'shimcha $1 ta yulduzcha ");
   text = text.replace(/⭐/g, " yulduzcha ");
   text = text.replace(/🎁/g, " sovg'a ");
   text = text.replace(/🏆/g, " kubok ");
-  text = text.replace(/🎈/g, " ");
-  text = text.replace(/✨/g, " ");
-  text = text.replace(/🎉/g, " ");
-  text = text.replace(/👏/g, " ");
   text = text.replace(/🧸/g, " o'yinchoq ");
-  text = text.replace(/[\u{1F300}-\u{1F9FF}]/gu, " "); // Strip remaining extraneous emojis
 
-  // If text is purely an isolated single number (e.g. "1", "15", "99")
-  if (/^\d+$/.test(text)) {
-    const num = parseInt(text, 10);
+  text = stripMarkdownAndSymbols(text);
+
+  // Strip trailing exclamation/question/period for isolated letter/number/syllable checks (e.g. "A!", "5!")
+  const bareToken = text.replace(/[!?.]+$/g, "").trim();
+
+  // Isolated pure number (e.g. "1", "15", "99")
+  if (/^\d+$/.test(bareToken)) {
+    const num = parseInt(bareToken, 10);
     const words = numberToUzbekWords(num);
     if (words) {
       return `${words} soni`;
     }
   }
 
-  // If text is purely a single alphabet letter (e.g. "A", "B", "O'", "G'")
-  const upperTrimmed = text.toUpperCase();
-  if (UZBEK_ALPHABET_LETTERS.has(upperTrimmed) && !text.includes(" ") && !text.toLowerCase().includes("harf")) {
-    return `${upperTrimmed} harfi`;
+  // Isolated alphabet letter (e.g. "A", "B", "O'", "G'", "Sh", "Ch", "Ng")
+  // Format multi-letter digraphs as TitleCase ("Sh harfi", "Ch harfi", "Ng harfi") so TTS never spells S-H
+  const upperTrimmed = bareToken.toUpperCase();
+  if (
+    UZBEK_ALPHABET_LETTERS.has(upperTrimmed) &&
+    !bareToken.includes(" ") &&
+    !bareToken.toLowerCase().includes("harf")
+  ) {
+    const spokenLetter =
+      upperTrimmed.charAt(0).toUpperCase() + upperTrimmed.slice(1).toLowerCase();
+    return `${spokenLetter} harfi`;
   }
 
-  // If text is a single isolated syllable in all caps (e.g. "BO", "LA", "DA", "TOB", "SHUK")
+  // Isolated syllable in all caps (e.g. "BO", "LA", "DA", "TOB", "SHUK")
   if (
-    !text.includes(" ") &&
-    text.length >= 2 &&
-    text.length <= 4 &&
-    text === text.toUpperCase() &&
-    !text.toLowerCase().includes("bo'g'in")
+    /^[A-Z']{2,4}$/.test(bareToken) &&
+    !["OK", "AI", "UZ", "RU", "EN", "TV"].includes(bareToken)
   ) {
-    const titleSyl = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+    const titleSyl = bareToken.charAt(0).toUpperCase() + bareToken.slice(1).toLowerCase();
     return `${titleSyl} bo'g'ini. ${titleSyl}!`;
   }
 
@@ -201,7 +228,7 @@ export function prepareUzbekSpeechText(rawText: string): string {
   text = text.replace(/\s*-\s*/g, " ayruv ");
   text = text.replace(/\s*=\s*/g, " teng ");
 
-  // Unit abbreviations expansion for children
+  // Unit abbreviations expansion
   text = text.replace(/\b(\d+)\s*sm\b/gi, "$1 santimetr");
   text = text.replace(/\b(\d+)\s*kg\b/gi, "$1 kilogramm");
   text = text.replace(/\b(\d+)\s*m\b/gi, "$1 metr");
@@ -212,23 +239,49 @@ export function prepareUzbekSpeechText(rawText: string): string {
   text = text.replace(/\bOK\b/gi, "yaxshi");
   text = text.replace(/\bAI\b/gi, "sun'iy intellekt");
 
-  // If text contains words in ALL CAPS (like "BOLA", "OLMA"), convert them to TitleCase/lowercase
-  // so synthesizers never spell them out as acronym letters
-  text = text.replace(/\b[A-ZА-Я]{2,}\b/g, (match) => {
+  // Convert ALL CAPS words (including apostrophes like O'G'IL, BOLALAR) to TitleCase
+  // so synthesizers never spell them out letter-by-letter
+  text = text.replace(/(?<![A-Za-z'])[A-ZА-Я][A-ZА-Я']{1,}(?![A-Za-z'])/g, (match) => {
+    const clean = match.replace(/^'+|'+$/g, "");
+    if (clean.length < 2) return match;
     return match.charAt(0).toUpperCase() + match.slice(1).toLowerCase();
   });
 
-  // Punctuation and cadence:
-  // "Sur'at va Pauza: Shoshilmasdan, ravon o'qi. Tinish belgilariga (vergul, nuqta) qat'iy rioya qilgan holda kerakli joylarda qisqa pauzalar tashla."
+  // Punctuation and cadence: natural micro-pauses
   text = text.replace(/\s*,\s*/g, ", ");
   text = text.replace(/\s*\.\s*/g, ". ");
   text = text.replace(/\s*!\s*/g, "! ");
   text = text.replace(/\s*\?\s*/g, "? ");
   text = text.replace(/\s*;\s*/g, ", ");
   text = text.replace(/\s*:\s*/g, ", ");
-  text = text.replace(/\s+-\s+/g, ", "); // dashes to gentle breath pauses
+  text = text.replace(/\s+-\s+/g, ", ");
 
-  // Clean excessive spaces
+  // Collapse stray repeated punctuation like ", ." or ",,"
+  text = text.replace(/([,.!?])\s*([,.!?])+/g, "$1 ");
+  text = text.replace(/\s+/g, " ").trim();
+
+  return text;
+}
+
+/**
+ * Normalizes speech text uniformly for Uzbek, Russian, or English.
+ */
+export function prepareSpeechText(rawText: string, lang: 'uz' | 'ru' | 'en' = 'uz'): string {
+  if (!rawText || !rawText.trim()) return "";
+
+  if (lang === 'uz') {
+    return prepareUzbekSpeechText(rawText);
+  }
+
+  let text = stripMarkdownAndSymbols(rawText.trim());
+  text = text.replace(/\s*,\s*/g, ", ");
+  text = text.replace(/\s*\.\s*/g, ". ");
+  text = text.replace(/\s*!\s*/g, "! ");
+  text = text.replace(/\s*\?\s*/g, "? ");
+  text = text.replace(/\s*;\s*/g, ", ");
+  text = text.replace(/\s*:\s*/g, ", ");
+  text = text.replace(/\s+-\s+/g, ", ");
+  text = text.replace(/([,.!?])\s*([,.!?])+/g, "$1 ");
   text = text.replace(/\s+/g, " ").trim();
 
   return text;

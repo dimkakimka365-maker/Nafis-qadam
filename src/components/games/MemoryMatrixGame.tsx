@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, RotateCcw, ArrowRight, Trophy, Sparkles, Star, Lightbulb, Play } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { soundFx, speakUzbek } from '../../utils/audio';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { UserProfile } from '../../types';
 import candyBg from '../../assets/images/fairytale_candy_castle_1788798177338.jpg';
 
@@ -10,6 +11,7 @@ interface MemoryMatrixGameProps {
   onBack?: () => void;
   userProfile?: UserProfile | null;
   onAwardGift?: () => void;
+  isDualPlayer?: boolean;
 }
 
 interface MatrixLevelConfig {
@@ -55,8 +57,10 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
   onBack,
   userProfile,
   onAwardGift,
+  isDualPlayer = false,
 }) => {
   const getInitialLevelIdx = (): number => {
+    if (isDualPlayer) return 0;
     if (!userProfile?.age) return 0;
     if (userProfile.age <= 4) return 0; // 2x2
     if (userProfile.age <= 6) return 2; // 3x3
@@ -71,6 +75,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
   const [score, setScore] = useState<number>(0);
   const [autoAdvanceSec, setAutoAdvanceSec] = useState<number | null>(null);
   const [highestUnlocked, setHighestUnlocked] = useState<number>(() => {
+    if (isDualPlayer) return 0;
     try {
       const saved = localStorage.getItem('memory_matrix_highest');
       return saved ? parseInt(saved, 10) : 0;
@@ -131,6 +136,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
       // Check if all targets found!
       if (nextSelected.length === targetIndices.length) {
         soundFx.playSuccess();
+        recordTopicAttempt('memory_attention', true, `Matritsa ${config.level}-daraja`);
         confetti({ particleCount: 70, spread: 80, origin: { y: 0.6 } });
         setPhase('success');
         setScore((prev) => prev + 10 * config.level);
@@ -141,10 +147,12 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
         const nextLvl = currentLevelIdx + 1;
         if (nextLvl > highestUnlocked) {
           setHighestUnlocked(nextLvl);
-          try {
-            localStorage.setItem('memory_matrix_highest', nextLvl.toString());
-          } catch {
-            // ignore
+          if (!isDualPlayer) {
+            try {
+              localStorage.setItem('memory_matrix_highest', nextLvl.toString());
+            } catch {
+              // ignore
+            }
           }
         }
 
@@ -169,6 +177,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
     } else {
       // Wrong cell clicked!
       soundFx.playGentleRetry();
+      recordTopicAttempt('memory_attention', false, `Matritsa ${config.level}-daraja`);
       setWrongIndex(idx);
       setPhase('fail');
       speakUzbek("Deyarli topdingiz! Mana bular edi.");
@@ -197,6 +206,12 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
 
   // Cell dimension class based on gridSize
   const getCellSizeClass = () => {
+    if (isDualPlayer) {
+      if (config.gridSize === 2) return 'w-20 h-20 sm:w-22 sm:h-22 text-2xl';
+      if (config.gridSize === 3) return 'w-14 h-14 sm:w-16 sm:h-16 text-xl';
+      if (config.gridSize === 4) return 'w-12 h-12 sm:w-14 sm:h-14 text-lg';
+      return 'w-10 h-10 sm:w-11 sm:h-11 text-base';
+    }
     if (config.gridSize === 2) return 'w-24 h-24 sm:w-28 sm:h-28 text-3xl';
     if (config.gridSize === 3) return 'w-18 h-18 sm:w-22 sm:h-22 text-2xl';
     if (config.gridSize === 4) return 'w-14 h-14 sm:w-18 sm:h-18 text-xl';
@@ -204,7 +219,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
   };
 
   return (
-    <div className="relative w-full max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-700/60 select-none my-2">
+    <div className={`relative w-full ${isDualPlayer ? '' : 'max-w-4xl mx-auto my-2'} rounded-3xl overflow-hidden shadow-2xl border-4 border-slate-700/60 select-none`}>
       {/* Background Image: Fairytale Candy Castle from user screenshot */}
       <div className="absolute inset-0 -z-10">
         <img
@@ -215,7 +230,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
         <div className="absolute inset-0 bg-[#0c1222]/75 backdrop-blur-[3px]" />
       </div>
 
-      <div className="p-4 sm:p-6 flex flex-col items-center">
+      <div className={`${isDualPlayer ? 'p-3 sm:p-4' : 'p-4 sm:p-6'} flex flex-col items-center`}>
         {/* Top Header Bar with Minimal Text & High Visual Appeal */}
         <div className="w-full flex items-center justify-between pb-3 mb-3 border-b border-white/15 text-white">
           <div className="flex items-center gap-2 sm:gap-3">
@@ -223,12 +238,12 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
               🧠
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-lg sm:text-xl font-black tracking-wide text-white drop-shadow-md">
+              <span className="text-base sm:text-lg font-black tracking-wide text-white drop-shadow-md">
                 Xotira Matritsasi
               </span>
               <button
                 onClick={handleVoicePrompt}
-                className="p-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 transition-transform active:scale-90"
+                className="p-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 transition-transform active:scale-90 cursor-pointer"
                 title="Ovozli eshitish"
               >
                 <Volume2 className="w-4 h-4" />
@@ -238,7 +253,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
 
           {/* Badges on Top-Right */}
           <div className="flex items-center gap-2">
-            {userProfile && (
+            {userProfile && !isDualPlayer && (
               <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#090d19]/90 border border-amber-400/40 text-amber-300 font-black text-xs shadow-md">
                 <span>{userProfile.avatar}</span>
                 <span>{userProfile.firstName} ({userProfile.age} yosh)</span>

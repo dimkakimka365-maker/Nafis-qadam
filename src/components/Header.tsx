@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Volume2, VolumeX, Edit3, Image as ImageIcon, Camera, Upload } from 'lucide-react';
+import { Volume2, VolumeX, Edit3, Camera } from 'lucide-react';
 import { UserProfile } from '../types';
 import { soundFx, speakUzbek } from '../utils/audio';
 import { AnimalCharacterGraphic } from './common/AnimalCharacterGraphic';
@@ -22,6 +22,7 @@ interface HeaderProps {
   onOpenDailyTasks: () => void;
   currentBgTheme?: 'candy' | 'sky';
   onToggleBgTheme?: () => void;
+  onOpenAi?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -40,6 +41,7 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenDailyTasks,
   currentBgTheme = 'candy',
   onToggleBgTheme,
+  onOpenAi,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const displayName = userProfile
@@ -64,12 +66,6 @@ export const Header: React.FC<HeaderProps> = ({
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
-  };
-
-  const handleMascotGreet = () => {
-    soundFx.playClick();
-    speakUzbek("Bolajon profili va rasmi");
-    onOpenProfile();
   };
 
   const handleStarsClick = () => {
@@ -157,20 +153,14 @@ export const Header: React.FC<HeaderProps> = ({
             className="hidden xs:block text-left group cursor-pointer"
             title="Profilni ochish"
           >
-            <div className="flex items-center gap-1">
-              <span className="text-sm sm:text-base font-black text-slate-900 tracking-tight group-hover:text-amber-700 transition-colors">
-                {displayName}
-              </span>
-              <span className="text-xs sm:text-sm">✨</span>
-            </div>
-            <p className="text-[10px] sm:text-xs font-bold text-amber-800 flex items-center gap-1">
-              <span>{age ? `${age} yosh` : "Profil"}</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-amber-700 hover:text-amber-900 font-black flex items-center gap-0.5">
-                <Camera className="w-3 h-3" />
-                <span>Rasm</span>
-              </span>
-            </p>
+            <span className="text-sm sm:text-base font-black text-slate-900 tracking-tight group-hover:text-amber-700 transition-colors block leading-tight">
+              {displayName}
+            </span>
+            {age && (
+              <p className="text-[10px] sm:text-xs font-bold text-amber-800 leading-tight">
+                {age} yosh
+              </p>
+            )}
           </button>
 
           {/* 3D Profile Edit Button */}
@@ -202,8 +192,22 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Stars, Daily Tasks, Gifts, and Sound Controls in 3D */}
+        {/* Stars, Daily Tasks, Gifts, AI, and Sound Controls in 3D */}
         <div className="flex items-center gap-1 sm:gap-2">
+          {onOpenAi && (
+            <button
+              onClick={() => {
+                soundFx.playClick();
+                speakUzbek("AI Ustoz va tahlil bo'limi");
+                onOpenAi();
+              }}
+              className="px-2 sm:px-3 py-1.5 rounded-2xl bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 border-2 border-cyan-200 border-b-[4px] border-b-blue-800 text-white font-black text-xs flex items-center gap-1 shadow-[0_3px_0_#1e40af] active:translate-y-1 active:border-b-2 active:shadow-none cursor-pointer"
+              title="AI Ustoz: Bola tahlili va savol-javob"
+            >
+              <span className="text-sm sm:text-base">🤖</span>
+              <span className="hidden md:inline">AI</span>
+            </button>
+          )}
           {/* Daily Tasks / Diploma 3D Button */}
           <button
             onClick={handleTasksClick}
@@ -226,9 +230,6 @@ export const Header: React.FC<HeaderProps> = ({
                 ? 'Diplom!'
                 : `${dailyCompletedCount}/${dailyTotalCount}`}
             </span>
-            {!isDiplomaUnlocked && (
-              <span className="text-[10px] opacity-70">🔒</span>
-            )}
           </button>
 
           {/* 3D Big Golden Stars Pill */}
@@ -248,7 +249,6 @@ export const Header: React.FC<HeaderProps> = ({
             title="Sehrli Sovg'alar Sandig'ini ochish"
           >
             <span className="text-base sm:text-lg animate-bounce-gentle">🎁</span>
-            <span className="hidden xs:inline">Sovg'a:</span>
             <span className="bg-white/25 px-1.5 py-0.5 rounded-lg text-white font-black">
               {totalGifts}
             </span>

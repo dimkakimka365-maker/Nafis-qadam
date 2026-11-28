@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Volume2, X, Sparkles, ArrowLeft, ArrowRight, Home, Flame, Award, ChevronLeft, ChevronRight, Globe } from 'lucide-react';
+import { Volume2, X, ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PictureCard } from '../data/lessonsData';
 import { ThreeDCardGraphic } from './lessons/ThreeDCardGraphic';
 import { soundFx, speakUzbek, speakLanguage } from '../utils/audio';
+import { recordTopicAttempt } from '../utils/learningAnalytics';
 import {
   getProgressiveSet,
   PROGRESSIVE_CATEGORIES,
@@ -98,6 +99,13 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
     setSelectedCard(card);
     onEarnStars(1);
     onTaskProgress?.();
+    const mappedTopic =
+      card.category === 'shapes'
+        ? 'shapes'
+        : card.category === 'numbers'
+        ? 'numbers'
+        : 'words_nature';
+    recordTopicAttempt(mappedTopic, true, card.name);
 
     setStudiedCardIds((prev) => {
       const next = new Set(prev);
@@ -222,30 +230,19 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                 <span>Qaytish</span>
               </button>
             )}
-
-            {/* Set Level Badge */}
-            <div className="flex items-center gap-1.5 bg-amber-500 text-white font-black text-xs sm:text-sm px-3 sm:px-3.5 py-1.5 rounded-2xl shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 text-yellow-200" />
-              <span>{currentSet.badge}</span>
-            </div>
           </div>
 
-          {/* Set Title & Difficulty Info */}
-          <div className="hidden md:flex flex-col items-center text-center">
-            <h2 className="text-slate-800 font-black text-base lg:text-lg leading-tight">
-              {currentSet.title}
-            </h2>
-            <p className="text-slate-500 font-bold text-xs">
-              {currentSet.subtitle}
-            </p>
-          </div>
+          {/* Set Title */}
+          <h2 className="hidden md:block text-slate-800 font-black text-base lg:text-lg leading-tight text-center">
+            {currentSet.title}
+          </h2>
 
-          {/* Quick Pack Steppers (Oldingi / Keyingi) */}
+          {/* Quick Pack Steppers */}
           <div className="flex items-center gap-1.5">
             <button
               onClick={handlePrevSet}
               disabled={currentSetIndex === 0}
-              title="Oldingi to'plamga qaytish"
+              aria-label="Oldingi"
               className={`p-2 rounded-xl font-black text-xs transition-all ${
                 currentSetIndex === 0
                   ? 'bg-slate-100 text-slate-300 cursor-not-allowed'
@@ -255,29 +252,25 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
               <ChevronLeft className="w-5 h-5" />
             </button>
 
-            <span className="font-black text-xs sm:text-sm text-slate-700 px-1">
-              {currentSetIndex + 1}-to'plam
+            <span className="font-black text-xs sm:text-sm text-slate-700 px-1.5 tabular-nums">
+              #{currentSetIndex + 1}
             </span>
 
             <button
               onClick={handleNextSet}
-              title="Keyingi yangi to'plam"
-              className="p-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xs transition-all active:scale-90 cursor-pointer shadow-xs flex items-center gap-1"
+              aria-label="Keyingi"
+              className="p-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-black text-xs transition-all active:scale-90 cursor-pointer shadow-xs flex items-center"
             >
-              <span className="hidden sm:inline text-xs font-black">Keyingi</span>
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {/* Mobile Set Title Display */}
-        <div className="md:hidden bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 rounded-2xl p-2.5 mb-3 border border-amber-200 text-center">
+        <div className="md:hidden bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 rounded-2xl p-2 mb-3 border border-amber-200 text-center">
           <h2 className="text-slate-800 font-black text-sm leading-tight">
             {currentSet.title}
           </h2>
-          <p className="text-slate-500 font-bold text-xs mt-0.5">
-            {currentSet.subtitle}
-          </p>
         </div>
 
         {/* Category Pills Switcher */}
@@ -297,11 +290,6 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
               >
                 <span className="text-lg sm:text-xl">{cat.emoji}</span>
                 <span>{cat.name}</span>
-                {cat.id === 'all' && (
-                  <span className="text-xs bg-white/20 font-black px-1.5 py-0.5 rounded-full ml-0.5">
-                    Cheksiz ✨
-                  </span>
-                )}
               </button>
             );
           })}
@@ -309,17 +297,16 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
 
         {/* Set Completion Progress Bar */}
         <div className="mt-2 mb-3 bg-white/80 rounded-2xl p-2.5 sm:p-3 border border-amber-100 flex items-center gap-3 shadow-xs">
-          <div className="flex items-center gap-1 text-amber-600 font-black text-xs shrink-0">
-            <Award className="w-4 h-4 text-amber-500" />
-            <span>To'plam o'zlashtirildi: {completedCountInSet} / {cards.length}</span>
-          </div>
+          <span className="text-amber-600 font-black text-xs tabular-nums shrink-0">
+            {completedCountInSet} / {cards.length}
+          </span>
           <div className="flex-1 bg-amber-100 rounded-full h-3 overflow-hidden">
             <div
               className="bg-gradient-to-r from-amber-500 to-emerald-500 h-full rounded-full transition-all duration-300"
               style={{ width: `${setPercent}%` }}
             />
           </div>
-          <span className="text-xs font-black text-slate-600 shrink-0">{setPercent}%</span>
+          <span className="text-xs font-black text-slate-600 tabular-nums shrink-0">{setPercent}%</span>
         </div>
 
         {/* Claymorphic 3D Cards Grid (12 or 8 cards) */}
@@ -387,49 +374,41 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                   </div>
                 )}
 
-                {/* Bottom Pill Button: "🔊 Eshitish" */}
-                <div className="w-auto px-4 sm:px-6 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center gap-1.5 text-slate-800 font-black text-xs sm:text-sm group-hover:bg-amber-50 group-active:scale-95 transition-all">
-                  <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 shrink-0" />
-                  <span>Eshitish</span>
+                {/* Bottom Pill Button: clean speaker icon */}
+                <div className="w-11 h-8 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center group-hover:bg-amber-50 group-active:scale-95 transition-all">
+                  <Volume2 className="w-4 h-4 text-orange-500 fill-orange-500 shrink-0" />
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Bottom Endless Progression & Back Navigation Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-8 bg-white/95 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-2 border-amber-200 shadow-md">
-          {/* Back / Previous Pack */}
-          <div className="flex items-center gap-2">
-            <button
-              id="btn-bottom-prev-pack"
-              onClick={handlePrevSet}
-              disabled={currentSetIndex === 0}
-              className={`px-4 py-2.5 sm:py-3 rounded-2xl font-black text-xs sm:text-sm flex items-center gap-2 transition-all ${
-                currentSetIndex === 0
-                  ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
-                  : 'bg-white hover:bg-amber-50 text-slate-800 border-2 border-slate-300 shadow-sm active:scale-95 cursor-pointer'
-              }`}
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Oldingi to'plamga qaytish</span>
-            </button>
-          </div>
+        {/* Bottom Progression & Back Navigation Bar */}
+        <div className="flex items-center justify-between gap-3 mt-8 bg-white/95 backdrop-blur-sm rounded-3xl p-3.5 sm:p-4 border-2 border-amber-200 shadow-md">
+          <button
+            id="btn-bottom-prev-pack"
+            onClick={handlePrevSet}
+            disabled={currentSetIndex === 0}
+            className={`px-4 py-2.5 rounded-2xl font-black text-xs sm:text-sm flex items-center gap-2 transition-all ${
+              currentSetIndex === 0
+                ? 'bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200'
+                : 'bg-white hover:bg-amber-50 text-slate-800 border-2 border-slate-300 shadow-sm active:scale-95 cursor-pointer'
+            }`}
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Oldingi</span>
+          </button>
 
-          {/* Current Set Index Info */}
-          <div className="text-center font-black text-xs sm:text-sm text-slate-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
-            <span>To'plam raqami: </span>
-            <span className="text-amber-600 text-base sm:text-lg">#{currentSetIndex + 1}</span>
-            <span className="text-xs text-slate-400 ml-1">(Cheksiz davom etadi)</span>
-          </div>
+          <span className="text-amber-600 font-black text-base sm:text-lg tabular-nums">
+            #{currentSetIndex + 1}
+          </span>
 
-          {/* Next Harder Pack (Endless progression!) */}
           <button
             id="btn-bottom-next-pack"
             onClick={handleNextSet}
-            className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:shadow-xl active:scale-95 cursor-pointer transition-all"
+            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:shadow-xl active:scale-95 cursor-pointer transition-all"
           >
-            <span>Keyingi to'plam (Qiyinroq va yangi) 🚀</span>
+            <span>Keyingi</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -581,14 +560,14 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                   className="px-5 sm:px-6 py-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 font-black text-sm sm:text-base inline-flex items-center gap-2 shadow-lg transition-transform active:scale-95 cursor-pointer"
                 >
                   <Volume2 className="w-5 h-5 text-orange-500 fill-orange-500" />
-                  <span>Eshitish 🔊</span>
+                  <span>Eshitish</span>
                 </button>
 
                 <button
                   onClick={handleModalNext}
                   className="p-2.5 sm:px-5 sm:py-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 font-black text-sm sm:text-base flex items-center gap-1.5 transition-all shadow-lg active:scale-95 cursor-pointer animate-bounce-gentle"
                 >
-                  <span>{currentModalIndex < cards.length - 1 ? 'Keyingi' : "Yangi to'plam 🚀"}</span>
+                  <span>Keyingi</span>
                   <ArrowRight className="w-4 h-4 text-emerald-600" />
                 </button>
               </div>

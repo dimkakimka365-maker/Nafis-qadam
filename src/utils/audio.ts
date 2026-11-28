@@ -1,10 +1,11 @@
 // Web Audio API synthesizer for positive reinforcement & speech synthesis helper
 
-import { prepareUzbekSpeechText, uzbekLatinToCyrillic, uzbekLatinToTurkic } from './uzbekPhonetics';
+import { prepareSpeechText, prepareUzbekSpeechText, uzbekLatinToCyrillic, uzbekLatinToTurkic } from './uzbekPhonetics';
 
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private soundEnabled: boolean = true;
+  private chimeHoldUntil: number = 0;
 
   constructor() {
     // Lazy initialized on first user interaction
@@ -12,6 +13,14 @@ class SoundEngine {
 
   public isEnabled(): boolean {
     return this.soundEnabled;
+  }
+
+  public getRemainingChimeDelayMs(): number {
+    return Math.max(0, this.chimeHoldUntil - Date.now());
+  }
+
+  private markChimeHold(ms: number) {
+    this.chimeHoldUntil = Math.max(this.chimeHoldUntil, Date.now() + ms);
   }
 
   private getContext(): AudioContext | null {
@@ -60,35 +69,78 @@ class SoundEngine {
     }
   }
 
-  // Quvnoq muvaffaqiyat ovozi (Barakalla!)
+  // Quvnoq muvaffaqiyat ovozi (Barakalla!) - crisp short chime that never masks voice onset
   public playSuccess() {
-    this.playTone(523.25, 'sine', 0.15, 0, 0.2);     // C5
-    this.playTone(659.25, 'sine', 0.15, 120, 0.2);   // E5
-    this.playTone(783.99, 'sine', 0.25, 240, 0.25);  // G5
-    this.playTone(1046.50, 'sine', 0.4, 380, 0.25);  // C6
+    this.markChimeHold(260);
+    this.playTone(523.25, 'sine', 0.11, 0, 0.12);     // C5
+    this.playTone(659.25, 'sine', 0.11, 75, 0.12);    // E5
+    this.playTone(783.99, 'sine', 0.14, 150, 0.14);   // G5
+    this.playTone(1046.50, 'sine', 0.22, 225, 0.14);  // C6
   }
 
   // Muloyim qayta urinish ohangi (Hechqisi yo'q, yana sinab ko'ramiz)
   public playGentleRetry() {
-    this.playTone(440, 'triangle', 0.2, 0, 0.15);    // A4
-    this.playTone(392, 'triangle', 0.3, 150, 0.15);  // G4
+    this.markChimeHold(220);
+    this.playTone(440, 'triangle', 0.14, 0, 0.11);    // A4
+    this.playTone(392, 'triangle', 0.18, 110, 0.11);  // G4
   }
 
   // Xato ohangi (Qaytadan urinib ko'r)
   public playWrong() {
-    this.playTone(320, 'sawtooth', 0.2, 0, 0.18);
-    this.playTone(260, 'sawtooth', 0.35, 160, 0.2);
+    this.markChimeHold(240);
+    this.playTone(320, 'triangle', 0.14, 0, 0.12);
+    this.playTone(260, 'triangle', 0.2, 120, 0.12);
   }
 
   // Yulduzcha yig'ish ohangi
   public playStar() {
-    this.playTone(880, 'sine', 0.1, 0, 0.2);
-    this.playTone(1174.66, 'sine', 0.25, 100, 0.25);
+    this.playTone(880, 'sine', 0.09, 0, 0.12);
+    this.playTone(1174.66, 'sine', 0.18, 80, 0.14);
   }
 
   // Yumshoq bosish ovozi
   public playClick() {
-    this.playTone(600, 'sine', 0.05, 0, 0.08);
+    this.playTone(600, 'sine', 0.04, 0, 0.06);
+  }
+
+  // Kitob sahifasini varaqlash ovozi
+  public playPageTurn() {
+    if (!this.soundEnabled) return;
+    this.markChimeHold(160);
+    try {
+      const ctx = this.getContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const duration = 0.2;
+      const bufferSize = Math.floor(ctx.sampleRate * duration);
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = Math.sin((i / bufferSize) * Math.PI);
+        data[i] = (Math.random() * 2 - 1) * env * 0.22;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, now);
+      filter.frequency.exponentialRampToValueAtTime(2600, now + duration);
+      filter.Q.value = 1.2;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start(now);
+      noise.stop(now + duration);
+    } catch {
+      this.playClick();
+    }
   }
 
   // G'alaba yoki testni tugatish tantanasi
@@ -433,12 +485,116 @@ class SoundEngine {
 
 export const soundFx = new SoundEngine();
 
-// In-memory audio URL cache for instant repeat playback (letters, numbers, praises)
+export const DEFAULT_SPEECH_VOICE = 'Kore';
+export const DEFAULT_SPEECH_RATE = 0.88;
+
+// In-memory + IndexedDB audio cache for instant repeat playback across sessions and sections
+const MAX_CLIENT_AUDIO_CACHE = 300;
+const IDB_NAME = 'nafas_tts_audio_db_v2';
+const IDB_STORE = 'clips';
+const MAX_IDB_CLIPS = 350;
+
 const clientAudioCache = new Map<string, string>();
 let activeAudio: HTMLAudioElement | null = null;
+let activeAudioUrl: string | null = null;
 
 let currentSpeechRequestId = 0;
 let ttsAbortController: AbortController | null = null;
+let idbPromise: Promise<IDBDatabase | null> | null = null;
+
+function openAudioDb(): Promise<IDBDatabase | null> {
+  if (typeof window === 'undefined' || !('indexedDB' in window)) {
+    return Promise.resolve(null);
+  }
+  if (idbPromise) return idbPromise;
+
+  idbPromise = new Promise((resolve) => {
+    try {
+      const req = window.indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          const store = db.createObjectStore(IDB_STORE, { keyPath: 'key' });
+          store.createIndex('ts', 'ts', { unique: false });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+  return idbPromise;
+}
+
+async function readPersistentAudio(key: string): Promise<Blob | null> {
+  try {
+    const db = await openAudioDb();
+    if (!db) return null;
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const store = tx.objectStore(IDB_STORE);
+      const getReq = store.get(key);
+      getReq.onsuccess = () => {
+        const record = getReq.result as { blob?: Blob } | undefined;
+        resolve(record?.blob instanceof Blob ? record.blob : null);
+      };
+      getReq.onerror = () => resolve(null);
+    });
+  } catch {
+    return null;
+  }
+}
+
+function writePersistentAudio(key: string, blob: Blob) {
+  openAudioDb()
+    .then((db) => {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        store.put({ key, blob, ts: Date.now() });
+
+        const countReq = store.count();
+        countReq.onsuccess = () => {
+          if (countReq.result > MAX_IDB_CLIPS) {
+            const idx = store.index('ts');
+            const cursorReq = idx.openCursor();
+            let toDelete = countReq.result - MAX_IDB_CLIPS;
+            cursorReq.onsuccess = () => {
+              const cursor = cursorReq.result;
+              if (cursor && toDelete > 0) {
+                cursor.delete();
+                toDelete--;
+                cursor.continue();
+              }
+            };
+          }
+        };
+      } catch {
+        // Ignore quota errors cleanly
+      }
+    })
+    .catch(() => {});
+}
+
+function setClientCachedAudio(key: string, url: string) {
+  if (clientAudioCache.size >= MAX_CLIENT_AUDIO_CACHE) {
+    const oldestKey = clientAudioCache.keys().next().value;
+    if (oldestKey) {
+      const oldestUrl = clientAudioCache.get(oldestKey);
+      clientAudioCache.delete(oldestKey);
+      if (oldestUrl && oldestUrl !== activeAudioUrl) {
+        try {
+          URL.revokeObjectURL(oldestUrl);
+        } catch {
+          // Ignore
+        }
+      }
+    }
+  }
+  clientAudioCache.set(key, url);
+}
 
 export const stopSpeech = () => {
   currentSpeechRequestId++;
@@ -458,6 +614,7 @@ export const stopSpeech = () => {
       // Ignore
     }
     activeAudio = null;
+    activeAudioUrl = null;
   }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
@@ -468,7 +625,7 @@ export const stopSpeech = () => {
   }
 };
 
-// Fallback: Web Speech API with strict Uzbek phonetic preparation
+// Fallback: Web Speech API with strict phonetic preparation
 export type SupportedSpeechLang = 'uz' | 'ru' | 'en';
 
 let cachedVoices: SpeechSynthesisVoice[] = [];
@@ -488,7 +645,7 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
 export const speakWithWebSpeech = (
   text: string,
   lang: SupportedSpeechLang = 'uz',
-  rate: number = 0.82
+  rate: number = 0.84
 ): Promise<void> => {
   return new Promise((resolve) => {
     if (activeAudio) {
@@ -499,6 +656,7 @@ export const speakWithWebSpeech = (
         // Ignore
       }
       activeAudio = null;
+      activeAudioUrl = null;
     }
 
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
@@ -506,7 +664,6 @@ export const speakWithWebSpeech = (
       return;
     }
 
-    // Cancel any previous speaking
     try {
       window.speechSynthesis.cancel();
     } catch {
@@ -518,12 +675,12 @@ export const speakWithWebSpeech = (
       return;
     }
 
-    const processedText = lang === 'uz' ? prepareUzbekSpeechText(text) : text;
+    const processedText =
+      lang === 'uz' ? prepareUzbekSpeechText(text) : prepareSpeechText(text, lang);
     const utterance = new SpeechSynthesisUtterance();
-    
-    // Shoshilmasdan, ravon sur'at va tabiiy iliq intonatsiya bolalar uchun
-    utterance.rate = rate; 
-    utterance.pitch = 1.04;
+
+    utterance.rate = rate;
+    utterance.pitch = 1.03;
 
     const voices = getVoicesSafe();
     let utteranceText = processedText;
@@ -543,7 +700,6 @@ export const speakWithWebSpeech = (
         utterance.lang = enVoice.lang || 'en-US';
       }
     } else {
-      // Uzbek: Find best available phonetic match
       const uzVoice = voices.find((v) => v.lang.startsWith('uz') || v.lang.includes('UZ'));
       const trVoice = voices.find((v) => v.lang.startsWith('tr') || v.lang.includes('TR'));
       const azVoice = voices.find((v) => v.lang.startsWith('az'));
@@ -554,7 +710,6 @@ export const speakWithWebSpeech = (
         utterance.voice = uzVoice;
         utterance.lang = uzVoice.lang || 'uz-UZ';
       } else if (trVoice) {
-        // Turkish voices match Latin Uzbek letters with almost 100% natural Turkic phonetics
         utterance.voice = trVoice;
         utterance.lang = trVoice.lang || 'tr-TR';
         utteranceText = uzbekLatinToTurkic(processedText);
@@ -563,8 +718,6 @@ export const speakWithWebSpeech = (
         utterance.lang = azVoice.lang || 'az-AZ';
         utteranceText = uzbekLatinToTurkic(processedText);
       } else if (ruVoice) {
-        // Universal fallback for Windows/Android in Uzbekistan:
-        // Transliterating Latin to clean Cyrillic makes Russian synthesizers pronounce Uzbek with pristine clarity without dropping letters!
         utterance.voice = ruVoice;
         utterance.lang = ruVoice.lang || 'ru-RU';
         utteranceText = uzbekLatinToCyrillic(processedText);
@@ -594,6 +747,7 @@ function playAudioUrl(url: string): Promise<void> {
           // Ignore
         }
         activeAudio = null;
+        activeAudioUrl = null;
       }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try {
@@ -604,16 +758,28 @@ function playAudioUrl(url: string): Promise<void> {
       }
 
       const audio = new Audio(url);
+      audio.volume = 0.96;
       activeAudio = audio;
+      activeAudioUrl = url;
       audio.onended = () => {
-        if (activeAudio === audio) activeAudio = null;
+        if (activeAudio === audio) {
+          activeAudio = null;
+          activeAudioUrl = null;
+        }
         resolve();
       };
       audio.onerror = () => {
-        if (activeAudio === audio) activeAudio = null;
+        if (activeAudio === audio) {
+          activeAudio = null;
+          activeAudioUrl = null;
+        }
         resolve();
       };
       audio.play().catch(() => {
+        if (activeAudio === audio) {
+          activeAudio = null;
+          activeAudioUrl = null;
+        }
         resolve();
       });
     } catch {
@@ -622,37 +788,73 @@ function playAudioUrl(url: string): Promise<void> {
   });
 }
 
+async function waitForChimeClear(requestId: number): Promise<boolean> {
+  const delayMs = soundFx.getRemainingChimeDelayMs();
+  if (delayMs > 15) {
+    await new Promise((r) => setTimeout(r, delayMs));
+  }
+  return requestId === currentSpeechRequestId;
+}
+
+let dualArenaQuietSpeech = false;
+
+export const setDualArenaQuietSpeech = (quiet: boolean) => {
+  dualArenaQuietSpeech = quiet;
+  if (quiet) {
+    stopSpeech();
+  }
+};
+
+export const isDualArenaQuietSpeech = (): boolean => dualArenaQuietSpeech;
+
 /**
- * High-fidelity AI Speech Synthesis across languages:
- * - Uz, Ru, En supported via Native Uzbek Neural Voice (Madina)
- * - Shoshilmasdan, ravon sur'at va tabiiy insondek iliq intonatsiya
- * - Resilient automatic fallback to client-side Web Speech
+ * High-fidelity Unified AI Speech Synthesis across every module and language (uz, ru, en):
+ * - Consistent 'Kore' neural voice persona everywhere
+ * - Studio-mastered loudness & zero chime collision
+ * - Two-tier client cache (Memory + IndexedDB) + safe fallback
  */
 export const speakLanguage = async (
   rawText: string,
   lang: SupportedSpeechLang = 'uz',
-  rate: number = 0.88,
-  voiceName: string = 'Madina'
+  rate: number = DEFAULT_SPEECH_RATE,
+  _voiceName: string = DEFAULT_SPEECH_VOICE,
+  bypassDualQuiet: boolean = false
 ): Promise<void> => {
-  if (!soundFx.isEnabled() || !rawText || !rawText.trim()) return;
+  if ((dualArenaQuietSpeech && !bypassDualQuiet) || !soundFx.isEnabled() || !rawText || !rawText.trim()) return;
 
-  const text = lang === 'uz' ? prepareUzbekSpeechText(rawText) : rawText.trim();
+  const text = prepareSpeechText(rawText, lang);
   if (!text) return;
 
-  // Stop any currently playing audio and abort prior requests
+  // Enforce a single consistent voice across every block & language
+  const unifiedVoice = DEFAULT_SPEECH_VOICE;
+
+  // Stop any currently playing audio and abort superseded TTS requests
   stopSpeech();
   const thisRequestId = currentSpeechRequestId;
 
-  const cacheKey = `${lang}::${voiceName}::${text}`;
+  const rateBucket = rate <= 0.78 ? 'slow' : 'normal';
+  const cacheKey = `v2::${lang}::${unifiedVoice}::${rateBucket}::${text}`;
 
-  // 1. Instant playback from local cache if previously synthesized
+  // 1a. Instant playback from in-memory cache
   const cachedUrl = clientAudioCache.get(cacheKey);
   if (cachedUrl) {
-    if (thisRequestId !== currentSpeechRequestId) return;
+    const stillActive = await waitForChimeClear(thisRequestId);
+    if (!stillActive) return;
     return playAudioUrl(cachedUrl);
   }
 
-  // 2. Fetch server-side Native Neural Voice (EdgeTTS / Gemini)
+  // 1b. Persistent IndexedDB cache across reloads
+  const persistedBlob = await readPersistentAudio(cacheKey);
+  if (thisRequestId !== currentSpeechRequestId) return;
+  if (persistedBlob) {
+    const persistedUrl = URL.createObjectURL(persistedBlob);
+    setClientCachedAudio(cacheKey, persistedUrl);
+    const stillActive = await waitForChimeClear(thisRequestId);
+    if (!stillActive) return;
+    return playAudioUrl(persistedUrl);
+  }
+
+  // 2. Fetch server-side Unified Neural Voice
   const controller = new AbortController();
   ttsAbortController = controller;
 
@@ -666,7 +868,8 @@ export const speakLanguage = async (
       body: JSON.stringify({
         text,
         lang,
-        voice: voiceName,
+        voice: unifiedVoice,
+        rate,
       }),
     });
 
@@ -678,27 +881,38 @@ export const speakLanguage = async (
         const blob = await res.blob();
         if (thisRequestId !== currentSpeechRequestId) return;
         const audioUrl = URL.createObjectURL(blob);
-        clientAudioCache.set(cacheKey, audioUrl);
+        setClientCachedAudio(cacheKey, audioUrl);
+        writePersistentAudio(cacheKey, blob);
+
+        const stillActive = await waitForChimeClear(thisRequestId);
+        if (!stillActive) return;
         return playAudioUrl(audioUrl);
       }
     }
-  } catch (err: any) {
-    if (err?.name === 'AbortError' || thisRequestId !== currentSpeechRequestId) {
+  } catch (err: unknown) {
+    if ((err as { name?: string })?.name === 'AbortError' || thisRequestId !== currentSpeechRequestId) {
       return;
     }
-    // Network or server issue -> proceed to fallback
   }
 
   if (thisRequestId !== currentSpeechRequestId) return;
 
-  // 3. Fallback to client-side Web Speech API
+  // 3. Fallback to client-side Web Speech API if offline
+  const stillActive = await waitForChimeClear(thisRequestId);
+  if (!stillActive) return;
   return speakWithWebSpeech(text, lang, rate);
 };
 
 export const speakUzbek = async (
   rawText: string,
-  voiceName: string = 'Madina'
+  voiceName: string = DEFAULT_SPEECH_VOICE
 ): Promise<void> => {
-  return speakLanguage(rawText, 'uz', 0.88, voiceName);
+  return speakLanguage(rawText, 'uz', DEFAULT_SPEECH_RATE, voiceName);
 };
 
+export const speakArenaAnnouncement = async (
+  rawText: string,
+  lang: SupportedSpeechLang = 'uz'
+): Promise<void> => {
+  return speakLanguage(rawText, lang, DEFAULT_SPEECH_RATE, DEFAULT_SPEECH_VOICE, true);
+};

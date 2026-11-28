@@ -19,6 +19,7 @@ import {
 } from '../../data/syllablesAndMathData';
 import { soundFx, speakLanguage, SupportedSpeechLang } from '../../utils/audio';
 import { formatSyllableForSpeech, formatWordSyllablesForSpeech } from '../../utils/uzbekPhonetics';
+import { recordTopicAttempt } from '../../utils/learningAnalytics';
 import { Syllable3DGraphic } from './Syllable3DGraphic';
 
 interface SyllablesReadingViewProps {
@@ -113,6 +114,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
       if (isCorrect) {
         setEvalResult('correct');
         soundFx.playSuccess();
+        recordTopicAttempt('reading_syllables', true, langDetail.wordName);
         confetti({ particleCount: 60, spread: 70, origin: { y: 0.65 } });
         onEarnStars(2);
         onTaskProgress?.();
@@ -124,13 +126,14 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
             : `Correct! Well done! Word ${langDetail.wordName}!`;
         speakLanguage(successSpeech, lang as SupportedSpeechLang);
 
-        // Auto-advance to next word after 1.5s!
+        // Auto-advance to next word after praise finishes cleanly
         setTimeout(() => {
           handleNext();
-        }, 1500);
+        }, 2400);
       } else {
         setEvalResult('wrong');
         soundFx.playWrong();
+        recordTopicAttempt('reading_syllables', false, langDetail.wordName);
         const wrongSpeech =
           lang === 'uz'
             ? "Xato! Qaytadan urinib ko'r!"
