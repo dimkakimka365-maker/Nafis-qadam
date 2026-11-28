@@ -31,15 +31,21 @@ const MAX_CACHE_ITEMS = 900;
 const ttsCache = new Map<string, { buffer: Buffer; contentType: "audio/wav" | "audio/mpeg" }>();
 const inFlightRequests = new Map<string, Promise<TtsResult>>();
 
-const DISK_CACHE_DIR = path.join(os.tmpdir(), "nafas-tts-cache-v2");
+const DISK_CACHE_DIR = path.join(os.tmpdir(), "nafas-tts-cache-v3");
 try {
   fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
 } catch {
   // Ignore if tmpdir is read-only
 }
 
-let liteTtsCooldownUntil = 0;
-let flashTtsCooldownUntil = 0;
+const GEMINI_TTS_MODELS = [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-3.8-flash-tts",
+] as const;
+
+const modelCooldowns = new Map<string, number>();
 let edgeTtsDisabledUntil = 0;
 let speechMetadataSupported: boolean | null = null;
 
@@ -109,10 +115,6 @@ interface ParsedPcm {
   numChannels: number;
 }
 
-/**
- * Extracts pure 16-bit PCM audio from either raw PCM bytes or a RIFF WAV container
- * (stripping non-audio metadata chunks like C2PA after the data chunk).
- */
 function extractPcmFromAudioBuffer(rawBuffer: Buffer): ParsedPcm {
   if (rawBuffer.length < 12 || rawBuffer.toString("ascii", 0, 4) !== "RIFF") {
     return { pcm: rawBuffer, sampleRate: 24000, numChannels: 1 };
@@ -146,14 +148,6 @@ function extractPcmFromAudioBuffer(rawBuffer: Buffer): ParsedPcm {
   return { pcm: rawBuffer.subarray(44), sampleRate, numChannels };
 }
 
-/**
- * Masters synthesized 16-bit PCM WAV for uniform studio clarity across every block:
- * - Strips non-audio trailing chunks (C2PA)
- * - Removes DC offset
- * - Trims dead leading/trailing silence (instant click response, natural breath tail)
- * - Normalizes RMS loudness to consistent -15.6 dBFS with soft-knee peak limiting (no clipping)
- * - Applies micro fade-in/fade-out to prevent speaker clicks/pops
- */
 function masterWavBuffer(rawBuffer: Buffer): Buffer {
   const { pcm, sampleRate, numChannels } = extractPcmFromAudioBuffer(rawBuffer);
   const totalSamples = Math.floor(pcm.length / 2);
@@ -297,7 +291,6 @@ function buildStyleAndText(
     };
   }
 
-  // Uzbek (default)
   if (
     lower.includes("barakalla") ||
     lower.includes("ofarin") ||
@@ -358,7 +351,7 @@ function extractInlineAudioData(response: any): string | null {
 
 async function callGeminiTtsModel(
   ai: GoogleGenAI,
-  model: "gemini-3.8-flash-lite-tts" | "gemini-3.8-flash-tts",
+  model: string,
   text: string,
   style: string,
   voiceName: string,
@@ -399,7 +392,6 @@ async function performSynthesis(
   requestedVoice: string,
   cacheKey: string
 ): Promise<TtsResult> {
-  // Check disk cache first so restarts never re-spend API quota for known phrases
   const diskWav = await readDiskCache(cacheKey);
   if (diskWav) {
     setCachedAudio(cacheKey, diskWav, "audio/wav");
@@ -414,32 +406,11 @@ async function performSynthesis(
   let lastReason = "NO_ENGINE";
   const ai = createGeminiClient();
 
-  // 1. Primary Unified Engine: Gemini TTS (lite -> flash fallback with identical 'Kore' voice)
   if (ai) {
-    const modelCandidates: Array<{
-      model: "gemini-3.8-flash-lite-tts" | "gemini-3.8-flash-tts";
-      readyAt: number;
-      setCooldown: (until: number) => void;
-    }> = [
-      {
-        model: "gemini-3.8-flash-lite-tts",
-        readyAt: liteTtsCooldownUntil,
-        setCooldown: (until) => {
-          liteTtsCooldownUntil = until;
-        },
-      },
-      {
-        model: "gemini-3.8-flash-tts",
-        readyAt: flashTtsCooldownUntil,
-        setCooldown: (until) => {
-          flashTtsCooldownUntil = until;
-        },
-      },
-    ];
-
-    for (const candidate of modelCandidates) {
-      if (Date.now() < candidate.readyAt) {
-        lastReason = `${candidate.model}_COOLDOWN`;
+    for (const model of GEMINI_TTS_MODELS) {
+      const cooldownUntil = modelCooldowns.get(model) || 0;
+      if (Date.now() < cooldownUntil) {
+        lastReason = `${model}_COOLDOWN`;
         continue;
       }
 
@@ -449,7 +420,7 @@ async function performSynthesis(
         try {
           response = await callGeminiTtsModel(
             ai,
-            candidate.model,
+            model,
             cleanText,
             style,
             geminiVoice,
@@ -460,11 +431,15 @@ async function performSynthesis(
           }
         } catch (metaErr: unknown) {
           const metaMsg = metaErr instanceof Error ? metaErr.message : String(metaErr);
-          if (tryMetadata && metaMsg.toLowerCase().includes("speechmetadata")) {
+          if (
+            tryMetadata &&
+            (metaMsg.toLowerCase().includes("speechmetadata") ||
+              metaMsg.toLowerCase().includes("unknown name"))
+          ) {
             speechMetadataSupported = false;
             response = await callGeminiTtsModel(
               ai,
-              candidate.model,
+              model,
               cleanText,
               style,
               geminiVoice,
@@ -494,7 +469,6 @@ async function performSynthesis(
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
         lastReason = msg.slice(0, 140);
-        console.warn(`[TTS] ${candidate.model} failed:`, lastReason);
         const lower = msg.toLowerCase();
         if (
           lower.includes("429") ||
@@ -502,8 +476,9 @@ async function performSynthesis(
           lower.includes("quota") ||
           lower.includes("rate-limit")
         ) {
-          // Short 4-second cooldown so next model or quick recovery works without long lockouts
-          candidate.setCooldown(Date.now() + 4000);
+          modelCooldowns.set(model, Date.now() + 4000);
+        } else if (lower.includes("not found") || lower.includes("404")) {
+          modelCooldowns.set(model, Date.now() + 60 * 60 * 1000);
         }
       }
     }
@@ -511,7 +486,6 @@ async function performSynthesis(
     lastReason = "MISSING_API_KEY";
   }
 
-  // 2. Secondary Engine: EdgeTTS (if reachable from current network)
   if (Date.now() >= edgeTtsDisabledUntil) {
     try {
       let voice = "uz-UZ-MadinaNeural";
@@ -575,7 +549,6 @@ export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResul
 
   const lang = input.lang === "ru" || input.lang === "en" ? input.lang : "uz";
   const rate = typeof input.rate === "number" && input.rate > 0 ? input.rate : 0.88;
-  // Unify around a single crisp, warm voice across EVERY block and language
   const validVoices = ["Kore", "Aoede", "Puck", "Zephyr", "Fenrir", "Charon"];
   const requestedVoice = input.voice || "Kore";
   const geminiVoice = validVoices.includes(requestedVoice) ? requestedVoice : "Kore";
@@ -585,7 +558,7 @@ export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResul
     return { ok: false, reason: "EMPTY_TEXT" };
   }
 
-  const cacheKey = `v2::${lang}::${geminiVoice}::${rateBucket}::${cleanText}`;
+  const cacheKey = `v3::${lang}::${geminiVoice}::${rateBucket}::${cleanText}`;
   const cached = ttsCache.get(cacheKey);
   if (cached) {
     return {
