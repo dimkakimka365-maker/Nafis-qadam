@@ -11,7 +11,7 @@ import { LessonViewer } from './components/LessonViewer';
 import { GamesHub } from './components/GamesHub';
 import { LetterNumberWritingView } from './components/writing/LetterNumberWritingView';
 import { FairyTalesView } from './components/tales/FairyTalesView';
-import { AiTutorView } from './components/ai/AiTutorView';
+import { ChildStatsBar } from './components/stats/ChildStatsBar';
 import { CertificateModal } from './components/CertificateModal';
 import { UserProfileModal } from './components/UserProfileModal';
 import { DailyTasksModal } from './components/DailyTasksModal';
@@ -283,10 +283,19 @@ export default function App() {
         onOpenDailyTasks={handleOpenDiplomaOrTasks}
         currentBgTheme={bgTheme}
         onToggleBgTheme={handleToggleBgTheme}
-        onOpenAi={() => setCurrentSection('ai')}
       />
 
-      {/* Main 3 Big Picture Navigation Tabs */}
+      {/* Compact Top Child Statistics Bar */}
+      <ChildStatsBar
+        userProfile={userProfile}
+        totalStars={stars}
+        totalGifts={totalGifts}
+        currentSection={currentSection}
+        dailyCompletedCount={dailyProgress.completedCount}
+        onNavigateSection={setCurrentSection}
+      />
+
+      {/* Main 4 Big Picture Navigation Tabs */}
       <Navigation
         currentSection={currentSection}
         onSelectSection={setCurrentSection}
@@ -318,15 +327,6 @@ export default function App() {
             onAwardGift={() => handleAwardGift()}
             onBack={() => setCurrentSection('games')}
             userAge={userProfile?.age}
-          />
-        )}
-
-        {currentSection === 'ai' && (
-          <AiTutorView
-            userProfile={userProfile}
-            totalStars={stars}
-            totalGifts={totalGifts}
-            onNavigateSection={setCurrentSection}
           />
         )}
 

@@ -22,7 +22,6 @@ interface HeaderProps {
   onOpenDailyTasks: () => void;
   currentBgTheme?: 'candy' | 'sky';
   onToggleBgTheme?: () => void;
-  onOpenAi?: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -41,7 +40,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenDailyTasks,
   currentBgTheme = 'candy',
   onToggleBgTheme,
-  onOpenAi,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const displayName = userProfile
@@ -192,22 +190,8 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Stars, Daily Tasks, Gifts, AI, and Sound Controls in 3D */}
+        {/* Stars, Daily Tasks, Gifts, and Sound Controls in 3D */}
         <div className="flex items-center gap-1 sm:gap-2">
-          {onOpenAi && (
-            <button
-              onClick={() => {
-                soundFx.playClick();
-                speakUzbek("AI Ustoz va tahlil bo'limi");
-                onOpenAi();
-              }}
-              className="px-2 sm:px-3 py-1.5 rounded-2xl bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 border-2 border-cyan-200 border-b-[4px] border-b-blue-800 text-white font-black text-xs flex items-center gap-1 shadow-[0_3px_0_#1e40af] active:translate-y-1 active:border-b-2 active:shadow-none cursor-pointer"
-              title="AI Ustoz: Bola tahlili va savol-javob"
-            >
-              <span className="text-sm sm:text-base">🤖</span>
-              <span className="hidden md:inline">AI</span>
-            </button>
-          )}
           {/* Daily Tasks / Diploma 3D Button */}
           <button
             onClick={handleTasksClick}

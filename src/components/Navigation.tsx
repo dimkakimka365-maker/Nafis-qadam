@@ -52,16 +52,6 @@ export const Navigation: React.FC<NavigationProps> = ({
       inactiveStyle:
         'bg-gradient-to-b from-white to-slate-100 hover:from-amber-50/50 hover:to-white border-2 border-slate-200/90 border-b-[5px] border-b-slate-300 shadow-[0_4px_0_#cbd5e1] text-slate-800 hover:border-amber-300',
     },
-    {
-      id: 'ai' as SectionType,
-      title: 'AI Ustoz',
-      emoji: '🤖',
-      voicePrompt: 'AI Ustoz!',
-      activeStyle:
-        'bg-gradient-to-b from-cyan-400 via-sky-500 to-blue-600 border-2 border-cyan-200 border-b-[6px] border-b-blue-800 shadow-[0_6px_0_#1e40af,0_10px_20px_rgba(14,165,233,0.35)] text-white',
-      inactiveStyle:
-        'bg-gradient-to-b from-white to-slate-100 hover:from-cyan-50/60 hover:to-white border-2 border-slate-200/90 border-b-[5px] border-b-slate-300 shadow-[0_4px_0_#cbd5e1] text-slate-800 hover:border-cyan-300',
-    },
   ];
 
   const handleTabClick = (tab: (typeof tabs)[0]) => {
@@ -72,7 +62,7 @@ export const Navigation: React.FC<NavigationProps> = ({
 
   return (
     <nav className="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-3.5">
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
         {tabs.map((tab) => {
           const isActive =
             currentSection === tab.id ||

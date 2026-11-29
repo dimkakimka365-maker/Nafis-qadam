@@ -1,4 +1,4 @@
-export type SectionType = 'lessons' | 'writing' | 'tales' | 'games' | 'tests' | 'ai' | 'achievements' | 'guide';
+export type SectionType = 'lessons' | 'writing' | 'tales' | 'games' | 'tests' | 'achievements' | 'guide';
 
 export type LessonCategory = 'colors' | 'shapes' | 'numbers' | 'animals' | 'fruits' | 'routine' | 'emotions';
 
