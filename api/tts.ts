@@ -3,8 +3,6 @@ import { GoogleGenAI } from "@google/genai";
 const TTS_MODELS = [
   "gemini-2.5-flash-preview-tts",
   "gemini-2.5-pro-preview-tts",
-  "gemini-3.8-flash-lite-tts",
-  "gemini-3.8-flash-tts",
 ];
 
 function buildWavHeader(dataSize: number, sampleRate = 24000, numChannels = 1): Buffer {
@@ -77,6 +75,8 @@ export default async function handler(req: any, res: any) {
         ? `Speak clearly and warmly in English: ${text.trim()}`
         : `O'zbek tilida (lotin alifbosida), aniq va yoqimli talaffuz bilan o'qib ber: ${text.trim()}`;
 
+  let lastError = "";
+
   try {
     const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
 
@@ -110,14 +110,19 @@ export default async function handler(req: any, res: any) {
           res.setHeader("Cache-Control", "public, max-age=86400, immutable");
           return res.status(200).send(wavBuffer);
         }
-      } catch {
-        // Keyingi modelni sinab ko'ramiz
+        lastError = `${model}: audio qaytmadi`;
+      } catch (e) {
+        lastError = `${model}: ${e instanceof Error ? e.message : String(e)}`;
+        console.error("TTS xato:", lastError);
       }
     }
 
-    return res.status(200).json({ fallback: true, reason: "NO_TTS_MODEL_RESPONDED" });
+    return res.status(200).json({
+      fallback: true,
+      reason: lastError.slice(0, 300) || "NO_TTS_MODEL_RESPONDED",
+    });
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    return res.status(200).json({ fallback: true, reason: msg.slice(0, 120) });
+    return res.status(200).json({ fallback: true, reason: msg.slice(0, 300) });
   }
 }
