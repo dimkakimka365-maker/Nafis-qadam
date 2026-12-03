@@ -78,7 +78,10 @@ export default async function handler(req: any, res: any) {
   let lastError = "";
 
   try {
-    const ai = new GoogleGenAI({ apiKey: apiKey.trim() });
+    const ai = new GoogleGenAI({
+  apiKey: apiKey.trim(),
+  httpOptions: { apiVersion: "v1beta" },
+});
 
     for (const model of TTS_MODELS) {
       try {
