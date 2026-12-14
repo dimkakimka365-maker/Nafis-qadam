@@ -133,7 +133,7 @@ export const MathPatrioticRace: React.FC<MathPatrioticRaceProps> = ({
           ? 'plus'
           : 'minus'
         : q.operation === '+'
-        ? "qo'shuv"
+        ? "qöşuv"
         : 'ayruv';
     speakLanguage(`${q.num1} ${opWord} ${q.num2}`, lang as SupportedSpeechLang);
   };
@@ -424,7 +424,7 @@ export const MathPatrioticRace: React.FC<MathPatrioticRaceProps> = ({
               <button
                 type="button"
                 onClick={() => speakEquation(currentQ)}
-                aria-label="Eshitish"
+                aria-label="Eşitiş"
                 className="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 transition-transform active:scale-95 cursor-pointer shrink-0"
               >
                 <Volume2 className="w-5 h-5" />

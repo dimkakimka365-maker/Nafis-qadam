@@ -88,7 +88,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-700">
-            Nafis Qadam — Maxsus Ta'lim va Rivojlanish Platformasi
+            Nafis Qadam — Maxsus Ta'lim va Rivojlaniş Platformasi
           </p>
 
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2 font-serif">
@@ -98,11 +98,11 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
           <div className="w-24 h-1 bg-amber-400 mx-auto my-2.5 rounded-full" />
 
           <p className="text-xs sm:text-sm text-slate-500 font-semibold">
-            Ushbu faxriy diplom va yutuq unvoni bilan taqdirlanadi:
+            Uşbu faxriy diplom va yutuq unvoni bilan taqdirlanadi:
           </p>
 
           <h3 className="text-2xl sm:text-3xl font-black text-amber-900 my-2.5 font-serif underline decoration-amber-300 underline-offset-8">
-            {displayName || 'Kichik Qahramon'} {userProfile?.age ? `(${userProfile.age} yosh)` : ''}
+            {displayName || 'Kiçik Qahramon'} {userProfile?.age ? `(${userProfile.age} yoş)` : ''}
           </h3>
 
           {/* Ovozli xabarni qayta tinglash tugmasi */}
@@ -113,12 +113,12 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-white font-black text-xs shadow-xs active:scale-95 transition-all cursor-pointer"
             >
               <Volume2 className="w-3.5 h-3.5" />
-              <span>Ovozli tabrikni tinglash 🔊</span>
+              <span>Ovozli tabrikni tinglaş 🔊</span>
             </button>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed mt-2">
-            Aqliy qobiliyat, xotira, diqqat va fazoviy tafakkur bo'yicha maxsus yoshga moslashtirilgan testlarni a'lo darajada bajarganligi hamda faolligi uchun.
+            Aqliy qobiliyat, xotira, diqqat va fazoviy tafakkur böyiça maxsus yoşga moslaştirilgan testlarni a'lo darajada bajarganligi hamda faolligi uçun.
           </p>
 
           {/* Stats Badges */}
@@ -128,7 +128,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               <span className="text-base sm:text-lg font-black text-emerald-600">✅ 100% Bajarildi</span>
             </div>
             <div className="p-3 rounded-2xl bg-white border border-amber-200 shadow-xs min-w-[120px]">
-              <span className="text-xs text-slate-500 font-bold block">To'plangan Yulduzlar</span>
+              <span className="text-xs text-slate-500 font-bold block">Töplangan Yulduzlar</span>
               <span className="text-base sm:text-lg font-black text-amber-600">⭐ {totalStars} ta</span>
             </div>
           </div>
@@ -150,7 +150,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             className="px-5 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black text-sm flex items-center gap-2 shadow-sm cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            <span>Chop Etish / Saqlash</span>
+            <span>Çop Etiş / Saqlaş</span>
           </button>
           <button
             onClick={() => {
@@ -159,7 +159,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
             }}
             className="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer"
           >
-            Yopish
+            Yopiş
           </button>
         </div>
       </div>

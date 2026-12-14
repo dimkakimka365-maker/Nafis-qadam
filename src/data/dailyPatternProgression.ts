@@ -13,19 +13,19 @@ export interface DifficultyTierInfo {
 export const DIFFICULTY_TIERS: DifficultyTierInfo[] = [
   {
     tier: 1,
-    name: "1-Daraja: Boshlang'ich (Oson 2x2)",
+    name: "1-Daraja: Boşlanğiç (Oson 2x2)",
     dayRange: "1 - 3 kun",
     gridSize: 2,
-    description: "Sodda burchaklar va yaxlit kataklar. Bolajon o'yin qoidasini tez o'rganadi.",
+    description: "Sodda burçaklar va yaxlit kataklar. Bolajon öyin qoidasini tez örganadi.",
     badgeEmoji: "🌱",
     color: "from-emerald-500 to-teal-600",
   },
   {
     tier: 2,
-    name: "2-Daraja: Mozaika ustasi (O'rta 2x2)",
+    name: "2-Daraja: Mozaika ustasi (Örta 2x2)",
     dayRange: "4 - 7 kun",
     gridSize: 2,
-    description: "Uchburchaklar, olmoslar va qiya chiziqlar uyg'unligi. Diqqat va nozik idrok talab etiladi.",
+    description: "Uçburçaklar, olmoslar va qiya çiziqlar uyğunligi. Diqqat va nozik idrok talab etiladi.",
     badgeEmoji: "⚡",
     color: "from-amber-500 to-orange-600",
   },
@@ -34,7 +34,7 @@ export const DIFFICULTY_TIERS: DifficultyTierInfo[] = [
     name: "3-Daraja: Fazoviy tafakkur (3x3 kataklar)",
     dayRange: "8 - 14 kun",
     gridSize: 3,
-    description: "9 ta katakdan iborat simmetrik xoch, qumsoat va piramida shakllari.",
+    description: "9 ta katakdan iborat simmetrik xoç, qumsoat va piramida şakllari.",
     badgeEmoji: "🧠",
     color: "from-sky-500 to-blue-600",
   },
@@ -62,7 +62,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   1: [
     {
       id: 'day-1-a',
-      name: "1-Kun: Birinchi qizil katak",
+      name: "1-Kun: Birinçi qizil katak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -73,7 +73,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-1-b',
-      name: "1-Kun (Yangi mashq): Pastki qizil katak",
+      name: "1-Kun (Yangi maşq): Pastki qizil katak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -84,7 +84,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-1-c',
-      name: "1-Kun (Yangi mashq): O'ng tarafdagi katak",
+      name: "1-Kun (Yangi maşq): Öng tarafdagi katak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -110,7 +110,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-2-b',
-      name: "2-Kun (Yangi mashq): Qo'shni kataklar",
+      name: "2-Kun (Yangi maşq): Qöşni kataklar",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -121,7 +121,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-2-c',
-      name: "2-Kun (Yangi mashq): Ustun kataklar",
+      name: "2-Kun (Yangi maşq): Ustun kataklar",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -136,7 +136,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   3: [
     {
       id: 'day-3-a',
-      name: "3-Kun: Kichik uchburchak",
+      name: "3-Kun: Kiçik uçburçak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -147,7 +147,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-3-b',
-      name: "3-Kun (Yangi mashq): Teskari uchburchak",
+      name: "3-Kun (Yangi maşq): Teskari uçburçak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -158,7 +158,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-3-c',
-      name: "3-Kun (Yangi mashq): Uchburchak va to'liq katak",
+      name: "3-Kun (Yangi maşq): Uçburçak va töliq katak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -173,7 +173,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   4: [
     {
       id: 'day-4-a',
-      name: "4-Kun: Kichik olmoscha",
+      name: "4-Kun: Kiçik olmosça",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -184,7 +184,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-4-b',
-      name: "4-Kun (Yangi mashq): Tashqi to'rttalik",
+      name: "4-Kun (Yangi maşq): Taşqi törttalik",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -199,7 +199,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   5: [
     {
       id: 'day-5-a',
-      name: "5-Kun: Qizil burchak",
+      name: "5-Kun: Qizil burçak",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -210,7 +210,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-5-b',
-      name: "5-Kun (Yangi mashq): Mini qumsoat",
+      name: "5-Kun (Yangi maşq): Mini qumsoat",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -236,7 +236,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-6-b',
-      name: "6-Kun (Yangi mashq): To'lqinsimon qirralar",
+      name: "6-Kun (Yangi maşq): Tölqinsimon qirralar",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -262,7 +262,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-7-b',
-      name: "7-Kun (Yangi mashq): Oyna aksi",
+      name: "7-Kun (Yangi maşq): Oyna aksi",
       gridSize: 2,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -277,7 +277,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   8: [
     {
       id: 'day-8-a',
-      name: "8-Kun: 3x3 O'rta nuqta",
+      name: "8-Kun: 3x3 Örta nuqta",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -289,7 +289,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-8-b',
-      name: "8-Kun (Yangi mashq): 3x3 To'rtta burchak",
+      name: "8-Kun (Yangi maşq): 3x3 Törtta burçak",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -305,7 +305,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   9: [
     {
       id: 'day-9-a',
-      name: "9-Kun: Qizil xoch",
+      name: "9-Kun: Qizil xoç",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -317,7 +317,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-9-b',
-      name: "9-Kun (Yangi mashq): X harfi shakli",
+      name: "9-Kun (Yangi maşq): X harfi şakli",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -345,7 +345,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-10-b',
-      name: "10-Kun (Yangi mashq): 3x3 Piramida",
+      name: "10-Kun (Yangi maşq): 3x3 Piramida",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -377,7 +377,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   12: [
     {
       id: 'day-12-a',
-      name: "12-Kun: 3x3 Shaxmat naqshi",
+      name: "12-Kun: 3x3 Şaxmat naqşi",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -409,7 +409,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
   14: [
     {
       id: 'day-14-a',
-      name: "14-Kun: 3-Daraja Cho'qqisi",
+      name: "14-Kun: 3-Daraja Çöqqisi",
       gridSize: 3,
       color: '#E64A19',
       bgColor: '#EFF6EF',
@@ -438,7 +438,7 @@ export const CURATED_DAILY_PUZZLES: Record<number, PatternPuzzle[]> = {
     },
     {
       id: 'day-15-b',
-      name: "15-Kun (Yangi mashq): Ichki 4x4 Kvadrat",
+      name: "15-Kun (Yangi maşq): Içki 4x4 Kvadrat",
       gridSize: 4,
       color: '#E64A19',
       bgColor: '#EFF6EF',

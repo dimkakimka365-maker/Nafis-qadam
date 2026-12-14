@@ -50,7 +50,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
       });
     } else {
       soundFx.playTone(320, 'square', 0.15);
-      speakUzbek(`Bu sovg'a hali qulflangan. Savollarga to'g'ri javob berib, ${gift.name}ni yutib oling!`);
+      speakUzbek(`Bu sovğa hali qulflangan. Savollarga töğri javob berib, ${gift.name}ni yutib oling!`);
     }
   };
 
@@ -66,12 +66,12 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
             <div>
               <div className="flex items-center gap-1.5">
                 <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight drop-shadow-sm">
-                  Sehrli Sovg'alar Sandig'i
+                  Sehrli Sovğalar Sandiği
                 </h2>
                 <Sparkles className="w-5 h-5 text-yellow-200 fill-yellow-300" />
               </div>
               <p className="text-xs sm:text-sm font-bold text-yellow-100">
-                {userName}ning to'plagan o'yinchoq va mukofotlari
+                {userName}ning töplagan öyinçoq va mukofotlari
               </p>
             </div>
           </div>
@@ -97,7 +97,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
               </div>
               <div>
                 <span className="text-xs font-black uppercase text-amber-600 tracking-wider block">
-                  Jami Yig'ilgan Sovg'alar
+                  Jami Yiğilgan Sovğalar
                 </span>
                 <div className="flex items-baseline gap-1.5">
                   <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
@@ -120,7 +120,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Barchasi ({totalCatalogCount})
+                Barçasi ({totalCatalogCount})
               </button>
               <button
                 onClick={() => setFilter('unlocked')}
@@ -130,7 +130,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Ochilgan ({uniqueUnlockedCount})
+                Oçilgan ({uniqueUnlockedCount})
               </button>
               <button
                 onClick={() => setFilter('locked')}
@@ -204,7 +204,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
                         : 'none',
                     }}
                   >
-                    {isUnlocked ? gift.name : 'Sirli Sovg\'a'}
+                    {isUnlocked ? gift.name : 'Sirli Sovğa'}
                   </h4>
 
                   {/* Bottom Action Pill */}
@@ -218,12 +218,12 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
                     {isUnlocked ? (
                       <>
                         <Volume2 className="w-3 h-3 text-orange-500 fill-orange-500" />
-                        <span>Eshitish</span>
+                        <span>Eşitiş</span>
                       </>
                     ) : (
                       <>
                         <Lock className="w-3 h-3" />
-                        <span>Ochish</span>
+                        <span>Oçiş</span>
                       </>
                     )}
                   </div>
@@ -235,7 +235,7 @@ export const GiftChestModal: React.FC<GiftChestModalProps> = ({
 
         {/* Footer Hint */}
         <div className="p-3 bg-amber-700/60 text-center text-xs font-bold text-yellow-100 border-t border-amber-600">
-          💡 Savollarga to'g'ri javob bering, yangi va qiziqarli sovg'alarni oching!
+          💡 Savollarga töğri javob bering, yangi va qiziqarli sovğalarni oçing!
         </div>
       </div>
     </div>

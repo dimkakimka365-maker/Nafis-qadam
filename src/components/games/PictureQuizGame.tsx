@@ -76,7 +76,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.65 } });
       setStreak((s) => s + 1);
       onEarnStars(2);
-      speakUzbek("Barakalla! To'g'ri!");
+      speakUzbek("Barakalla! Töğri!");
 
       // Har 4 ta savolda sovg'a beriladi!
       const isMilestone = (currentIdx + 1) % 4 === 0;
@@ -108,7 +108,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
     } else {
       soundFx.playGentleRetry();
       recordTopicAttempt('words_nature', false, q.question);
-      speakUzbek("Yana urinib ko'r!");
+      speakUzbek("Yana urinib kör!");
       setStreak(0);
     }
   };
@@ -118,12 +118,12 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
   const tierProgress = currentIdx % 4;
   const tierTitle =
     tierNumber === 1
-      ? '1-bosqich: Oson 🟢'
+      ? '1-bosqiç: Oson 🟢'
       : tierNumber === 2
-      ? '2-bosqich: O\'rtacha 🟡'
+      ? '2-bosqiç: Örtaça 🟡'
       : tierNumber === 3
-      ? '3-bosqich: Qiyinroq 🔴'
-      : `${tierNumber}-bosqich: Zukko 👑`;
+      ? '3-bosqiç: Qiyinroq 🔴'
+      : `${tierNumber}-bosqiç: Zukko 👑`;
 
   return (
     <div className={`${isDualPlayer ? 'w-full px-1 pb-2' : 'max-w-2xl mx-auto px-3 sm:px-4 pb-8'} select-none`}>
@@ -138,7 +138,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-black text-sm flex items-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5 text-slate-600" />
-            <span className="hidden sm:inline">Chiqish</span>
+            <span className="hidden sm:inline">Çiqiş</span>
           </button>
         )}
 
@@ -161,7 +161,7 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
             soundFx.playClick();
             if (q?.voiceText) speakUzbek(q.voiceText);
           }}
-          title="Savolni qayta tinglash"
+          title="Savolni qayta tinglaş"
           className="p-2 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 shadow-xs transition-transform active:scale-95 cursor-pointer"
         >
           <Volume2 className="w-5 h-5" />
@@ -262,12 +262,12 @@ export const PictureQuizGame: React.FC<PictureQuizGameProps> = ({
                 }}
                 className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 text-white font-black text-base inline-flex items-center gap-2 shadow-lg ring-3 ring-amber-300 transition-transform active:scale-95 cursor-pointer"
               >
-                <span>🎁 Sovg'ani Ko'rish</span>
+                <span>🎁 Sovğani Köriş</span>
               </button>
             )}
           </div>
           <p className="text-xs font-bold text-slate-500 mt-2">
-            🚀 Avtomatik keyingi qiyinroq savolga o'tmoqda...
+            🚀 Avtomatik keyingi qiyinroq savolga ötmoqda...
           </p>
         </div>
       )}

@@ -39,13 +39,13 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Doira (Dumaloq)',
-        voice: 'Doira! Dumaloq shakl, burchagi yo\'q, xuddi quyosh va koptok kabi!',
-        description: 'Burchaksiz silliq va aylanma dumaloq shakl.',
+        voice: 'Doira! Dumaloq şakl, burçagi yöq, xuddi quyoş va koptok kabi!',
+        description: 'Burçaksiz silliq va aylanma dumaloq şakl.',
         examples: [
           { name: 'Koptok', emoji: '⚽' },
-          { name: 'Quyosh', emoji: '☀️' },
+          { name: 'Quyoş', emoji: '☀️' },
           { name: 'Tanga', emoji: '🪙' },
-          { name: 'G\'ildirak', emoji: '🚗' },
+          { name: 'Ğildirak', emoji: '🚗' },
         ],
       },
       ru: {
@@ -83,13 +83,13 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#064E3B',
     translations: {
       uz: {
-        name: 'Kvadrat (To\'rtburchak)',
-        voice: 'Kvadrat! To\'rtta teng tomoni va to\'rtta to\'g\'ri burchagi bor shakl!',
-        description: 'To\'rt tomoni ham bir xil uzunlikdagi to\'rtburchak.',
+        name: 'Kvadrat (Törtburçak)',
+        voice: 'Kvadrat! Törtta teng tomoni va törtta töğri burçagi bor şakl!',
+        description: 'Tört tomoni ham bir xil uzunlikdagi törtburçak.',
         examples: [
-          { name: 'Sovg\'a qutisi', emoji: '🎁' },
+          { name: 'Sovğa qutisi', emoji: '🎁' },
           { name: 'Deraza', emoji: '🪟' },
-          { name: 'Pechenye', emoji: '🧇' },
+          { name: 'Peçenye', emoji: '🧇' },
         ],
       },
       ru: {
@@ -125,13 +125,13 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#7F1D1D',
     translations: {
       uz: {
-        name: 'Uchburchak',
-        voice: 'Uchburchak! Uchta tomoni va uchta o\'tkir uchi bor!',
-        description: 'Uchta to\'g\'ri chiziq birlashuvidan hosil bo\'lgan shakl.',
+        name: 'Uçburçak',
+        voice: 'Uçburçak! Uçta tomoni va uçta ötkir uçi bor!',
+        description: 'Uçta töğri çiziq birlaşuvidan hosil bölgan şakl.',
         examples: [
-          { name: 'Pitsa bo\'lagi', emoji: '🍕' },
+          { name: 'Pitsa bölagi', emoji: '🍕' },
           { name: 'Piramida', emoji: '⛺' },
-          { name: 'Tog\' cho\'qqisi', emoji: '⛰️' },
+          { name: 'Toğ çöqqisi', emoji: '⛰️' },
         ],
       },
       ru: {
@@ -167,11 +167,11 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#78350F',
     translations: {
       uz: {
-        name: 'To\'g\'ri to\'rtburchak',
-        voice: 'To\'g\'ri to\'rtburchak! Ikki tomoni uzun, ikki tomoni qisqa, xuddi eshik va televizor kabi!',
-        description: 'Qarama-qarshi tomonlari teng bo\'lgan cho\'ziq to\'rtburchak.',
+        name: 'Töğri törtburçak',
+        voice: 'Töğri törtburçak! Ikki tomoni uzun, ikki tomoni qisqa, xuddi eşik va televizor kabi!',
+        description: 'Qarama-qarşi tomonlari teng bölgan çöziq törtburçak.',
         examples: [
-          { name: 'Eshik', emoji: '🚪' },
+          { name: 'Eşik', emoji: '🚪' },
           { name: 'Kitob', emoji: '📖' },
           { name: 'Telefon', emoji: '📱' },
           { name: 'Televizor', emoji: '📺' },
@@ -212,13 +212,13 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#713F12',
     translations: {
       uz: {
-        name: 'Yulduzcha',
-        voice: 'Yulduzcha! Tungi osmonda porlovchi sehrli besh qirrali yulduz!',
-        description: 'Tungi osmonda yiltirovchi nurlar taratuvchi shakl.',
+        name: 'Yulduzça',
+        voice: 'Yulduzça! Tungi osmonda porlovçi sehrli beş qirrali yulduz!',
+        description: 'Tungi osmonda yiltirovçi nurlar taratuvçi şakl.',
         examples: [
           { name: 'Yulduz', emoji: '🌟' },
           { name: 'Dengiz yulduzi', emoji: '⭐' },
-          { name: 'Sehrli tayoqcha', emoji: '🪄' },
+          { name: 'Sehrli tayoqça', emoji: '🪄' },
         ],
       },
       ru: {
@@ -254,12 +254,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#831843',
     translations: {
       uz: {
-        name: 'Yurakcha',
-        voice: 'Yurakcha! Mehr, sevgi va tabassum ramzi!',
-        description: 'Yuqori qismi ikkita yumaloq, pastki qismi uchi bilan sevimli shakl.',
+        name: 'Yurakça',
+        voice: 'Yurakça! Mehr, sevgi va tabassum ramzi!',
+        description: 'Yuqori qismi ikkita yumaloq, pastki qismi uçi bilan sevimli şakl.',
         examples: [
           { name: 'Yurak', emoji: '❤️' },
-          { name: 'Shar', emoji: '🎈' },
+          { name: 'Şar', emoji: '🎈' },
           { name: 'Otkritka', emoji: '💌' },
         ],
       },
@@ -297,12 +297,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Oval (Tuxumsimon)',
-        voice: 'Oval! Cho\'ziq doira, xuddi tovuq tuxumi yoki pufak kabi!',
-        description: 'Bir oz cho\'zilgan silliq egri chiziqli aylanma shakl.',
+        voice: 'Oval! Çöziq doira, xuddi tovuq tuxumi yoki pufak kabi!',
+        description: 'Bir oz çözilgan silliq egri çiziqli aylanma şakl.',
         examples: [
           { name: 'Tuxum', emoji: '🥚' },
-          { name: 'Ko\'zgu', emoji: '🪞' },
-          { name: 'Bodring bo\'lagi', emoji: '🥒' },
+          { name: 'Közgu', emoji: '🪞' },
+          { name: 'Bodring bölagi', emoji: '🥒' },
         ],
       },
       ru: {
@@ -339,12 +339,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Romb',
-        voice: 'Romb! Qiyalangan to\'rtburchak, xuddi qog\'oz varrak va olmos kabi!',
-        description: 'Barcha tomonlari teng, lekin burchaklari qiya to\'rtburchak.',
+        voice: 'Romb! Qiyalangan törtburçak, xuddi qoğoz varrak va olmos kabi!',
+        description: 'Barça tomonlari teng, lekin burçaklari qiya törtburçak.',
         examples: [
           { name: 'Varrak', emoji: '🪁' },
           { name: 'Olmos', emoji: '💎' },
-          { name: 'Pechenye', emoji: '🥠' },
+          { name: 'Peçenye', emoji: '🥠' },
         ],
       },
       ru: {
@@ -380,9 +380,9 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#4C1D95',
     translations: {
       uz: {
-        name: 'Beshburchak',
-        voice: 'Beshburchak! Beshta tomoni va beshta burchagi bor chiroyli shakl!',
-        description: 'Besh burchak va besh tomonga ega bo\'lgan geometrik shakl.',
+        name: 'Beşburçak',
+        voice: 'Beşburçak! Beşta tomoni va beşta burçagi bor çiroyli şakl!',
+        description: 'Beş burçak va beş tomonga ega bölgan geometrik şakl.',
         examples: [
           { name: 'Uy tomi', emoji: '🏠' },
           { name: 'Koptok bezagi', emoji: '⚽' },
@@ -419,12 +419,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#78350F',
     translations: {
       uz: {
-        name: 'Oltiburchak',
-        voice: 'Oltiburchak! Oltita tomoni bor, xuddi asalari inidagi asal katakchalari kabi!',
-        description: 'Asalarilar quradigan mukammal oltita burchakli katak shakli.',
+        name: 'Oltiburçak',
+        voice: 'Oltiburçak! Oltita tomoni bor, xuddi asalari inidagi asal katakçalari kabi!',
+        description: 'Asalarilar quradigan mukammal oltita burçakli katak şakli.',
         examples: [
           { name: 'Asalari katagi', emoji: '🍯' },
-          { name: 'Qor parchasi', emoji: '❄️' },
+          { name: 'Qor parçasi', emoji: '❄️' },
         ],
       },
       ru: {
@@ -459,12 +459,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Trapetsiya',
-        voice: 'Trapetsiya! Ikki tomoni parallel, xuddi chiroyli yubka yoki qayiqli qayiq kabi!',
-        description: 'Faqat ikkita qarama-qarshi tomoni parallel bo\'lgan to\'rtburchak.',
+        voice: 'Trapetsiya! Ikki tomoni parallel, xuddi çiroyli yubka yoki qayiqli qayiq kabi!',
+        description: 'Faqat ikkita qarama-qarşi tomoni parallel bölgan törtburçak.',
         examples: [
           { name: 'Yubka', emoji: '👗' },
           { name: 'Qayiq', emoji: '⛵' },
-          { name: 'Ko\'prik', emoji: '🌉' },
+          { name: 'Köprik', emoji: '🌉' },
         ],
       },
       ru: {
@@ -500,9 +500,9 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#7F1D1D',
     translations: {
       uz: {
-        name: 'Sakkizburchak',
-        voice: 'Sakkizburchak! Sakkizta tomoni bor, xuddi ko\'chadagi to\'xtash belgisi kabi!',
-        description: 'Sakkizta teng tomonga ega bo\'lgan yo\'l belgisi shakli.',
+        name: 'Sakkizburçak',
+        voice: 'Sakkizburçak! Sakkizta tomoni bor, xuddi köçadagi töxtaş belgisi kabi!',
+        description: 'Sakkizta teng tomonga ega bölgan yöl belgisi şakli.',
         examples: [
           { name: 'Stop belgisi', emoji: '🛑' },
           { name: 'Sehrli medal', emoji: '🎖️' },
@@ -540,12 +540,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Yarim doira',
-        voice: 'Yarim doira! Butun doiraning qoq teng yarmi, xuddi tarvuz bo\'lagi yoki kamalak kabi!',
-        description: 'Doira markazidan to\'g\'ri chiziq bilan teng ikkiga bo\'lingan yarim qism.',
+        voice: 'Yarim doira! Butun doiraning qoq teng yarmi, xuddi tarvuz bölagi yoki kamalak kabi!',
+        description: 'Doira markazidan töğri çiziq bilan teng ikkiga bölingan yarim qism.',
         examples: [
           { name: 'Tarvuz tilimi', emoji: '🍉' },
           { name: 'Kamalak', emoji: '🌈' },
-          { name: 'Quyosh chiqishi', emoji: '🌅' },
+          { name: 'Quyoş çiqişi', emoji: '🌅' },
         ],
       },
       ru: {
@@ -582,11 +582,11 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Kub (Hajmli)',
-        voice: 'Kub! Oltita kvadrat yoqdan iborat uch o\'lchamli hajmga ega shakl!',
-        description: 'Hamma tomoni teng kvadratlardan tashkil topgan hajmli figura.',
+        voice: 'Kub! Oltita kvadrat yoqdan iborat uç ölçamli hajmga ega şakl!',
+        description: 'Hamma tomoni teng kvadratlardan taşkil topgan hajmli figura.',
         examples: [
-          { name: 'Muz bo\'lagi', emoji: '🧊' },
-          { name: 'O\'yin soqqasi', emoji: '🎲' },
+          { name: 'Muz bölagi', emoji: '🧊' },
+          { name: 'Öyin soqqasi', emoji: '🎲' },
           { name: 'Rubik kubigi', emoji: '🧱' },
         ],
       },
@@ -624,11 +624,11 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Piramida',
-        voice: 'Piramida! Asosi to\'rtburchak, yon tomonlari esa tepada bir nuqtada birlashuvchi uchburchaklar!',
-        description: 'Qadimgi Misr piramidalari kabi cho\'qqiga ega muhtasham 3D shakl.',
+        voice: 'Piramida! Asosi törtburçak, yon tomonlari esa tepada bir nuqtada birlaşuvçi uçburçaklar!',
+        description: 'Qadimgi Misr piramidalari kabi çöqqiga ega muhtaşam 3D şakl.',
         examples: [
           { name: 'Qadimgi piramida', emoji: '🏛️' },
-          { name: 'Chodir', emoji: '⛺' },
+          { name: 'Çodir', emoji: '⛺' },
         ],
       },
       ru: {
@@ -663,8 +663,8 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Silindr',
-        voice: 'Silindr! Yuqorisi va pasti dumaloq, xuddi batareya, naycha yoki sharbat qutisi kabi!',
-        description: 'Asoslari aylanalardan iborat quvursimon hajmli shakl.',
+        voice: 'Silindr! Yuqorisi va pasti dumaloq, xuddi batareya, nayça yoki şarbat qutisi kabi!',
+        description: 'Asoslari aylanalardan iborat quvursimon hajmli şakl.',
         examples: [
           { name: 'Batareya', emoji: '🔋' },
           { name: 'Konserva qutisi', emoji: '🥫' },
@@ -705,12 +705,12 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     translations: {
       uz: {
         name: 'Konus',
-        voice: 'Konus! Asosi doira, uchi o\'tkir, xuddi mazzali muzqaymoq vafliysi yoki bayram qalpoqchasi kabi!',
-        description: 'Asosi aylanadan iborat, tepasi bir nuqtaga birlashgan hajmli 3D shakl.',
+        voice: 'Konus! Asosi doira, uçi ötkir, xuddi mazzali muzqaymoq vafliysi yoki bayram qalpoqçasi kabi!',
+        description: 'Asosi aylanadan iborat, tepasi bir nuqtaga birlaşgan hajmli 3D şakl.',
         examples: [
           { name: 'Muzqaymoq', emoji: '🍦' },
-          { name: 'Tug\'ilgan kun qalpoqchasi', emoji: '🎉' },
-          { name: 'Yo\'l konusi', emoji: '🚧' },
+          { name: 'Tuğilgan kun qalpoqçasi', emoji: '🎉' },
+          { name: 'Yöl konusi', emoji: '🚧' },
         ],
       },
       ru: {
@@ -746,9 +746,9 @@ export const ALL_SHAPES_DATA: ShapeItem[] = [
     textOutlineHex: '#164E63',
     translations: {
       uz: {
-        name: 'Shar (Sfera)',
-        voice: 'Shar yoki Sfera! Har tomondan mukammal dumaloq, xuddi sayyoramiz Yer va sehrli billur shar kabi!',
-        description: 'Markazidan barcha nuqtalari teng masofada joylashgan mukammal 3D aylana jism.',
+        name: 'Şar (Sfera)',
+        voice: 'Şar yoki Sfera! Har tomondan mukammal dumaloq, xuddi sayyoramiz Yer va sehrli billur şar kabi!',
+        description: 'Markazidan barça nuqtalari teng masofada joylaşgan mukammal 3D aylana jism.',
         examples: [
           { name: 'Yer sayyorasi', emoji: '🌍' },
           { name: 'Koptok', emoji: '⚽' },

@@ -72,7 +72,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'zumrad-va-qimmat',
     difficulty: 'easy',
     ageLabel: {
-      uz: '3–6 yosh · Oson',
+      uz: '3–6 yoş · Oson',
       ru: '3–6 лет · Лёгкая',
       en: 'Ages 3–6 · Easy',
     },
@@ -86,12 +86,12 @@ export const FAIRY_TALES: FairyTale[] = [
       en: 'Zumrad and Qimmat',
     },
     subtitle: {
-      uz: "Mehribonlik va odob har doim baxt olib kelishi haqida shirin ertak.",
+      uz: "Mehribonlik va odob har doim baxt olib kelişi haqida şirin ertak.",
       ru: 'Добрая сказка о том, как вежливость и доброе сердце приносят счастье.',
       en: 'A sweet tale about how kindness and politeness always bring joy.',
     },
     moral: {
-      uz: "Kim mehribon, halol va xushmuomala bo'lsa, hamma uni yaxshi ko'radi va baxt topadi.",
+      uz: "Kim mehribon, halol va xuşmuomala bölsa, hamma uni yaxşi köradi va baxt topadi.",
       ru: 'Кто добр, трудолюбив и вежлив, того все любят, и к тому всегда приходит счастье.',
       en: 'Those who are kind, helpful, and polite are loved by everyone and find true happiness.',
     },
@@ -102,9 +102,9 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: 'Mehribon qizaloq Zumrad',
           sentences: [
-            "Bir bor ekan, bir yo'q ekan, chiroyli bog'da Zumrad ismli mehribon qiz yashar ekan.",
-            "U har kuni erta uyg'onar, hovlini supurar va rang-barang gullarga suv quyar ekan.",
-            "Gullar va o'rik daraxti ham Zumradning mehridan xursand bo'lib, chiroyli ochilar ekan.",
+            "Bir bor ekan, bir yöq ekan, çiroyli boğda Zumrad ismli mehribon qiz yaşar ekan.",
+            "U har kuni erta uyğonar, hovlini supurar va rang-barang gullarga suv quyar ekan.",
+            "Gullar va örik daraxti ham Zumradning mehridan xursand bölib, çiroyli oçilar ekan.",
           ],
         },
         ru: {
@@ -128,11 +128,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 2,
         image: zumrad2,
         uz: {
-          heading: "Sehrli o'rmondagi yo'l",
+          heading: "Sehrli örmondagi yöl",
           sentences: [
-            "Bir kuni Zumrad gullar terib yurib, chiroyli ertak o'rmoniga kirib qolibdi.",
-            "Kichkina qushchalar unga qo'shiq aytib, toshli yo'lak bo'ylab yo'l ko'rsatishibdi.",
-            "Yo'l oxirida esa iliq chiroqlari yonib turgan shinam yog'och uycha ko'rinibdi.",
+            "Bir kuni Zumrad gullar terib yurib, çiroyli ertak örmoniga kirib qolibdi.",
+            "Kiçkina quşçalar unga qöşiq aytib, toşli yölak böylab yöl körsatişibdi.",
+            "Yöl oxirida esa iliq çiroqlari yonib turgan şinam yoğoç uyça körinibdi.",
           ],
         },
         ru: {
@@ -156,11 +156,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 3,
         image: zumrad3,
         uz: {
-          heading: 'Mehribon buvi va qizil sandiqcha',
+          heading: 'Mehribon buvi va qizil sandiqça',
           sentences: [
-            "Uyda kulib turgan mehribon buvijon yashar ekan.",
-            "Zumrad buvijonga salom berib, uy ishlariga yordam beribdi va mazali choy damlabdi.",
-            "Buvijon xursand bo'lib, unga yulduzchalar bilan bezatilgan sehrli qizil sandiqcha sovg'a qilibdi.",
+            "Uyda kulib turgan mehribon buvijon yaşar ekan.",
+            "Zumrad buvijonga salom berib, uy işlariga yordam beribdi va mazali çoy damlabdi.",
+            "Buvijon xursand bölib, unga yulduzçalar bilan bezatilgan sehrli qizil sandiqça sovğa qilibdi.",
           ],
         },
         ru: {
@@ -184,11 +184,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 4,
         image: zumrad4,
         uz: {
-          heading: 'Baxtli qaytish va bayram',
+          heading: 'Baxtli qaytiş va bayram',
           sentences: [
-            "Zumrad uyiga qaytib, otajonini bag'riga bosibdi va sovg'alarni bo'lishibdi.",
-            "Sandiqcha ichidan oltin nurlar, shirin mevalar va quvonch sochilibdi.",
-            "Shundan beri ular kamalak ostidagi chiroyli bog'da tinch va baxtli yashashibdi.",
+            "Zumrad uyiga qaytib, otajonini bağriga bosibdi va sovğalarni bölişibdi.",
+            "Sandiqça içidan oltin nurlar, şirin mevalar va quvonç soçilibdi.",
+            "Şundan beri ular kamalak ostidagi çiroyli boğda tinç va baxtli yaşaşibdi.",
           ],
         },
         ru: {
@@ -215,7 +215,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'sholgom',
     difficulty: 'easy',
     ageLabel: {
-      uz: '3–6 yosh · Oson',
+      uz: '3–6 yoş · Oson',
       ru: '3–6 лет · Лёгкая',
       en: 'Ages 3–6 · Easy',
     },
@@ -224,17 +224,17 @@ export const FAIRY_TALES: FairyTale[] = [
     accentColor: 'amber',
     coverImage: sholgom1,
     title: {
-      uz: "Sholg'om",
+      uz: "Şolğom",
       ru: 'Репка',
       en: 'The Giant Turnip',
     },
     subtitle: {
-      uz: "Birlik va ahillik bilan har qanday katta ishni uddalash mumkinligi haqida ertak.",
+      uz: "Birlik va ahillik bilan har qanday katta işni uddalaş mumkinligi haqida ertak.",
       ru: 'Весёлая сказка о том, как дружба и помощь друг другу творят чудеса.',
       en: 'A cheerful story about how teamwork and helping each other solve big tasks.',
     },
     moral: {
-      uz: "Kuch — birlikda! Hatto eng kichkina yordamchi ham katta g'alabaga hissa qo'shadi.",
+      uz: "Kuç — birlikda! Hatto eng kiçkina yordamçi ham katta ğalabaga hissa qöşadi.",
       ru: 'Сила в дружбе и единстве! Даже самый маленький помощник очень важен.',
       en: 'Unity makes us strong! Even the tiniest helper makes the biggest difference.',
     },
@@ -243,11 +243,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 1,
         image: sholgom1,
         uz: {
-          heading: "Bobo ekkan sehrli urug'",
+          heading: "Bobo ekkan sehrli uruğ",
           sentences: [
-            "Bir kuni mehribon bobo bog'ga kichkina sholg'om urug'ini ekibdi.",
-            "U har tong urug'ga suv quyib: «Katta-katta o'sgin, shirin sholg'omjon!» — deb erkalabdi.",
-            "Quyosh nur sochib, kapalaklar urug' atrofida raqsga tushishibdi.",
+            "Bir kuni mehribon bobo boğga kiçkina şolğom uruğini ekibdi.",
+            "U har tong uruğga suv quyib: «Katta-katta ösgin, şirin şolğomjon!» — deb erkalabdi.",
+            "Quyoş nur soçib, kapalaklar uruğ atrofida raqsga tuşişibdi.",
           ],
         },
         ru: {
@@ -271,11 +271,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 2,
         image: sholgom2,
         uz: {
-          heading: "Bahaybat oltin sholg'om",
+          heading: "Bahaybat oltin şolğom",
           sentences: [
-            "Sholg'om o'sib-o'sib, juda katta va oltin rang bo'lib ketibdi!",
-            "Bobo bargidan ushlab tortibdi, tortibdi, lekin sholg'omni sug'ura olmabdi.",
-            "Shunda bobo buvijonni yordamga chaqiribdi.",
+            "Şolğom ösib-ösib, juda katta va oltin rang bölib ketibdi!",
+            "Bobo bargidan uşlab tortibdi, tortibdi, lekin şolğomni suğura olmabdi.",
+            "Şunda bobo buvijonni yordamga çaqiribdi.",
           ],
         },
         ru: {
@@ -301,9 +301,9 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: "Ahil jamoa yordamga keldi",
           sentences: [
-            "Buvi bobodan, nabira qiz buvidan, kuchukcha nabiradan ushlabdi.",
-            "Ularning ortidan quvnoq mushukcha va eng kichkina sichqoncha ham qo'shilibdi!",
-            "Endi hammalari birgalikda: «Bir, ikki, uch!» — deb qattiq tortishibdi.",
+            "Buvi bobodan, nabira qiz buvidan, kuçukça nabiradan uşlabdi.",
+            "Ularning ortidan quvnoq muşukça va eng kiçkina siçqonça ham qöşilibdi!",
+            "Endi hammalari birgalikda: «Bir, ikki, uç!» — deb qattiq tortişibdi.",
           ],
         },
         ru: {
@@ -327,11 +327,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 4,
         image: sholgom4,
         uz: {
-          heading: "G'alaba va shirin ziyofat",
+          heading: "Ğalaba va şirin ziyofat",
           sentences: [
-            "Chirs! Katta oltin sholg'om yerdan sakrab chiqibdi!",
-            "Hamma xursand bo'lib qarsak chalibdi va bog'da chiroyli dasturxon yozishibdi.",
-            "Birgalikda pishirilgan sho'rva hammaga juda mazali tuyulibdi!",
+            "Çirs! Katta oltin şolğom yerdan sakrab çiqibdi!",
+            "Hamma xursand bölib qarsak çalibdi va boğda çiroyli dasturxon yozişibdi.",
+            "Birgalikda pişirilgan şörva hammaga juda mazali tuyulibdi!",
           ],
         },
         ru: {
@@ -358,7 +358,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'tulki-bilan-turna',
     difficulty: 'easy',
     ageLabel: {
-      uz: '3–6 yosh · Oson',
+      uz: '3–6 yoş · Oson',
       ru: '3–6 лет · Лёгкая',
       en: 'Ages 3–6 · Easy',
     },
@@ -372,12 +372,12 @@ export const FAIRY_TALES: FairyTale[] = [
       en: 'The Fox and the Crane',
     },
     subtitle: {
-      uz: "Mehmondo'stlik va do'stning ko'nglini tushunish haqida quvnoq hikoya.",
+      uz: "Mehmondöstlik va döstning könglini tuşuniş haqida quvnoq hikoya.",
       ru: 'Сказка о том, как важно заботиться о друзьях с уважением.',
       en: 'A playful story about caring for friends and thoughtful hospitality.',
     },
     moral: {
-      uz: "O'zingga nimani ravo ko'rsang, do'stingga ham shuni ilin — haqiqiy do'stlik mehrdadir.",
+      uz: "Özingga nimani ravo körsang, döstingga ham şuni ilin — haqiqiy döstlik mehrdadir.",
       ru: 'Относись к другим так, как хочешь, чтобы относились к тебе — в этом секрет дружбы.',
       en: 'Treat friends with thoughtfulness and respect, and friendship will always shine.',
     },
@@ -386,11 +386,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 1,
         image: tulki1,
         uz: {
-          heading: "Daryo bo'yidagi do'stlik",
+          heading: "Daryo böyidagi döstlik",
           sentences: [
-            "Zilol daryo bo'yida chaqqon Tulki va uzun bo'yli Turna uchrashib qolibdi.",
-            "Ular tezda do'stlashib, bir-biriga tabassum qilishibdi.",
-            "Tulki Turnani o'z uyiga issiq sho'rva ichishga mehmonga chaqiribdi.",
+            "Zilol daryo böyida çaqqon Tulki va uzun böyli Turna uçraşib qolibdi.",
+            "Ular tezda döstlaşib, bir-biriga tabassum qilişibdi.",
+            "Tulki Turnani öz uyiga issiq şörva içişga mehmonga çaqiribdi.",
           ],
         },
         ru: {
@@ -414,11 +414,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 2,
         image: tulki2,
         uz: {
-          heading: 'Yassi likopchadagi sho‘rva',
+          heading: 'Yassi likopçadagi şörva',
           sentences: [
-            "Tulki mazali sho'rvani keng va yassi likopchaga quyib kelibdi.",
-            "Turna uzun tumshug'i bilan «taq-taq» uribdi, lekin sho'rvadan icholmabdi.",
-            "Tulki esa bir zumda o'z likopchasini yalab tugatib qo'yibdi.",
+            "Tulki mazali şörvani keng va yassi likopçaga quyib kelibdi.",
+            "Turna uzun tumşuği bilan «taq-taq» uribdi, lekin şörvadan içolmabdi.",
+            "Tulki esa bir zumda öz likopçasini yalab tugatib qöyibdi.",
           ],
         },
         ru: {
@@ -442,11 +442,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 3,
         image: tulki3,
         uz: {
-          heading: "Ingichka ko'zadagi taom",
+          heading: "Ingiçka közadagi taom",
           sentences: [
-            "Ertasi kuni Turna Tulkini ko'l bo'yidagi bog'iga mehmonga chaqiribdi.",
-            "Turna mazali taomni og'zi tor, baland naqshli ko'zaga solib qo'yibdi.",
-            "Tulki ko'za atrofida aylanibdi, ammo tumshug'i ko'zaga sig'mabdi.",
+            "Ertasi kuni Turna Tulkini köl böyidagi boğiga mehmonga çaqiribdi.",
+            "Turna mazali taomni oğzi tor, baland naqşli közaga solib qöyibdi.",
+            "Tulki köza atrofida aylanibdi, ammo tumşuği közaga siğmabdi.",
           ],
         },
         ru: {
@@ -470,11 +470,11 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 4,
         image: tulki4,
         uz: {
-          heading: "Haqiqiy do'stona dasturxon",
+          heading: "Haqiqiy döstona dasturxon",
           sentences: [
-            "Shunda Tulki ham, Turna ham bir-birini tushunib, kulib yuborishibdi!",
-            "Ular bog'dagi stolga Tulki uchun kosa, Turna uchun esa baland ko'za qo'yishibdi.",
-            "Endi ikkala do'st ham mazza qilib ovqatlanib, abadiy ahil do'st bo'lib qolishibdi.",
+            "Şunda Tulki ham, Turna ham bir-birini tuşunib, kulib yuborişibdi!",
+            "Ular boğdagi stolga Tulki uçun kosa, Turna uçun esa baland köza qöyişibdi.",
+            "Endi ikkala döst ham mazza qilib ovqatlanib, abadiy ahil döst bölib qolişibdi.",
           ],
         },
         ru: {
@@ -504,7 +504,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'oltin-tarvuz',
     difficulty: 'hard',
     ageLabel: {
-      uz: '7+ yosh · Murakkab',
+      uz: '7+ yoş · Murakkab',
       ru: '7+ лет · Сложная',
       en: 'Ages 7+ · Advanced',
     },
@@ -518,12 +518,12 @@ export const FAIRY_TALES: FairyTale[] = [
       en: 'The Golden Watermelon',
     },
     subtitle: {
-      uz: "Muruvvat, shukronalik va ta'magirlik oqibati haqidagi chuqur ma'noli xalq ertagi.",
+      uz: "Muruvvat, şukronalik va ta'magirlik oqibati haqidagi çuqur ma'noli xalq ertagi.",
       ru: 'Глубокая народная притча о бескорыстном милосердии, благодарности и последствиях жадности.',
       en: 'A profound folk parable exploring compassion, gratitude, and the folly of avarice.',
     },
     moral: {
-      uz: "Beg'araz qilingan yaxshilik va qanoat insonni yuksaltiradi; ta'magirlik va hasad esa barcha barakani yo'qotadi.",
+      uz: "Beğaraz qilingan yaxşilik va qanoat insonni yuksaltiradi; ta'magirlik va hasad esa barça barakani yöqotadi.",
       ru: 'Искреннее бескорыстие и благодарность возвышают душу, тогда как алчность и зависть разрушают благополучие.',
       en: 'Selfless benevolence elevates the spirit and brings lasting blessings, whereas greed forfeits every gift.',
     },
@@ -534,14 +534,14 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: 'Halol mehnat va qanoatli dehqon',
           sentences: [
-            "Qadim zamonda moviy gumbazli ko'hna shahar etagida halol mehnat bilan kun kechiradigan kamtar dehqon yashagan ekan.",
-            "Uning bor-yo'g'i kichkina polizi bo'lsa-da, u taqdiridan nolimas, har bir niholni sabr-toqat va muhabbat bilan parvarishlar edi.",
-            "Tong saharda quyosh zarrin nurlarini sochganida, dehqon shukronalik ila yer chopar, qo'shnilariga ham doimo muruvvat ko'rsatar ekan.",
+            "Qadim zamonda moviy gumbazli köhna şahar etagida halol mehnat bilan kun keçiradigan kamtar dehqon yaşagan ekan.",
+            "Uning bor-yöği kiçkina polizi bölsa-da, u taqdiridan nolimas, har bir niholni sabr-toqat va muhabbat bilan parvarişlar edi.",
+            "Tong saharda quyoş zarrin nurlarini soçganida, dehqon şukronalik ila yer çopar, qöşnilariga ham doimo muruvvat körsatar ekan.",
           ],
           glossary: [
-            { word: 'Qanoat', meaning: "Bor narsaga shukr qilib, ortiqcha nafsga berilmaslik fazilati" },
-            { word: 'Shukronalik', meaning: "Berilgan ne'matlar va hayot uchun minnatdorlik hissi" },
-            { word: 'Muruvvat', meaning: "Beg'araz yordam, mehr-shafqat va saxovat ko'rsatish" },
+            { word: 'Qanoat', meaning: "Bor narsaga şukr qilib, ortiqça nafsga berilmaslik fazilati" },
+            { word: 'Şukronalik', meaning: "Berilgan ne'matlar va hayot uçun minnatdorlik hissi" },
+            { word: 'Muruvvat', meaning: "Beğaraz yordam, mehr-şafqat va saxovat körsatiş" },
           ],
         },
         ru: {
@@ -575,16 +575,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 2,
         image: tarvuz2,
         uz: {
-          heading: 'Yarador laylakka ko‘rsatilgan shafqat',
+          heading: 'Yarador laylakka körsatilgan şafqat',
           sentences: [
-            "Kunlardan bir kun poliz chetidagi maysazorga qanoti lat yegan oppoq laylak qo'nibdi va uchishga majoli qolmabdi.",
-            "Dehqon darhol ishini to'xtatib, qushning jarohatini toza mato bilan mehr bilan bog'labdi hamda unga zilol suv keltiribdi.",
-            "Bir necha hafta davomida u laylakni beg'araz parvarishlab, qushcha sog'aygach, uni osmon kengliklariga qo'yib yuboribdi.",
+            "Kunlardan bir kun poliz çetidagi maysazorga qanoti lat yegan oppoq laylak qönibdi va uçişga majoli qolmabdi.",
+            "Dehqon darhol işini töxtatib, quşning jarohatini toza mato bilan mehr bilan boğlabdi hamda unga zilol suv keltiribdi.",
+            "Bir neça hafta davomida u laylakni beğaraz parvarişlab, quşça soğaygaç, uni osmon kengliklariga qöyib yuboribdi.",
           ],
           glossary: [
-            { word: 'Shafqat', meaning: "Ojiz yoki jabrlangan jonzotga nisbatan chuqur rahm-shafqat" },
-            { word: "Beg'araz", meaning: "Hech qanday evaz yoki manfaat kutmasdan qilingan" },
-            { word: 'Majol', meaning: "Jismoniy quvvat, kuch-g'ayrat" },
+            { word: 'Şafqat', meaning: "Ojiz yoki jabrlangan jonzotga nisbatan çuqur rahm-şafqat" },
+            { word: "Beğaraz", meaning: "Heç qanday evaz yoki manfaat kutmasdan qilingan" },
+            { word: 'Majol', meaning: "Jismoniy quvvat, kuç-ğayrat" },
           ],
         },
         ru: {
@@ -618,16 +618,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 3,
         image: tarvuz3,
         uz: {
-          heading: "Minntadorlik urug'i va oltin mo'jiza",
+          heading: "Minntadorlik uruği va oltin möjiza",
           sentences: [
-            "Bahor kelganda o'sha minnatdor laylak dehqon hovlisi ustidan uchib o'tib, uning qo'liga yaltiroq urug' tashlab ketibdi.",
-            "Urug'dan ko'z qamashtiruvchi ulkan tarvuz unib chiqibdi; pishgach, uni kesishsa, ichidan charaqlagan sof oltin donalari to'kilibdi!",
-            "Bu mo'jizadan xabar topgan xasis va ta'magir boy qo'shni esa hasaddan ko'zi yonib, ataylab boshqa bir laylakning oyog'iga shikast yetkazibdi.",
+            "Bahor kelganda öşa minnatdor laylak dehqon hovlisi ustidan uçib ötib, uning qöliga yaltiroq uruğ taşlab ketibdi.",
+            "Uruğdan köz qamaştiruvçi ulkan tarvuz unib çiqibdi; pişgaç, uni kesişsa, içidan çaraqlagan sof oltin donalari tökilibdi!",
+            "Bu möjizadan xabar topgan xasis va ta'magir boy qöşni esa hasaddan közi yonib, ataylab boşqa bir laylakning oyoğiga şikast yetkazibdi.",
           ],
           glossary: [
-            { word: "Ta'magir", meaning: "Har bir ishidan faqat boylik va foyda undirishni ko'zlovchi" },
-            { word: 'Xasis', meaning: "Mol-dunyoga haddan tashqari hirs qo'ygan, baxil" },
-            { word: 'Hasad', meaning: "O'zgalarning yutug'ini ko'ra olmaslik illati" },
+            { word: "Ta'magir", meaning: "Har bir işidan faqat boylik va foyda undirişni közlovçi" },
+            { word: 'Xasis', meaning: "Mol-dunyoga haddan taşqari hirs qöygan, baxil" },
+            { word: 'Hasad', meaning: "Özgalarning yutuğini köra olmaslik illati" },
           ],
         },
         ru: {
@@ -663,14 +663,14 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: "Saxovatning abadiy barakasi",
           sentences: [
-            "Yovuz niyatli qo'shniga tushgan tarvuz kesilganda, undan g'azablangan arilar uchib chiqib, uning ta'magirligiga munosib saboq beribdi.",
-            "Kamtar dehqon esa topgan boyligini aslo yashirmay, mahalla ahli, yetimlar va muhtojlar bilan baham ko'ribdi.",
-            "Shu tariqa pok niyat va halollik butun yurtga fayz-u baraka olib kelib, el orasida ibrat bo'lib qolibdi.",
+            "Yovuz niyatli qöşniga tuşgan tarvuz kesilganda, undan ğazablangan arilar uçib çiqib, uning ta'magirligiga munosib saboq beribdi.",
+            "Kamtar dehqon esa topgan boyligini aslo yaşirmay, mahalla ahli, yetimlar va muhtojlar bilan baham köribdi.",
+            "Şu tariqa pok niyat va halollik butun yurtga fayz-u baraka olib kelib, el orasida ibrat bölib qolibdi.",
           ],
           glossary: [
-            { word: 'Niyat', meaning: "Biror amal oldidan ko'ngilda tugilgan maqsad va o'y" },
-            { word: 'Saxovat', meaning: "Qo'li ochiqlik, boshqalarga chin dildan ehson qilish" },
-            { word: 'Ibrat', meaning: "Boshqalar o'rnak oladigan ezgu namuna va saboq" },
+            { word: 'Niyat', meaning: "Biror amal oldidan köngilda tugilgan maqsad va öy" },
+            { word: 'Saxovat', meaning: "Qöli oçiqlik, boşqalarga çin dildan ehson qiliş" },
+            { word: 'Ibrat', meaning: "Boşqalar örnak oladigan ezgu namuna va saboq" },
           ],
         },
         ru: {
@@ -707,7 +707,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'ur-toqmoq',
     difficulty: 'hard',
     ageLabel: {
-      uz: '7+ yosh · Murakkab',
+      uz: '7+ yoş · Murakkab',
       ru: '7+ лет · Сложная',
       en: 'Ages 7+ · Advanced',
     },
@@ -716,17 +716,17 @@ export const FAIRY_TALES: FairyTale[] = [
     accentColor: 'indigo',
     coverImage: toqmoq1,
     title: {
-      uz: "Ur, To'qmoq!",
+      uz: "Ur, Töqmoq!",
       ru: 'Бей, дубинка!',
       en: 'Strike, Little Cudgel!',
     },
     subtitle: {
-      uz: "Donishmandlik, ishonch va makkorlikka qarshi adolatning tantanasi haqida hikoyat.",
+      uz: "Donişmandlik, işonç va makkorlikka qarşi adolatning tantanasi haqida hikoyat.",
       ru: 'Классическая сказка о мудрости, доверчивости и торжестве справедливости над коварством.',
       en: 'A classic Uzbek tale of sagacity, trust betrayed, and wisdom restoring justice.',
     },
     moral: {
-      uz: "Birovning haqqiga xiyonat qilish hech qachon yaxshilik bilan tugamaydi; adolat va zakovat hamisha g'olib chiqadi.",
+      uz: "Birovning haqqiga xiyonat qiliş heç qaçon yaxşilik bilan tugamaydi; adolat va zakovat hamişa ğolib çiqadi.",
       ru: 'Присвоение чужого добра и обман не приносят счастья; правда и мудрость всегда восторжествуют.',
       en: 'Deception and theft never prevail; wisdom and justice always restore what is right.',
     },
@@ -735,15 +735,15 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 1,
         image: toqmoq1,
         uz: {
-          heading: 'Daryo bo‘yidagi mo‘jizaviy hadya',
+          heading: 'Daryo böyidagi möjizaviy hadya',
           sentences: [
-            "Zilol daryo sohilida yashovchi keksa hunarmand chol bir kuni suvga tushib ketgan sehrli qushni qutqarib qolibdi.",
-            "Qush minnatdorlik ramzi sifatida unga «Ochil, dasturxon!» deyilganda turli noz-ne'matlar muhayyo qiluvchi zarrin dasturxon hadya etibdi.",
-            "Chol bu tuhfadan ko'p shodlanib, uni uyidagilarni va yo'lovchilarni to'ydirish uchun asrab qo'yibdi.",
+            "Zilol daryo sohilida yaşovçi keksa hunarmand çol bir kuni suvga tuşib ketgan sehrli quşni qutqarib qolibdi.",
+            "Quş minnatdorlik ramzi sifatida unga «Oçil, dasturxon!» deyilganda turli noz-ne'matlar muhayyo qiluvçi zarrin dasturxon hadya etibdi.",
+            "Çol bu tuhfadan köp şodlanib, uni uyidagilarni va yölovçilarni töydiriş uçun asrab qöyibdi.",
           ],
           glossary: [
-            { word: 'Hunarmand', meaning: "Qo'l mehnati bilan nafis buyumlar yasovchi usta" },
-            { word: 'Hadya', meaning: "Hurmat va minnatdorlik yuzasidan berilgan qimmatli sovg'a" },
+            { word: 'Hunarmand', meaning: "Qöl mehnati bilan nafis buyumlar yasovçi usta" },
+            { word: 'Hadya', meaning: "Hurmat va minnatdorlik yuzasidan berilgan qimmatli sovğa" },
             { word: 'Muhayyo', meaning: "Darhol tayyor va hozir qilingan holat" },
           ],
         },
@@ -780,14 +780,14 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: 'Karvonsaroydagi makkorlik va xiyonat',
           sentences: [
-            "Safar chog'ida chol tunash uchun hashamatli karvonsaroyga qo'nib, mehmonnavoz ko'ringan saroybonga sirini ishonib aytib qo'yibdi.",
-            "Tunda hamma uyquga ketgach, makkor saroybon zarrin dasturxonni o'g'irlab, o'rniga oddiy matoni almashtirib qo'yibdi.",
-            "Tongda uyiga qaytgan chol esa aldanib qolganini anglab, chuqur iztirobga tushibdi.",
+            "Safar çoğida çol tunaş uçun haşamatli karvonsaroyga qönib, mehmonnavoz köringan saroybonga sirini işonib aytib qöyibdi.",
+            "Tunda hamma uyquga ketgaç, makkor saroybon zarrin dasturxonni öğirlab, örniga oddiy matoni almaştirib qöyibdi.",
+            "Tongda uyiga qaytgan çol esa aldanib qolganini anglab, çuqur iztirobga tuşibdi.",
           ],
           glossary: [
-            { word: 'Karvonsaroy', meaning: "Qadimda savdogarlar va yo'lovchilar tunaydigan mehmonxona" },
-            { word: 'Makkor', meaning: "Hiyla-nayrang bilan boshqalarni aldaydigan kishi" },
-            { word: 'Iztirob', meaning: "Kuchli ruhiy qayg'u, alam va tashvish" },
+            { word: 'Karvonsaroy', meaning: "Qadimda savdogarlar va yölovçilar tunaydigan mehmonxona" },
+            { word: 'Makkor', meaning: "Hiyla-nayrang bilan boşqalarni aldaydigan kişi" },
+            { word: 'Iztirob', meaning: "Kuçli ruhiy qayğu, alam va taşviş" },
           ],
         },
         ru: {
@@ -821,16 +821,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 3,
         image: toqmoq3,
         uz: {
-          heading: "Zakovatli eshakcha va sehrli to'qmoq",
+          heading: "Zakovatli eşakça va sehrli töqmoq",
           sentences: [
-            "Chol yana sehrli qush huzuriga boribdi; bu safar unga «Oltin soch!» deganida tillo tanga beruvchi eshak va naqshli sehrli to'qmoq berilibdi.",
-            "Saroybon yana hiyla ishlatmoqchi bo'lganida, chol «Ur, to'qmoq!» deya buyruq beribdi va to'qmoq firibgarning yo'lini to'sibdi.",
-            "Qo'rquvga tushgan ayyor saroybon darhol tavba qilib, o'g'irlagan barcha omonatlarni egasiga qaytarib beribdi.",
+            "Çol yana sehrli quş huzuriga boribdi; bu safar unga «Oltin soç!» deganida tillo tanga beruvçi eşak va naqşli sehrli töqmoq berilibdi.",
+            "Saroybon yana hiyla işlatmoqçi bölganida, çol «Ur, töqmoq!» deya buyruq beribdi va töqmoq firibgarning yölini tösibdi.",
+            "Qörquvga tuşgan ayyor saroybon darhol tavba qilib, öğirlagan barça omonatlarni egasiga qaytarib beribdi.",
           ],
           glossary: [
-            { word: 'Zakovat', meaning: "Tez fahmlash, aql-idrok va tadbirkorlik qudrati" },
-            { word: 'Firibgar', meaning: "Aldov yo'li bilan birovning mulkini o'zlashtiruvchi" },
-            { word: 'Omonat', meaning: "Ishonib topshirilgan va saqlanishi shart bo'lgan narsa" },
+            { word: 'Zakovat', meaning: "Tez fahmlaş, aql-idrok va tadbirkorlik qudrati" },
+            { word: 'Firibgar', meaning: "Aldov yöli bilan birovning mulkini özlaştiruvçi" },
+            { word: 'Omonat', meaning: "Işonib topşirilgan va saqlanişi şart bölgan narsa" },
           ],
         },
         ru: {
@@ -866,14 +866,14 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: 'Adolat va saxovat ziyofati',
           sentences: [
-            "Adolat qaror topgach, dono chol shahardagi keng maydonga borib, sehrli dasturxonni xalq oldida yozibdi.",
-            "U barcha qariyalar, ustalar va bolajonlarni teng ko'rib, saxovatpeshalik bilan katta ziyofat uyushtiribdi.",
-            "Adolat va ezgulik qaror topgan bu yurtda halollik hamisha qadrlanadigan an'anaga aylanibdi.",
+            "Adolat qaror topgaç, dono çol şahardagi keng maydonga borib, sehrli dasturxonni xalq oldida yozibdi.",
+            "U barça qariyalar, ustalar va bolajonlarni teng körib, saxovatpeşalik bilan katta ziyofat uyuştiribdi.",
+            "Adolat va ezgulik qaror topgan bu yurtda halollik hamişa qadrlanadigan an'anaga aylanibdi.",
           ],
           glossary: [
             { word: 'Adolat', meaning: "Haqiqat va tenglikka asoslangan odil hukm va tartib" },
-            { word: 'Saxovatpesha', meaning: "Qo'li ochiq, boshqalarga yaxshilik qilishni odat qilgan" },
-            { word: "An'ana", meaning: "Avloddan-avlodga o'tib kelayotgan ezgu odat" },
+            { word: 'Saxovatpeşa', meaning: "Qöli oçiq, boşqalarga yaxşilik qilişni odat qilgan" },
+            { word: "An'ana", meaning: "Avloddan-avlodga ötib kelayotgan ezgu odat" },
           ],
         },
         ru: {
@@ -910,7 +910,7 @@ export const FAIRY_TALES: FairyTale[] = [
     id: 'susambil',
     difficulty: 'hard',
     ageLabel: {
-      uz: '7+ yosh · Murakkab',
+      uz: '7+ yoş · Murakkab',
       ru: '7+ лет · Сложная',
       en: 'Ages 7+ · Advanced',
     },
@@ -924,12 +924,12 @@ export const FAIRY_TALES: FairyTale[] = [
       en: 'The Land of Susambil',
     },
     subtitle: {
-      uz: "Jasorat, hamjihatlik va ozod, farovon yurt sari mashaqqatli sayohat dostoni.",
+      uz: "Jasorat, hamjihatlik va ozod, farovon yurt sari maşaqqatli sayohat dostoni.",
       ru: 'Эпическая сказка о мужестве, сплочённости и поиске свободной, благодатной земли.',
       en: 'An inspiring folk saga of courage, solidarity, and founding a peaceful sanctuary.',
     },
     moral: {
-      uz: "Adolatsizlikka bosh egmay, hamjihatlik va tadbirkorlik bilan harakat qilgan do'stlar albatta farovon manzilga yetadilar.",
+      uz: "Adolatsizlikka boş egmay, hamjihatlik va tadbirkorlik bilan harakat qilgan döstlar albatta farovon manzilga yetadilar.",
       ru: 'Сплочённость, смекалка и отвага позволяют преодолеть любые преграды на пути к свободе и миру.',
       en: 'When companions unite with courage and ingenuity, no obstacle can bar the road to freedom and peace.',
     },
@@ -938,16 +938,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 1,
         image: susambil1,
         uz: {
-          heading: "Ozodlik sari yo'lga chiqqan do'stlar",
+          heading: "Ozodlik sari yölga çiqqan döstlar",
           sentences: [
-            "Og'ir mehnat va adolatsizlikdan bezor bo'lgan dono Eshak, baquvvat Ho'kiz va mag'rur Xo'roz birlashib, o'zga farovon yurt izlashga ahd qilishibdi.",
-            "Ular ko'm-ko'k yaylovlari, zilol buloqlari va tinch hayoti bilan mashhur afsonaviy Susambil o'lkasi sari safarga otlanishibdi.",
-            "Tog' so'qmoqlari bo'ylab yurarkan, har biri o'zining sadoqati va qat'iyati bilan hamrohlariga ruhiy madad berar ekan.",
+            "Oğir mehnat va adolatsizlikdan bezor bölgan dono Eşak, baquvvat Hökiz va mağrur Xöroz birlaşib, özga farovon yurt izlaşga ahd qilişibdi.",
+            "Ular köm-kök yaylovlari, zilol buloqlari va tinç hayoti bilan maşhur afsonaviy Susambil ölkasi sari safarga otlanişibdi.",
+            "Toğ söqmoqlari böylab yurarkan, har biri özining sadoqati va qat'iyati bilan hamrohlariga ruhiy madad berar ekan.",
           ],
           glossary: [
-            { word: 'Farovon', meaning: "Tinch, to'kin-sochin va baxtli hayot hukmron bo'lgan" },
-            { word: "Qat'iyat", meaning: "Tanlangan maqsaddan ortga chekinmaslik irodasi" },
-            { word: 'Madad', meaning: "Qiyin damda ko'rsatilgan qo'llab-quvvatlash va yordam" },
+            { word: 'Farovon', meaning: "Tinç, tökin-soçin va baxtli hayot hukmron bölgan" },
+            { word: "Qat'iyat", meaning: "Tanlangan maqsaddan ortga çekinmaslik irodasi" },
+            { word: 'Madad', meaning: "Qiyin damda körsatilgan qöllab-quvvatlaş va yordam" },
           ],
         },
         ru: {
@@ -981,16 +981,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 2,
         image: susambil2,
         uz: {
-          heading: "Tun qo'ynidagi tadbirkorlik va jasorat",
+          heading: "Tun qöynidagi tadbirkorlik va jasorat",
           sentences: [
-            "Tungi tog' dovonida ular ochko'z bo'rilar to'dasiga duch kelishibdi, biroq qo'rquvga aslo bo'ysunmabdi.",
-            "Do'stlar zukkolik bilan baland qoyaga chiqib, kuchli ovoz va haybat bilan dushmanni sarosimaga solib qo'yishibdi.",
-            "Qo'rqqan bo'rilar ularning hamjihatligi oldida ojiz qolib, quyuq o'rmon ichiga qochib ketishibdi.",
+            "Tungi toğ dovonida ular oçköz börilar tödasiga duç kelişibdi, biroq qörquvga aslo böysunmabdi.",
+            "Döstlar zukkolik bilan baland qoyaga çiqib, kuçli ovoz va haybat bilan duşmanni sarosimaga solib qöyişibdi.",
+            "Qörqqan börilar ularning hamjihatligi oldida ojiz qolib, quyuq örmon içiga qoçib ketişibdi.",
           ],
           glossary: [
-            { word: 'Tadbirkorlik', meaning: "Qiyin vaziyatda oqilona va chaqqon yechim topish mahorati" },
-            { word: 'Zukkolik', meaning: "O'tkir zehn va ziyraklik bilan ish tutish" },
-            { word: 'Sarosima', meaning: "Kutilmagan vahima va esankirab qolish holati" },
+            { word: 'Tadbirkorlik', meaning: "Qiyin vaziyatda oqilona va çaqqon yeçim topiş mahorati" },
+            { word: 'Zukkolik', meaning: "Ötkir zehn va ziyraklik bilan iş tutiş" },
+            { word: 'Sarosima', meaning: "Kutilmagan vahima va esankirab qoliş holati" },
           ],
         },
         ru: {
@@ -1024,16 +1024,16 @@ export const FAIRY_TALES: FairyTale[] = [
         pageNumber: 3,
         image: susambil3,
         uz: {
-          heading: "Asalarilarning birdamlik qo'shini",
+          heading: "Asalarilarning birdamlik qöşini",
           sentences: [
-            "Yo'l davomida ularga zahmatkash asalarilar galasi ham qo'shilib, Susambil yo'lini birgalikda himoya qilishga so'z berishibdi.",
-            "Kichkina asalarilar va yirik hayvonlar o'rtasidagi bu ittifoq haqiqiy birdamlikning yorqin timsoliga aylanibdi.",
-            "Sharsharalar oqib turgan zumrad daradan o'tarkan, ularning qalbida yorug' kelajakka ishonch yanada mustahkamlanibdi.",
+            "Yöl davomida ularga zahmatkaş asalarilar galasi ham qöşilib, Susambil yölini birgalikda himoya qilişga söz berişibdi.",
+            "Kiçkina asalarilar va yirik hayvonlar örtasidagi bu ittifoq haqiqiy birdamlikning yorqin timsoliga aylanibdi.",
+            "Şarşaralar oqib turgan zumrad daradan ötarkan, ularning qalbida yoruğ kelajakka işonç yanada mustahkamlanibdi.",
           ],
           glossary: [
-            { word: 'Zahmatkash', meaning: "Tinchimay halol mehnat qiluvchi, mehnatsevar" },
-            { word: 'Ittifoq', meaning: "Umumiy ezgu maqsad yo'lida tuzilgan do'stona birlik" },
-            { word: 'Timsol', meaning: "Biror olijanob g'oyaning ko'zga ko'ringan ramzi" },
+            { word: 'Zahmatkaş', meaning: "Tinçimay halol mehnat qiluvçi, mehnatsevar" },
+            { word: 'Ittifoq', meaning: "Umumiy ezgu maqsad yölida tuzilgan döstona birlik" },
+            { word: 'Timsol', meaning: "Biror olijanob ğoyaning közga köringan ramzi" },
           ],
         },
         ru: {
@@ -1069,14 +1069,14 @@ export const FAIRY_TALES: FairyTale[] = [
         uz: {
           heading: "Orzu qilingan Susambil diyori",
           sentences: [
-            "Nihoyat, do'stlar kamalak sharsharalari va mevali bog'lari bilan bezangan muhtasham Susambil vodiysiga kirib kelishibdi.",
-            "Bu yerda hech kim birovga zulm qilmas, barcha o'z mehnati rohatini ko'rib, tinchlik va ahillikda umr kechirar ekan.",
-            "Eshak, Ho'kiz, Xo'roz va asalarilar hamisha hamjihatlikda yashab, kelajak avlodlarga ozodlik va do'stlik darsini qoldirishibdi.",
+            "Nihoyat, döstlar kamalak şarşaralari va mevali boğlari bilan bezangan muhtaşam Susambil vodiysiga kirib kelişibdi.",
+            "Bu yerda heç kim birovga zulm qilmas, barça öz mehnati rohatini körib, tinçlik va ahillikda umr keçirar ekan.",
+            "Eşak, Hökiz, Xöroz va asalarilar hamişa hamjihatlikda yaşab, kelajak avlodlarga ozodlik va döstlik darsini qoldirişibdi.",
           ],
           glossary: [
-            { word: 'Muhtasham', meaning: "Hasamati va go'zalligi bilan hayratga soluvchi" },
-            { word: 'Zulm', meaning: "Adolatsizlik va kuch ishlatib ozor berish" },
-            { word: 'Avlod', meaning: "Kelajakda yashovchi yosh nasllar" },
+            { word: 'Muhtaşam', meaning: "Hasamati va gözalligi bilan hayratga soluvçi" },
+            { word: 'Zulm', meaning: "Adolatsizlik va kuç işlatib ozor beriş" },
+            { word: 'Avlod', meaning: "Kelajakda yaşovçi yoş nasllar" },
           ],
         },
         ru: {

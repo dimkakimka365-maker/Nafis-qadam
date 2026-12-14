@@ -112,7 +112,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
     } else {
       soundFx.playGentleRetry();
       recordTopicAttempt('sorting_logic', false, `${level.question} (${item.name})`);
-      speakUzbek(`Bu to'g'ri keladi. Qani yana qidiring, qaysi biri boshqalardan ajralib turibdi?`);
+      speakUzbek(`Bu töğri keladi. Qani yana qidiring, qaysi biri boşqalardan ajralib turibdi?`);
       setStreak(0);
     }
   };
@@ -122,14 +122,14 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
   const tierProgress = currentLevelIdx % 4; // 0, 1, 2, 3
   const tierBadge =
     tierNumber === 1
-      ? { title: '1-bosqich: Oson 🟢', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
+      ? { title: '1-bosqiç: Oson 🟢', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
       : tierNumber === 2
-      ? { title: '2-bosqich: O\'rtacha 🟡', color: 'bg-amber-100 text-amber-800 border-amber-300' }
+      ? { title: '2-bosqiç: Örtaça 🟡', color: 'bg-amber-100 text-amber-800 border-amber-300' }
       : tierNumber === 3
-      ? { title: '3-bosqich: Qiyinroq 🔴', color: 'bg-rose-100 text-rose-800 border-rose-300' }
+      ? { title: '3-bosqiç: Qiyinroq 🔴', color: 'bg-rose-100 text-rose-800 border-rose-300' }
       : tierNumber === 4
-      ? { title: '4-bosqich: Murakkab 🟣', color: 'bg-purple-100 text-purple-800 border-purple-300' }
-      : { title: `${tierNumber}-bosqich: Zukko Chempion 👑`, color: 'bg-indigo-100 text-indigo-800 border-indigo-300' };
+      ? { title: '4-bosqiç: Murakkab 🟣', color: 'bg-purple-100 text-purple-800 border-purple-300' }
+      : { title: `${tierNumber}-bosqiç: Zukko Çempion 👑`, color: 'bg-indigo-100 text-indigo-800 border-indigo-300' };
 
   return (
     <div className={`${isDualPlayer ? 'w-full p-3 sm:p-4' : 'max-w-3xl mx-auto p-4 sm:p-6'} bg-white rounded-3xl border-2 border-blue-200 shadow-sm select-none`}>
@@ -139,7 +139,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
           <button
             onClick={onBack}
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
-            title="Chiqish"
+            title="Çiqiş"
           >
             <ArrowLeft className="w-5 h-5 text-slate-700" />
           </button>
@@ -161,7 +161,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
         {/* Listen Voice Button */}
         <button
           onClick={() => handleSpeak(level.voicePrompt)}
-          title="Savolni ovozli tinglash"
+          title="Savolni ovozli tinglaş"
           className="p-2.5 rounded-2xl bg-blue-100 text-blue-700 hover:bg-blue-200 active:scale-90 transition-transform cursor-pointer"
         >
           <Volume2 className="w-5 h-5" />
@@ -206,7 +206,7 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
           {level.question}
         </h2>
         <p className="text-xs sm:text-sm font-bold text-slate-400 mt-1">
-          Boshqalarga o'xshamaydigan rasmni bosing!
+          Boşqalarga öxşamaydigan rasmni bosing!
         </p>
       </div>
 
@@ -284,13 +284,13 @@ export const OddOneOutGame: React.FC<OddOneOutGameProps> = ({
                 }}
                 className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-black text-base inline-flex items-center gap-2 shadow-lg ring-3 ring-amber-300 transition-transform active:scale-95 cursor-pointer"
               >
-                <span>🎁 Sovg'ani Ko'rish</span>
+                <span>🎁 Sovğani Köriş</span>
               </button>
             )}
           </div>
 
           <p className="text-xs font-bold text-slate-500 mt-2">
-            🚀 Avtomatik keyingi qiyinroq qismiga o'tmoqda...
+            🚀 Avtomatik keyingi qiyinroq qismiga ötmoqda...
           </p>
         </div>
       )}

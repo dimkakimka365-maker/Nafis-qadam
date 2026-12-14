@@ -68,8 +68,8 @@ type HistorySnapshot = TemplateArtworkState;
 const STORAGE_KEY_PREFIX = 'nafas_coloring_game_v1_';
 
 const BRUSH_SIZES = [
-  { id: 'sm', label: 'Kichik', size: 10 },
-  { id: 'md', label: "O'rta", size: 18 },
+  { id: 'sm', label: 'Kiçik', size: 10 },
+  { id: 'md', label: "Örta", size: 18 },
   { id: 'lg', label: 'Katta', size: 30 },
 ];
 
@@ -329,7 +329,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
       if (isGiftMilestone) {
         onAwardGift?.();
       }
-      recordTopicAttempt('shapes', true, `Qo'l bilan bo'yash: ${template.title}`);
+      recordTopicAttempt('shapes', true, `Qöl bilan böyaş: ${template.title}`);
     }
 
     soundFx.playSuccess();
@@ -342,12 +342,12 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
     if (voiceEnabled) {
       if (isGiftMilestone) {
         speakUzbek(
-          `Barakalla! ${template.title} rasmini o'z qo'lingiz bilan juda chiroyli bo'yadingiz! Yangi sovg'a va uchta yulduzcha oldingiz!`
+          `Barakalla! ${template.title} rasmini öz qölingiz bilan juda çiroyli böyadingiz! Yangi sovğa va uçta yulduzça oldingiz!`
         );
       } else if (!alreadyRewarded) {
         playAchievementVoice('game', userProfile?.firstName);
       } else {
-        speakUzbek(`Ajoyib! ${template.title} rasmingiz yana ham chiroyli chiqdi!`);
+        speakUzbek(`Ajoyib! ${template.title} rasmingiz yana ham çiroyli çiqdi!`);
       }
     }
 
@@ -727,8 +727,8 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleToggleVoice}
-            aria-label={voiceEnabled ? "Ovozni o'chirish" : 'Ovozni yoqish'}
-            title={voiceEnabled ? "Ovozni o'chirish" : 'Ovozni yoqish'}
+            aria-label={voiceEnabled ? "Ovozni öçiriş" : 'Ovozni yoqiş'}
+            title={voiceEnabled ? "Ovozni öçiriş" : 'Ovozni yoqiş'}
             className={`min-h-[44px] w-[44px] rounded-2xl border flex items-center justify-center cursor-pointer shrink-0 ${
               voiceEnabled
                 ? 'bg-sky-50 border-sky-200 text-sky-800'
@@ -752,7 +752,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
             {viewMode === 'catalog' ? (
               <>
                 <PenTool className="w-4 h-4" />
-                <span>Bo&apos;yash</span>
+                <span>Böyaş</span>
               </>
             ) : (
               <>
@@ -919,21 +919,21 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                   </button>
                   <button
                     onClick={handleClearCanvas}
-                    aria-label="Tozalash"
-                    title="Tozalash"
+                    aria-label="Tozalaş"
+                    title="Tozalaş"
                     className="min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
-                    <span className="hidden sm:inline">Tozalash</span>
+                    <span className="hidden sm:inline">Tozalaş</span>
                   </button>
                   <button
                     onClick={handleDownloadArtwork}
-                    aria-label="Saqlash"
-                    title="Saqlash"
+                    aria-label="Saqlaş"
+                    title="Saqlaş"
                     className="min-h-[40px] px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     <Download className="w-4 h-4" />
-                    <span className="hidden sm:inline">Saqlash</span>
+                    <span className="hidden sm:inline">Saqlaş</span>
                   </button>
                 </div>
               </div>
@@ -1081,7 +1081,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                         className="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                       >
                         <Download className="w-4 h-4" />
-                        <span>Saqlash</span>
+                        <span>Saqlaş</span>
                       </button>
                       <button
                         onClick={handleNextTemplate}
@@ -1141,7 +1141,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                     }`}
                   >
                     <PaintBucket className="w-4 h-4" />
-                    <span>To&apos;ldirish</span>
+                    <span>Töldiriş</span>
                   </button>
 
                   <button
@@ -1156,7 +1156,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                     }`}
                   >
                     <Eraser className="w-4 h-4" />
-                    <span>O&apos;chirish</span>
+                    <span>Öçiriş</span>
                   </button>
                 </div>
 
@@ -1196,7 +1196,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                         soundFx.playClick();
                         setKeepInsideLines((v) => !v);
                       }}
-                      title="Chegaradan chiqmasin"
+                      title="Çegaradan çiqmasin"
                       className={`min-h-[40px] px-3 py-2 rounded-xl border text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors ${
                         keepInsideLines
                           ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
@@ -1204,7 +1204,7 @@ export const ColoringGame: React.FC<ColoringGameProps> = ({
                       }`}
                     >
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Chegara</span>
+                      <span>Çegara</span>
                     </button>
                   </div>
                 )}

@@ -32,7 +32,7 @@ const LEVEL_STAGES: Array<{
   label: string;
 }> = [
   { id: 'easy', pairs: 2, icon: '🟢', shape: '2×2', label: 'Oson' },
-  { id: 'medium', pairs: 3, icon: '🟡', shape: '2×3', label: 'O\'rtacha' },
+  { id: 'medium', pairs: 3, icon: '🟡', shape: '2×3', label: 'Örtaça' },
   { id: 'standard', pairs: 4, icon: '🔴', shape: '2×4', label: 'Qiyinroq' },
   { id: 'hard', pairs: 6, icon: '🟣', shape: '3×4', label: 'Murakkab' },
   { id: 'expert', pairs: 8, icon: '👑', shape: '4×4', label: 'Zukko' },
@@ -146,7 +146,6 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
           const newMatched = [...matchedCardIds, first.cardId];
           setMatchedCardIds(newMatched);
           setFlippedIndices([]);
-          speakUzbek("Barakalla!");
 
           // Check if all matched
           if (newMatched.length === totalPairs) {
@@ -174,6 +173,8 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
             autoTimerRef.current = setTimeout(() => {
               handleNextStage();
             }, 1800);
+          } else {
+            speakUzbek("Barakalla!");
           }
         }, 400);
       } else {
@@ -200,7 +201,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
           <button
             onClick={onBack}
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95 cursor-pointer"
-            title="Chiqish"
+            title="Çiqiş"
           >
             <ArrowLeft className="w-5 h-5 text-slate-700" />
           </button>
@@ -241,7 +242,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
         {/* Audio encourage button */}
         <button
           onClick={handleVoice}
-          title="Ovozli yo'riqnoma"
+          title="Ovozli yöriqnoma"
           className="p-2 rounded-2xl bg-amber-100 text-amber-800 hover:bg-amber-200 active:scale-90 transition-transform cursor-pointer"
         >
           <Volume2 className="w-5 h-5" />
@@ -321,10 +322,10 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
           </div>
 
           <h3 className="text-xl sm:text-2xl font-black text-slate-800 mb-1">
-            Ofarin! To'liq topdingiz! 🌟
+            Ofarin! Töliq topdingiz! 🌟
           </h3>
           <p className="text-xs sm:text-sm font-bold text-emerald-700 mb-3">
-            🚀 Avtomatik keyingi qiyinroq bosqich ochilmoqda...
+            🚀 Avtomatik keyingi qiyinroq bosqiç oçilmoqda...
           </p>
 
           <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
@@ -332,7 +333,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
               onClick={handleNextStage}
               className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:from-amber-500 hover:to-orange-600 text-white font-black text-base sm:text-lg flex items-center gap-2 shadow-lg ring-3 ring-amber-300 animate-pulse transition-transform active:scale-95 cursor-pointer"
             >
-              <span>Keyingi qiyinroq bosqich</span>
+              <span>Keyingi qiyinroq bosqiç</span>
               <ArrowRight className="w-6 h-6" />
               {autoAdvanceSec !== null && autoAdvanceSec > 0 && (
                 <span className="ml-1 px-2 py-0.5 rounded-full bg-white/25 text-xs font-black">
@@ -349,7 +350,7 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
               className="px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 text-white font-black text-sm flex items-center gap-1.5 shadow-md cursor-pointer transition-transform active:scale-95"
             >
               <Sparkles className="w-4 h-4" />
-              <span>🎁 Sovg'a</span>
+              <span>🎁 Sovğa</span>
             </button>
           </div>
         </div>
@@ -357,13 +358,13 @@ export const MemoryGame: React.FC<MemoryGameProps> = ({
         /* Minimal bottom reset bar */
         <div className="flex items-center justify-between text-xs font-bold text-slate-400 px-2 mt-3">
           <div className="flex items-center gap-1 text-slate-500">
-            <span>Urinishlar:</span>
+            <span>Urinişlar:</span>
             <span className="font-black text-slate-700">{moves}</span>
           </div>
           <button
             onClick={() => initGame(level)}
             className="p-1.5 rounded-xl text-slate-500 hover:text-amber-600 hover:bg-amber-50 transition-colors cursor-pointer"
-            title="Qayta boshlash"
+            title="Qayta boşlaş"
           >
             <RotateCcw className="w-4 h-4" />
           </button>

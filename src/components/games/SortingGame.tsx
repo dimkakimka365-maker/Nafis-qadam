@@ -28,10 +28,10 @@ interface SortingGameProps {
 const STORAGE_KEY_PREFIX = 'nafas_sorting_game_v1_';
 
 const PRAISE_PHRASES = [
-  (item: string, basket: string) => `Barakalla! ${item} ${basket}ga to'g'ri tushdi!`,
+  (item: string, basket: string) => `Barakalla! ${item} ${basket}ga töğri tuşdi!`,
   (item: string, basket: string) => `Ofarin! ${item} aynan ${basket}niki!`,
-  (item: string, basket: string) => `Qoyil! ${item} o'z joyini topdi!`,
-  (item: string, basket: string) => `Judayam zo'r! ${item} ${basket}ga joylashdi!`,
+  (item: string, basket: string) => `Qoyil! ${item} öz joyini topdi!`,
+  (item: string, basket: string) => `Judayam zör! ${item} ${basket}ga joylaşdi!`,
 ];
 
 export const SortingGame: React.FC<SortingGameProps> = ({
@@ -152,7 +152,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
     soundFx.playClick();
     setSelectedItemId((prev) => (prev === item.id ? null : item.id));
     setFeedback({
-      text: `${item.emoji} ${item.name} tanlandi — endi mos savatchani bosing!`,
+      text: `${item.emoji} ${item.name} tanlandi — endi mos savatçani bosing!`,
       type: 'neutral',
     });
     speakIfOn(item.name);
@@ -217,7 +217,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
       setWrongBasketId(targetCategory.id);
       setTimeout(() => setWrongBasketId(null), 500);
 
-      const hintText = `${item.name} bu savatchaga tushmaydi. Qani, boshqa savatchani sinab ko'ring!`;
+      const hintText = `${item.name} bu savatçaga tuşmaydi. Qani, boşqa savatçani sinab köring!`;
       setFeedback({ text: `💡 ${hintText}`, type: 'hint' });
       speakIfOn(hintText);
     }
@@ -301,10 +301,10 @@ export const SortingGame: React.FC<SortingGameProps> = ({
     level.difficulty === 'oson'
       ? { label: '🟢 Oson', cls: 'bg-emerald-100 text-emerald-800 border-emerald-300' }
       : level.difficulty === 'ortacha'
-      ? { label: "🟡 O'rtacha", cls: 'bg-amber-100 text-amber-800 border-amber-300' }
+      ? { label: "🟡 Örtaça", cls: 'bg-amber-100 text-amber-800 border-amber-300' }
       : level.difficulty === 'qiyin'
       ? { label: '🔴 Qiyinroq', cls: 'bg-rose-100 text-rose-800 border-rose-300' }
-      : { label: '👑 Chempion', cls: 'bg-purple-100 text-purple-800 border-purple-300' };
+      : { label: '👑 Çempion', cls: 'bg-purple-100 text-purple-800 border-purple-300' };
 
   const basketGridClass =
     level.categories.length === 2
@@ -322,7 +322,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
             <button
               onClick={handleExit}
               className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer"
-              title="O'yinlarga qaytish"
+              title="Öyinlarga qaytiş"
             >
               <ArrowLeft className="w-5 h-5" />
               <span className="hidden sm:inline">Orqaga</span>
@@ -331,7 +331,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
 
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-pink-50 border border-pink-200 text-pink-900 font-black text-xs sm:text-sm">
             <span>🧺</span>
-            <span>{levelIdx + 1}-bosqich</span>
+            <span>{levelIdx + 1}-bosqiç</span>
           </div>
 
           <div className={`hidden xs:inline-flex px-2.5 py-1 rounded-full text-xs font-black border ${difficultyBadge.cls}`}>
@@ -348,10 +348,10 @@ export const SortingGame: React.FC<SortingGameProps> = ({
               speakUzbek(level.voicePrompt);
             }}
             className="min-w-[44px] min-h-[44px] px-3 py-2 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs sm:text-sm flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer"
-            title="Vazifani qayta eshitish"
+            title="Vazifani qayta eşitiş"
           >
             <Volume2 className="w-5 h-5" />
-            <span className="hidden md:inline">Eshitish</span>
+            <span className="hidden md:inline">Eşitiş</span>
           </button>
 
           <button
@@ -361,8 +361,8 @@ export const SortingGame: React.FC<SortingGameProps> = ({
                 ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
                 : 'bg-slate-200 text-slate-600 hover:bg-slate-300'
             }`}
-            title={voiceEnabled ? "Ovozni o'chirish" : 'Ovozni yoqish'}
-            aria-label={voiceEnabled ? "Ovozni o'chirish" : 'Ovozni yoqish'}
+            title={voiceEnabled ? "Ovozni öçiriş" : 'Ovozni yoqiş'}
+            aria-label={voiceEnabled ? "Ovozni öçiriş" : 'Ovozni yoqiş'}
           >
             {voiceEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
           </button>
@@ -370,8 +370,8 @@ export const SortingGame: React.FC<SortingGameProps> = ({
           <button
             onClick={handleRestartRound}
             className="min-w-[44px] min-h-[44px] p-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-transform active:scale-95 cursor-pointer"
-            title="Shu bosqichni qayta boshlash"
-            aria-label="Qayta boshlash"
+            title="Şu bosqiçni qayta boşlaş"
+            aria-label="Qayta boşlaş"
           >
             <RotateCcw className="w-5 h-5" />
           </button>
@@ -482,7 +482,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
               {/* Drop invitation strip when item selected */}
               {isReadyTarget && !isBasketFull && (
                 <div className="text-[11px] font-black bg-white text-slate-900 px-3 py-0.5 rounded-full shadow-xs animate-pulse">
-                  ⬇️ Shu yerga
+                  ⬇️ Şu yerga
                 </div>
               )}
             </motion.button>
@@ -573,7 +573,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
             Barakalla, {userProfile?.firstName || 'Bolajon'}!
           </h3>
           <p className="text-sm sm:text-base font-bold text-slate-600 mt-1">
-            Barcha {totalCount} ta narsani to&apos;g&apos;ri joyiga qo&apos;ydingiz!{' '}
+            Barça {totalCount} ta narsani töğri joyiga qöydingiz!{' '}
             {mistakesCount === 0 ? 'Bitta ham xatosiz — super!' : 'Ajoyib harakat!'} +3 ⭐
           </p>
 
@@ -582,7 +582,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
               onClick={handleNextLevel}
               className="min-h-[50px] px-7 py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-orange-500 hover:brightness-105 text-white font-black text-base sm:text-lg inline-flex items-center gap-2 shadow-xl ring-4 ring-pink-200 transition-transform active:scale-95 cursor-pointer"
             >
-              <span>Keyingi bosqich ({levelIdx + 2})</span>
+              <span>Keyingi bosqiç ({levelIdx + 2})</span>
               <ArrowRight className="w-5 h-5" />
             </button>
 
@@ -595,7 +595,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
                 className="min-h-[50px] px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-105 text-white font-black text-base inline-flex items-center gap-2 shadow-lg ring-4 ring-amber-200 transition-transform active:scale-95 cursor-pointer"
               >
                 <Gift className="w-5 h-5" />
-                <span>Sovg&apos;ani Ochish</span>
+                <span>Sovğani Oçiş</span>
               </button>
             )}
 
@@ -605,7 +605,7 @@ export const SortingGame: React.FC<SortingGameProps> = ({
                 className="min-h-[48px] px-4 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-200 font-black text-sm inline-flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>1-bosqichdan</span>
+                <span>1-bosqiçdan</span>
               </button>
             )}
           </div>

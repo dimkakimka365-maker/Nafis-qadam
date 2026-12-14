@@ -65,8 +65,8 @@ export const TwoPlayerGameArena: React.FC<TwoPlayerGameArenaProps> = ({
 
       const msg =
         playerNum === 1
-          ? "Barakalla! 1-bola birinchi bo'lib g'olib bo'ldi!"
-          : "Barakalla! 2-bola birinchi bo'lib g'olib bo'ldi!";
+          ? "Barakalla! 1-bola birinçi bölib ğolib böldi!"
+          : "Barakalla! 2-bola birinçi bölib ğolib böldi!";
       speakArenaAnnouncement(msg, 'uz');
     },
     [onEarnStars, onAwardGift, starsReward]
@@ -164,7 +164,7 @@ export const TwoPlayerGameArena: React.FC<TwoPlayerGameArenaProps> = ({
 
           <button
             onClick={handleRestart}
-            title="Qayta boshlash"
+            title="Qayta boşlaş"
             className="min-h-[40px] px-3 py-1.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm flex items-center gap-1.5 border border-amber-300 transition-transform active:scale-95 cursor-pointer whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-4 h-4" />
@@ -290,7 +290,7 @@ export const TwoPlayerGameArena: React.FC<TwoPlayerGameArenaProps> = ({
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-black text-slate-900">
-                {winner}-Bola G&apos;olib!
+                {winner}-Bola Ğolib!
               </h3>
 
               <p className="text-sm sm:text-base font-bold text-slate-600 mt-1.5">
@@ -308,7 +308,7 @@ export const TwoPlayerGameArena: React.FC<TwoPlayerGameArenaProps> = ({
                   className="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:brightness-105 text-white font-black text-base flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-transform active:scale-95 whitespace-nowrap"
                 >
                   <RotateCcw className="w-5 h-5" />
-                  <span>Qayta o&apos;ynash</span>
+                  <span>Qayta öynaş</span>
                 </button>
                 <button
                   onClick={() => {
@@ -319,7 +319,7 @@ export const TwoPlayerGameArena: React.FC<TwoPlayerGameArenaProps> = ({
                   className="w-full sm:w-auto min-h-[48px] px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-base flex items-center justify-center gap-2 cursor-pointer transition-transform active:scale-95 whitespace-nowrap"
                 >
                   <ArrowLeft className="w-5 h-5" />
-                  <span>O&apos;yinlar</span>
+                  <span>Öyinlar</span>
                 </button>
               </div>
             </div>

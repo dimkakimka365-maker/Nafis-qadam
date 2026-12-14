@@ -63,8 +63,8 @@ export const DailyTasksModal: React.FC<DailyTasksModalProps> = ({
           </h2>
           <p className="text-xs sm:text-sm font-bold text-slate-500 mt-1 max-w-sm mx-auto">
             {progress.isAllCompleted
-              ? `Ajoyib! Bugungi barcha vazifalarni a'lo darajada bajardingiz! Endi faxriy diplomni olishingiz mumkin!`
-              : `Diplomni qo'lga kiritish uchun bugungi barcha vazifalarni bajaring!`}
+              ? `Ajoyib! Bugungi barça vazifalarni a'lo darajada bajardingiz! Endi faxriy diplomni olişingiz mumkin!`
+              : `Diplomni qölga kiritiş uçun bugungi barça vazifalarni bajaring!`}
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export const DailyTasksModal: React.FC<DailyTasksModalProps> = ({
                     onClick={() => handleActionClick(task.section)}
                     className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs flex items-center gap-1 shrink-0 transition-transform active:scale-95 cursor-pointer shadow-xs"
                   >
-                    <span>Bajarish</span>
+                    <span>Bajariş</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -148,10 +148,10 @@ export const DailyTasksModal: React.FC<DailyTasksModalProps> = ({
               className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95 cursor-pointer animate-bounce-gentle"
             >
               <Trophy className="w-6 h-6" />
-              <span>Diplomni Ochish 📜</span>
+              <span>Diplomni Oçiş 📜</span>
             </button>
             <p className="text-xs font-bold text-amber-700 mt-2">
-              Siz bugungi faxriy diplomga to'liq loyiqsiz!
+              Siz bugungi faxriy diplomga töliq loyiqsiz!
             </p>
           </div>
         ) : (
@@ -164,7 +164,7 @@ export const DailyTasksModal: React.FC<DailyTasksModalProps> = ({
                 Diplom hali qulflangan 🔒
               </h5>
               <p className="text-[11px] sm:text-xs font-bold text-slate-500">
-                Diplomni olish uchun qolgan {progress.totalCount - progress.completedCount} ta vazifani yakunlang!
+                Diplomni oliş uçun qolgan {progress.totalCount - progress.completedCount} ta vazifani yakunlang!
               </p>
             </div>
           </div>

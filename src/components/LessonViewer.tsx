@@ -75,6 +75,12 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
   const handleCategoryChange = (catId: string, catName: string) => {
     soundFx.playClick();
     setActiveCategory(catId);
+    const spokenCategory =
+      catId === 'shapes'
+        ? 'Şakllar'
+        : catId === 'numbers'
+        ? 'Sonlar'
+        : catName;
     // Restore saved set index for this category if existing, otherwise 0
     try {
       const saved = localStorage.getItem(`${STORAGE_SET_INDEX_PREFIX}${catId}`);
@@ -82,13 +88,13 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
         const val = JSON.parse(saved);
         if (typeof val === 'number') {
           setCurrentSetIndex(val);
-          speakUzbek(catName);
+          speakUzbek(spokenCategory);
           return;
         }
       }
     } catch {}
     setCurrentSetIndex(0);
-    speakUzbek(catName);
+    speakUzbek(spokenCategory);
   };
 
   // Card click with animation & voice
@@ -139,7 +145,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
     onAwardGift?.();
 
     const nextSet = getProgressiveSet(nextIdx, activeCategory);
-    speakUzbek(`${nextSet.title}! Yangi va qiyinroq bilimlar boshlandi!`);
+    speakUzbek(`${nextSet.title}! Yangi va qiyinroq bilimlar boşlandi!`);
   };
 
   // Previous Pack (back navigation)
@@ -213,7 +219,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                 className="px-3.5 sm:px-4 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all shadow-xs cursor-pointer border border-slate-300/80"
               >
                 <ArrowLeft className="w-4 h-4 text-slate-700" />
-                <span>Qaytish</span>
+                <span>Qaytiş</span>
               </button>
             ) : (
               <button
@@ -227,7 +233,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                 }`}
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Qaytish</span>
+                <span>Qaytiş</span>
               </button>
             )}
           </div>
@@ -435,7 +441,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
               <button
                 onClick={() => setSelectedCard(null)}
                 className="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-slate-800 font-black flex items-center justify-center shadow-md transition-transform active:scale-90 cursor-pointer z-10"
-                title="Yopish va qaytish"
+                title="Yopiş va qaytiş"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -526,7 +532,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                       key={idx}
                       onClick={() => {
                         soundFx.playClick();
-                        speakLanguage(`${item.name}!`, modalLang);
+                        speakLanguage(item.voice || `${item.name}!`, modalLang);
                       }}
                       className="bg-white/20 hover:bg-white/30 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-xl backdrop-blur-xs flex items-center gap-1.5 transition-all cursor-pointer border border-white/30"
                     >
@@ -560,7 +566,7 @@ export const LessonViewer: React.FC<LessonViewerProps> = ({
                   className="px-5 sm:px-6 py-2.5 rounded-2xl bg-white hover:bg-amber-50 text-slate-800 font-black text-sm sm:text-base inline-flex items-center gap-2 shadow-lg transition-transform active:scale-95 cursor-pointer"
                 >
                   <Volume2 className="w-5 h-5 text-orange-500 fill-orange-500" />
-                  <span>Eshitish</span>
+                  <span>Eşitiş</span>
                 </button>
 
                 <button

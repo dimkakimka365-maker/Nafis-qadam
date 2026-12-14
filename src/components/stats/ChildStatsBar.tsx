@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import { BarChart3, ChevronDown, ChevronUp, AlertTriangle, CheckCircle2, ArrowRight } from 'lucide-react';
+import { BarChart3, ChevronDown, ChevronUp, AlertTriangle, CheckCircle2, ArrowRight, Clock } from 'lucide-react';
 import { SectionType, UserProfile } from '../../types';
 import {
   AnalyticsSnapshot,
   ComputedTopicStat,
   buildAnalyticsSnapshot,
 } from '../../utils/learningAnalytics';
+import {
+  AGE_DAILY_TIME_LIMITS,
+  DailyTimeStatus,
+  formatDurationMMSS,
+} from '../../utils/dailyTimeLimit';
 import { soundFx } from '../../utils/audio';
 
 interface ChildStatsBarProps {
@@ -14,6 +19,7 @@ interface ChildStatsBarProps {
   totalGifts: number;
   currentSection: SectionType;
   dailyCompletedCount: number;
+  timeStatus: DailyTimeStatus;
   onNavigateSection: (section: SectionType) => void;
 }
 
@@ -23,6 +29,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
   totalGifts,
   currentSection,
   dailyCompletedCount,
+  timeStatus,
   onNavigateSection,
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -85,12 +92,12 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
 
   const getStatusText = (topic: ComputedTopicStat) => {
     if (topic.status === 'mastered') {
-      return { label: 'Yaxshi', colorClass: 'text-emerald-700' };
+      return { label: 'Yaxşi', colorClass: 'text-emerald-700' };
     }
     if (topic.status === 'needs_practice') {
-      return { label: 'Mashq kerak', colorClass: 'text-rose-700' };
+      return { label: 'Maşq kerak', colorClass: 'text-rose-700' };
     }
-    return { label: "O'rtacha", colorClass: 'text-sky-700' };
+    return { label: "Örtaça", colorClass: 'text-sky-700' };
   };
 
   return (
@@ -136,7 +143,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                           : 'text-rose-700'
                   }
                 >
-                  {totalAttempts > 0 ? `${overallAccuracy}%` : 'Boshlanmagan'}
+                  {totalAttempts > 0 ? `${overallAccuracy}%` : 'Boşlanmagan'}
                 </strong>
               </span>
               <span className="text-slate-300">·</span>
@@ -147,7 +154,27 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                     problemTopics.length > 0 ? 'text-rose-700' : 'text-emerald-700'
                   }
                 >
-                  {problemTopics.length > 0 ? `${problemTopics.length} ta dars` : "Yo'q"}
+                  {problemTopics.length > 0 ? `${problemTopics.length} ta dars` : "Yöq"}
+                </strong>
+              </span>
+              <span className="text-slate-300">·</span>
+              <span className="whitespace-nowrap inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                <span>Vaqt ({timeStatus.age} yoş):</span>
+                <strong
+                  className={
+                    timeStatus.isLimitReached
+                      ? 'text-rose-700'
+                      : timeStatus.remainingSeconds <= 120
+                        ? 'text-amber-700'
+                        : 'text-emerald-700'
+                  }
+                >
+                  {timeStatus.isLimitReached
+                    ? 'Tugadi'
+                    : `${formatDurationMMSS(timeStatus.remainingSeconds)} / ${
+                        timeStatus.limitMinutes + timeStatus.bonusMinutes
+                      } daq`}
                 </strong>
               </span>
             </div>
@@ -161,7 +188,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
             }}
             className="px-2.5 py-1.5 min-h-[34px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
-            <span>{isExpanded ? 'Yopish' : 'Ochish'}</span>
+            <span>{isExpanded ? 'Yopiş' : 'Oçiş'}</span>
             {isExpanded ? (
               <ChevronUp className="w-3.5 h-3.5" />
             ) : (
@@ -181,25 +208,25 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                 </h3>
                 <div className="divide-y divide-slate-100 text-xs sm:text-sm">
                   <div className="py-1.5 flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-700">Rasmli kartochkalar</span>
+                    <span className="font-bold text-slate-700">Rasmli kartoçkalar</span>
                     <span className="font-black text-slate-900 tabular-nums">
                       {snapshot.studiedCardsCount} ta
                     </span>
                   </div>
                   <div className="py-1.5 flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-700">O&apos;qilgan ertaklar</span>
+                    <span className="font-bold text-slate-700">Öqilgan ertaklar</span>
                     <span className="font-black text-slate-900 tabular-nums">
                       {snapshot.completedTalesCount} ta
                     </span>
                   </div>
                   <div className="py-1.5 flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-700">Yozilgan so&apos;zlar</span>
+                    <span className="font-bold text-slate-700">Yozilgan sözlar</span>
                     <span className="font-black text-slate-900 tabular-nums">
                       {snapshot.bigWordsCompletedCount} ta
                     </span>
                   </div>
                   <div className="py-1.5 flex items-center justify-between gap-2">
-                    <span className="font-bold text-slate-700">Naqsh &amp; saralash</span>
+                    <span className="font-bold text-slate-700">Naqş &amp; saralaş</span>
                     <span className="font-black text-slate-900 tabular-nums">
                       {snapshot.patternCompletedDays} / {snapshot.sortingLevel}-daraja
                     </span>
@@ -228,7 +255,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
 
                 {sortedProgressTopics.length === 0 ? (
                   <p className="text-xs font-bold text-slate-500 py-3">
-                    Hali dars yoki o&apos;yinlardan natija yig&apos;ilmagan.
+                    Hali dars yoki öyinlardan natija yiğilmagan.
                   </p>
                 ) : (
                   <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
@@ -277,7 +304,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                 {problemTopics.length === 0 ? (
                   <div className="py-3 flex items-center gap-2 text-xs font-bold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Hozircha muammoli darslar yo&apos;q.</span>
+                    <span>Hozirça muammoli darslar yöq.</span>
                   </div>
                 ) : (
                   <div className="divide-y divide-slate-100 max-h-48 overflow-y-auto pr-1">
@@ -292,7 +319,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                               </span>
                             </p>
                             <p className="text-[11px] font-bold text-rose-700 tabular-nums">
-                              {topic.mistakes} ta xato · {topic.accuracyPct}% to&apos;g&apos;ri
+                              {topic.mistakes} ta xato · {topic.accuracyPct}% töğri
                             </p>
                           </div>
 
@@ -301,7 +328,7 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                             onClick={() => handlePracticeTopic(topic.section)}
                             className="px-2.5 py-1.5 min-h-[32px] rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-[11px] flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
                           >
-                            <span>Mashq</span>
+                            <span>Maşq</span>
                             <ArrowRight className="w-3 h-3" />
                           </button>
                         </div>
@@ -315,6 +342,57 @@ export const ChildStatsBar: React.FC<ChildStatsBarProps> = ({
                     ))}
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* 4. Yoshga qarab kunlik vaqt limiti */}
+            <div className="mt-3 bg-white border border-slate-200 rounded-xl p-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-sky-700 shrink-0" />
+                  <h3 className="text-xs font-black uppercase tracking-wider text-slate-600">
+                    Kunlik vaqt limiti ({timeStatus.age} yoş · {timeStatus.limitMinutes} daqiqa
+                    {timeStatus.bonusMinutes > 0 ? ` + ${timeStatus.bonusMinutes} daq bonus` : ''})
+                  </h3>
+                </div>
+                <span className="text-xs font-black text-slate-900 tabular-nums">
+                  Qoldi: {formatDurationMMSS(timeStatus.remainingSeconds)}
+                </span>
+              </div>
+
+              <div className="h-2 w-full bg-slate-100 rounded-full overflow-hidden mb-3">
+                <div
+                  className={`h-full rounded-full transition-all duration-300 ${
+                    timeStatus.isLimitReached
+                      ? 'bg-rose-600'
+                      : timeStatus.remainingSeconds <= 120
+                        ? 'bg-amber-500'
+                        : 'bg-sky-600'
+                  }`}
+                  style={{ width: `${Math.max(2, timeStatus.progressPct)}%` }}
+                />
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs tabular-nums">
+                {AGE_DAILY_TIME_LIMITS.map((row) => {
+                  const isCurrentAge =
+                    (timeStatus.age <= 3 && row.age === 3) ||
+                    (timeStatus.age >= 12 && row.age === 12) ||
+                    timeStatus.age === row.age;
+                  return (
+                    <div
+                      key={row.age}
+                      className={`px-2.5 py-1.5 rounded-lg border flex items-center justify-between gap-2 ${
+                        isCurrentAge
+                          ? 'bg-sky-50 border-sky-300 text-sky-900 font-black'
+                          : 'bg-slate-50 border-slate-200/80 text-slate-600 font-semibold'
+                      }`}
+                    >
+                      <span>{row.age} yoş</span>
+                      <span>{row.limitMinutes} daq</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

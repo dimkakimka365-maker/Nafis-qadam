@@ -29,11 +29,11 @@ export const NUMBERS_DATA: LearnItem[] = [
     languages: {
       uz: {
         name: 'Bir',
-        exampleWord: 'Bitta quyosh',
+        exampleWord: 'Bitta quyoş',
         exampleEmoji: '☀️',
-        voiceText: 'Bir raqami. Bitta issiq quyosh.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Bir raqami. Bitta issiq quyoş.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Один',
@@ -61,11 +61,11 @@ export const NUMBERS_DATA: LearnItem[] = [
     languages: {
       uz: {
         name: 'Ikki',
-        exampleWord: "Ikkita o'rdakcha",
+        exampleWord: "Ikkita ördakça",
         exampleEmoji: '🦆',
-        voiceText: "Ikki raqami. Ikkita suzayotgan o'rdakcha.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Ikki raqami. Ikkita suzayotgan ördakça.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Два',
@@ -92,12 +92,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#EAB308',
     languages: {
       uz: {
-        name: 'Uch',
-        exampleWord: 'Uchta kapalak',
+        name: 'Uç',
+        exampleWord: 'Uçta kapalak',
         exampleEmoji: '🦋',
-        voiceText: 'Uch raqami. Uchta chiroyli kapalak.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Uç raqami. Uçta çiroyli kapalak.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Три',
@@ -124,12 +124,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#22C55E',
     languages: {
       uz: {
-        name: "To'rt",
-        exampleWord: "To'rtta olma",
+        name: "Tört",
+        exampleWord: "Törtta olma",
         exampleEmoji: '🍎',
-        voiceText: "To'rt raqami. To'rtta shirin olma.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Tört raqami. Törtta şirin olma.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Четыре',
@@ -156,12 +156,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       uz: {
-        name: 'Besh',
-        exampleWord: 'Beshta yulduz',
+        name: 'Beş',
+        exampleWord: 'Beşta yulduz',
         exampleEmoji: '⭐',
-        voiceText: 'Besh raqami. Beshta porloq yulduzcha.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Beş raqami. Beşta porloq yulduzça.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Пять',
@@ -191,9 +191,9 @@ export const NUMBERS_DATA: LearnItem[] = [
         name: 'Olti',
         exampleWord: 'Oltita koptok',
         exampleEmoji: '⚽',
-        voiceText: 'Olti raqami. Oltita sakrovchi koptok.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Olti raqami. Oltita sakrovçi koptok.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Шесть',
@@ -223,9 +223,9 @@ export const NUMBERS_DATA: LearnItem[] = [
         name: 'Yetti',
         exampleWord: 'Yettita gul',
         exampleEmoji: '🌸',
-        voiceText: 'Yetti raqami. Yettita chiroyli gul.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Yetti raqami. Yettita çiroyli gul.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Семь',
@@ -253,11 +253,11 @@ export const NUMBERS_DATA: LearnItem[] = [
     languages: {
       uz: {
         name: 'Sakkiz',
-        exampleWord: 'Sakkizta quyoncha',
+        exampleWord: 'Sakkizta quyonça',
         exampleEmoji: '🐰',
-        voiceText: 'Sakkiz raqami. Sakkizta chaqqon quyoncha.',
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: 'Sakkiz raqami. Sakkizta çaqqon quyonça.',
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Восемь',
@@ -284,12 +284,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#10B981',
     languages: {
       uz: {
-        name: "To'qqiz",
-        exampleWord: "To'qqizta qo'ng'iroq",
+        name: "Töqqiz",
+        exampleWord: "Töqqizta qönğiroq",
         exampleEmoji: '🔔',
-        voiceText: "To'qqiz raqami. To'qqizta jarangdor qo'ng'iroqcha.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Töqqiz raqami. Töqqizta jarangdor qönğiroqça.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Девять',
@@ -316,12 +316,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#6366F1',
     languages: {
       uz: {
-        name: "O'n",
-        exampleWord: "O'nta pufak",
+        name: "Ön",
+        exampleWord: "Önta pufak",
         exampleEmoji: '🎈',
-        voiceText: "O'n raqami. O'nta uchuvchi rang-barang sharlar.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Ön raqami. Önta uçuvçi rang-barang şarlar.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Десять',
@@ -348,12 +348,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#EC4899',
     languages: {
       uz: {
-        name: "O'n bir",
-        exampleWord: "O'n bitta yulduzcha",
+        name: "Ön bir",
+        exampleWord: "Ön bitta yulduzça",
         exampleEmoji: '⭐',
-        voiceText: "O'n bir raqami. O'n bitta yorqin yulduzcha.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Ön bir raqami. Ön bitta yorqin yulduzça.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Одиннадцать',
@@ -380,12 +380,12 @@ export const NUMBERS_DATA: LearnItem[] = [
     color: '#10B981',
     languages: {
       uz: {
-        name: "O'n ikki",
-        exampleWord: "O'n ikkita rangli qalam",
+        name: "Ön ikki",
+        exampleWord: "Ön ikkita rangli qalam",
         exampleEmoji: '✏️',
-        voiceText: "O'n ikki raqami. O'n ikkita sehrli rangli qalam.",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan chiroyli yozib ko'r!",
+        voiceText: "Ön ikki raqami. Ön ikkita sehrli rangli qalam.",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan çiroyli yozib kör!",
       },
       ru: {
         name: 'Двенадцать',
@@ -416,7 +416,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'a',
     color: '#EF4444',
     languages: {
-      uz: { name: 'A harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'A harfi. Olma.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'A harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'A harfi. Olma.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква А', exampleWord: 'Яблоко', exampleEmoji: '🍎', voiceText: 'Буква А. Яблоко.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter A', exampleWord: 'Apple', exampleEmoji: '🍎', voiceText: 'Letter A. Apple.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -428,7 +428,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'b',
     color: '#3B82F6',
     languages: {
-      uz: { name: 'B harfi', exampleWord: 'Baliq', exampleEmoji: '🐟', voiceText: 'B harfi. Baliqcha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'B harfi', exampleWord: 'Baliq', exampleEmoji: '🐟', voiceText: 'B harfi. Baliqça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Б', exampleWord: 'Рыбка', exampleEmoji: '🐟', voiceText: 'Буква Б. Рыбка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter B', exampleWord: 'Fish / Ball', exampleEmoji: '⚽', voiceText: 'Letter B. Ball.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -440,7 +440,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'd',
     color: '#EAB308',
     languages: {
-      uz: { name: 'D harfi', exampleWord: 'Daraxt', exampleEmoji: '🌳', voiceText: 'D harfi. Yashil daraxt.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'D harfi', exampleWord: 'Daraxt', exampleEmoji: '🌳', voiceText: 'D harfi. Yaşil daraxt.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Д', exampleWord: 'Дерево', exampleEmoji: '🌳', voiceText: 'Буква Д. Дерево.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter D', exampleWord: 'Tree / Duck', exampleEmoji: '🦆', voiceText: 'Letter D. Duck.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -452,7 +452,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'e',
     color: '#10B981',
     languages: {
-      uz: { name: 'E harfi', exampleWord: 'Echki', exampleEmoji: '🐐', voiceText: 'E harfi. Qiziqchoq echki.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'E harfi', exampleWord: 'Eçki', exampleEmoji: '🐐', voiceText: 'E harfi. Quvnoq eçki.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Е', exampleWord: 'Енот / Козочка', exampleEmoji: '🐐', voiceText: 'Буква Е. Козочка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter E', exampleWord: 'Elephant', exampleEmoji: '🐘', voiceText: 'Letter E. Elephant.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -464,7 +464,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'f',
     color: '#8B5CF6',
     languages: {
-      uz: { name: 'F harfi', exampleWord: 'Fil', exampleEmoji: '🐘', voiceText: 'F harfi. Katta filvoy.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'F harfi', exampleWord: 'Fil', exampleEmoji: '🐘', voiceText: 'F harfi. Katta filvoy.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Ф', exampleWord: 'Слон', exampleEmoji: '🐘', voiceText: 'Буква Ф. Слон.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter F', exampleWord: 'Frog / Fox', exampleEmoji: '🦊', voiceText: 'Letter F. Fox.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -476,9 +476,21 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'g',
     color: '#EC4899',
     languages: {
-      uz: { name: 'G harfi', exampleWord: 'Gul', exampleEmoji: '🌸', voiceText: 'G harfi. Chiroyli atirgul.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'G harfi', exampleWord: 'Gul', exampleEmoji: '🌸', voiceText: 'G harfi. Çiroyli atirgul.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Г', exampleWord: 'Цветок', exampleEmoji: '🌸', voiceText: 'Буква Г. Цветок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter G', exampleWord: 'Giraffe', exampleEmoji: '🦒', voiceText: 'Letter G. Giraffe.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
+    },
+  },
+  {
+    id: 'uz_g_quote',
+    type: 'letter',
+    symbol: 'Ğ',
+    lowercase: 'ğ',
+    color: '#10B981',
+    languages: {
+      uz: { name: 'Ğ harfi', exampleWord: 'Ğoz', exampleEmoji: '🪿', voiceText: 'Ğ harfi. Oppoq ğozça.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
+      ru: { name: 'Буква Ğ', exampleWord: 'Гусь', exampleEmoji: '🪿', voiceText: "Буква G'. Белый гусь.", correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
+      en: { name: 'Letter Ğ', exampleWord: 'Goose', exampleEmoji: '🪿', voiceText: 'Uzbek Letter Ğ. Goose.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
   {
@@ -488,7 +500,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'h',
     color: '#F97316',
     languages: {
-      uz: { name: 'H harfi', exampleWord: 'Havo', exampleEmoji: '🎈', voiceText: 'H harfi. Havo shari.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'H harfi', exampleWord: 'Havo', exampleEmoji: '🎈', voiceText: 'H harfi. Havo şari.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Х', exampleWord: 'Шар', exampleEmoji: '🎈', voiceText: 'Буква Х. Воздушный шар.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter H', exampleWord: 'Horse / Hat', exampleEmoji: '🐎', voiceText: 'Letter H. Horse.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -500,7 +512,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'i',
     color: '#06B6D4',
     languages: {
-      uz: { name: 'I harfi', exampleWord: 'It', exampleEmoji: '🐶', voiceText: 'I harfi. Vafo itvoy.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'I harfi', exampleWord: 'It', exampleEmoji: '🐶', voiceText: 'I harfi. Vafodor itvoy.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква И', exampleWord: 'Собачка', exampleEmoji: '🐶', voiceText: 'Буква И. Собачка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter I', exampleWord: 'Ice cream', exampleEmoji: '🍦', voiceText: 'Letter I. Ice cream.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -512,7 +524,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'k',
     color: '#6366F1',
     languages: {
-      uz: { name: 'K harfi', exampleWord: 'Koptok', exampleEmoji: '⚽', voiceText: 'K harfi. Dumaloq koptok.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'K harfi', exampleWord: 'Koptok', exampleEmoji: '⚽', voiceText: 'K harfi. Dumaloq koptok.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква К', exampleWord: 'Мячик', exampleEmoji: '⚽', voiceText: 'Буква К. Мячик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter K', exampleWord: 'Kite', exampleEmoji: '🪁', voiceText: 'Letter K. Kite.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -524,7 +536,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'l',
     color: '#14B8A6',
     languages: {
-      uz: { name: 'L harfi', exampleWord: 'Limon', exampleEmoji: '🍋', voiceText: 'L harfi. Nordon sariq limon.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'L harfi', exampleWord: 'Limon', exampleEmoji: '🍋', voiceText: 'L harfi. Nordon sariq limon.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Л', exampleWord: 'Лимон', exampleEmoji: '🍋', voiceText: 'Буква Л. Лимон.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter L', exampleWord: 'Lemon / Lion', exampleEmoji: '🍋', voiceText: 'Letter L. Lemon.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -536,7 +548,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'm',
     color: '#E11D48',
     languages: {
-      uz: { name: 'M harfi', exampleWord: 'Mushuk', exampleEmoji: '🐱', voiceText: 'M harfi. Miyovlagan mushukcha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'M harfi', exampleWord: 'Muşuk', exampleEmoji: '🐱', voiceText: 'M harfi. Miyovlagan muşukça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква М', exampleWord: 'Котик', exampleEmoji: '🐱', voiceText: 'Буква М. Котик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter M', exampleWord: 'Monkey', exampleEmoji: '🐵', voiceText: 'Letter M. Monkey.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -548,7 +560,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'n',
     color: '#84CC16',
     languages: {
-      uz: { name: 'N harfi', exampleWord: 'Non', exampleEmoji: '🍞', voiceText: 'N harfi. Issiqgina nonvoy.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'N harfi', exampleWord: 'Non', exampleEmoji: '🍞', voiceText: 'N harfi. Issiqgina non.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Н', exampleWord: 'Хлеб', exampleEmoji: '🍞', voiceText: 'Буква Н. Хлеб.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter N', exampleWord: 'Nest', exampleEmoji: '🪺', voiceText: 'Letter N. Nest.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -560,9 +572,21 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'o',
     color: '#F59E0B',
     languages: {
-      uz: { name: 'O harfi', exampleWord: 'Oy', exampleEmoji: '🌙', voiceText: 'O harfi. Tungi gozal oy.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'O harfi', exampleWord: 'Oy', exampleEmoji: '🌙', voiceText: "O harfi. Tungi gözal oy.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква О', exampleWord: 'Луна', exampleEmoji: '🌙', voiceText: 'Буква О. Луна.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter O', exampleWord: 'Orange / Owl', exampleEmoji: '🦉', voiceText: 'Letter O. Owl.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
+    },
+  },
+  {
+    id: 'uz_o_quote',
+    type: 'letter',
+    symbol: 'Ö',
+    lowercase: 'ö',
+    color: '#3B82F6',
+    languages: {
+      uz: { name: 'Ö harfi', exampleWord: 'Ördak', exampleEmoji: '🦆', voiceText: 'Ö harfi. Suvdagi ördak.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
+      ru: { name: 'Буква Ö', exampleWord: 'Утка', exampleEmoji: '🦆', voiceText: "Узбекская буква O'. Утка.", correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
+      en: { name: 'Letter Ö', exampleWord: 'Duck', exampleEmoji: '🦆', voiceText: 'Uzbek Letter Ö. Duck.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
   {
@@ -572,7 +596,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'r',
     color: '#3B82F6',
     languages: {
-      uz: { name: 'R harfi', exampleWord: 'Rasm', exampleEmoji: '🎨', voiceText: 'R harfi. Rangli rasm.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'R harfi', exampleWord: 'Rasm', exampleEmoji: '🎨', voiceText: 'R harfi. Rangli rasm.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Р', exampleWord: 'Рисунок', exampleEmoji: '🎨', voiceText: 'Буква Р. Рисунок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter R', exampleWord: 'Rainbow / Rabbit', exampleEmoji: '🌈', voiceText: 'Letter R. Rainbow.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -584,9 +608,33 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 's',
     color: '#10B981',
     languages: {
-      uz: { name: 'S harfi', exampleWord: 'Sabzi', exampleEmoji: '🥕', voiceText: 'S harfi. Foydali sabzi.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'S harfi', exampleWord: 'Sabzi', exampleEmoji: '🥕', voiceText: 'S harfi. Foydali sabzi.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква С', exampleWord: 'Морковка', exampleEmoji: '🥕', voiceText: 'Буква С. Морковка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter S', exampleWord: 'Sun / Star', exampleEmoji: '⭐', voiceText: 'Letter S. Star.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
+    },
+  },
+  {
+    id: 'uz_sh',
+    type: 'letter',
+    symbol: 'Ş',
+    lowercase: 'ş',
+    color: '#EF4444',
+    languages: {
+      uz: { name: 'Ş harfi', exampleWord: 'Şakar', exampleEmoji: '🍬', voiceText: 'Ş harfi. Şirin şakar!', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
+      ru: { name: 'Буква Ş', exampleWord: 'Конфета', exampleEmoji: '🍬', voiceText: 'Буква Ш. Сладкая конфета.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
+      en: { name: 'Letter Ş', exampleWord: 'Ship / Sweet', exampleEmoji: '🚢', voiceText: 'Letter Ş. Big ship.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
+    },
+  },
+  {
+    id: 'uz_ch',
+    type: 'letter',
+    symbol: 'Ç',
+    lowercase: 'ç',
+    color: '#F59E0B',
+    languages: {
+      uz: { name: 'Ç harfi', exampleWord: 'Çoynak', exampleEmoji: '🫖', voiceText: 'Ç harfi. Issiq çoynak.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
+      ru: { name: 'Буква Ç', exampleWord: 'Чайник', exampleEmoji: '🫖', voiceText: 'Буква Ч. Чайник.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
+      en: { name: 'Letter Ç', exampleWord: 'Cherry / Teapot', exampleEmoji: '🍒', voiceText: 'Letter Ç. Red cherry.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
   {
@@ -596,7 +644,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 't',
     color: '#8B5CF6',
     languages: {
-      uz: { name: 'T harfi', exampleWord: 'Tuxum', exampleEmoji: '🥚', voiceText: 'T harfi. Oq tuxum.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'T harfi', exampleWord: 'Tuxum', exampleEmoji: '🥚', voiceText: 'T harfi. Oq tuxum.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Т', exampleWord: 'Яйцо', exampleEmoji: '🥚', voiceText: 'Буква Т. Яйцо.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter T', exampleWord: 'Tiger / Tree', exampleEmoji: '🐯', voiceText: 'Letter T. Tiger.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -608,7 +656,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'u',
     color: '#EC4899',
     languages: {
-      uz: { name: 'U harfi', exampleWord: 'Uzuk', exampleEmoji: '💍', voiceText: 'U harfi. Yaltiroq uzuk.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'U harfi', exampleWord: 'Uzuk', exampleEmoji: '💍', voiceText: 'U harfi. Yaltiroq uzuk.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква У', exampleWord: 'Улитка', exampleEmoji: '🐌', voiceText: 'Буква У. Улитка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter U', exampleWord: 'Umbrella', exampleEmoji: '☂️', voiceText: 'Letter U. Umbrella.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -620,7 +668,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'v',
     color: '#06B6D4',
     languages: {
-      uz: { name: 'V harfi', exampleWord: 'Varaq', exampleEmoji: '📄', voiceText: 'V harfi. Oq varaq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'V harfi', exampleWord: 'Varaq', exampleEmoji: '📄', voiceText: 'V harfi. Oq varaq.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква В', exampleWord: 'Лист', exampleEmoji: '📄', voiceText: 'Буква В. Листок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter V', exampleWord: 'Violin', exampleEmoji: '🎻', voiceText: 'Letter V. Violin.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -632,7 +680,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'x',
     color: '#F97316',
     languages: {
-      uz: { name: 'X harfi', exampleWord: 'Xat', exampleEmoji: '✉️', voiceText: 'X harfi. Sehrli xat.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'X harfi', exampleWord: 'Xat', exampleEmoji: '✉️', voiceText: 'X harfi. Sehrli xat.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Х', exampleWord: 'Письмо', exampleEmoji: '✉️', voiceText: 'Буква Х. Письмо.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter X', exampleWord: 'Xylophone', exampleEmoji: '🎼', voiceText: 'Letter X. Xylophone.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -644,7 +692,7 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'y',
     color: '#10B981',
     languages: {
-      uz: { name: 'Y harfi', exampleWord: 'Yulduz', exampleEmoji: '⭐', voiceText: 'Y harfi. Yorqin yulduz.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Y harfi', exampleWord: 'Yulduz', exampleEmoji: '⭐', voiceText: 'Y harfi. Yorqin yulduz.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Й / У', exampleWord: 'Звезда', exampleEmoji: '⭐', voiceText: 'Звезда.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter Y', exampleWord: 'Yo-yo', exampleEmoji: '🪀', voiceText: 'Letter Y. Yo-yo.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
@@ -656,57 +704,9 @@ export const UZBEK_LETTERS: LearnItem[] = [
     lowercase: 'z',
     color: '#8B5CF6',
     languages: {
-      uz: { name: 'Z harfi', exampleWord: 'Zebro', exampleEmoji: '🦓', voiceText: 'Z harfi. Chiziqli zebra.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Z harfi', exampleWord: 'Zebro', exampleEmoji: '🦓', voiceText: 'Z harfi. Çiziqli zebra.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква З', exampleWord: 'Зебра', exampleEmoji: '🦓', voiceText: 'Буква З. Зебра.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
       en: { name: 'Letter Z', exampleWord: 'Zebra', exampleEmoji: '🦓', voiceText: 'Letter Z. Zebra.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-    },
-  },
-  {
-    id: 'uz_o_quote',
-    type: 'letter',
-    symbol: "O'",
-    lowercase: "o'",
-    color: '#3B82F6',
-    languages: {
-      uz: { name: "O' harfi", exampleWord: "O'rdak", exampleEmoji: '🦆', voiceText: "O' harfi. Suvdagi o'rdak.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
-      ru: { name: "Буква O'", exampleWord: 'Утка', exampleEmoji: '🦆', voiceText: "Узбекская буква O'. Утка.", correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      en: { name: "Letter O'", exampleWord: 'Duck', exampleEmoji: '🦆', voiceText: "Uzbek Letter O'. Duck.", correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-    },
-  },
-  {
-    id: 'uz_g_quote',
-    type: 'letter',
-    symbol: "G'",
-    lowercase: "g'",
-    color: '#10B981',
-    languages: {
-      uz: { name: "G' harfi", exampleWord: "G'oz", exampleEmoji: '🪿', voiceText: "G' harfi. Oppog'oy g'ozcha.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
-      ru: { name: "Буква G'", exampleWord: 'Гусь', exampleEmoji: '🪿', voiceText: "Буква G'. Белый гусь.", correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      en: { name: "Letter G'", exampleWord: 'Goose', exampleEmoji: '🪿', voiceText: "Uzbek Letter G'. Goose.", correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-    },
-  },
-  {
-    id: 'uz_sh',
-    type: 'letter',
-    symbol: 'SH',
-    lowercase: 'sh',
-    color: '#EF4444',
-    languages: {
-      uz: { name: 'SH harfi', exampleWord: 'Shakar', exampleEmoji: '🍬', voiceText: 'SH harfi. Shirin shakar!', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
-      ru: { name: 'Буква Ш', exampleWord: 'Конфета', exampleEmoji: '🍬', voiceText: 'Буква Ш. Сладкая конфета.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      en: { name: 'Letter SH', exampleWord: 'Ship / Sweet', exampleEmoji: '🚢', voiceText: 'Letter SH. Big ship.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-    },
-  },
-  {
-    id: 'uz_ch',
-    type: 'letter',
-    symbol: 'CH',
-    lowercase: 'ch',
-    color: '#F59E0B',
-    languages: {
-      uz: { name: 'CH harfi', exampleWord: 'Choynak', exampleEmoji: '🫖', voiceText: 'CH harfi. Issiq choynak.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
-      ru: { name: 'Буква Ч', exampleWord: 'Чайник', exampleEmoji: '🫖', voiceText: 'Буква Ч. Чайник.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      en: { name: 'Letter CH', exampleWord: 'Cherry / Teapot', exampleEmoji: '🍒', voiceText: 'Letter CH. Red cherry.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
 ];
@@ -722,7 +722,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EF4444',
     languages: {
       ru: { name: 'Буква А', exampleWord: 'Арбуз', exampleEmoji: '🍉', voiceText: 'Буква А. Сочный арбуз.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'A harfi', exampleWord: 'Tarvuz', exampleEmoji: '🍉', voiceText: 'Ruscha A harfi. Tarvuz.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'A harfi', exampleWord: 'Tarvuz', exampleEmoji: '🍉', voiceText: 'Rusça A harfi. Tarvuz.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter A', exampleWord: 'Watermelon', exampleEmoji: '🍉', voiceText: 'Letter A. Watermelon.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -734,7 +734,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       ru: { name: 'Буква Б', exampleWord: 'Бабочка', exampleEmoji: '🦋', voiceText: 'Буква Б. Красивая бабочка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'B harfi', exampleWord: 'Kapalak', exampleEmoji: '🦋', voiceText: 'Ruscha B harfi. Kapalak.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'B harfi', exampleWord: 'Kapalak', exampleEmoji: '🦋', voiceText: 'Rusça B harfi. Kapalak.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter B', exampleWord: 'Butterfly', exampleEmoji: '🦋', voiceText: 'Letter B. Butterfly.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -746,7 +746,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       ru: { name: 'Буква В', exampleWord: 'Волк', exampleEmoji: '🐺', voiceText: 'Буква В. Серый волк.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'V harfi', exampleWord: "Bo'ri", exampleEmoji: '🐺', voiceText: "Ruscha V harfi. Bo'ri.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'V harfi', exampleWord: "Böri", exampleEmoji: '🐺', voiceText: "Rusça V harfi. Böri.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter V', exampleWord: 'Wolf', exampleEmoji: '🐺', voiceText: 'Letter V. Wolf.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -758,7 +758,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F59E0B',
     languages: {
       ru: { name: 'Буква Г', exampleWord: 'Гриб', exampleEmoji: '🍄', voiceText: 'Буква Г. Лесной гриб.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'G harfi', exampleWord: "Qo'ziqorin", exampleEmoji: '🍄', voiceText: "Ruscha G harfi. Qo'ziqorin.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'G harfi', exampleWord: "Qöziqorin", exampleEmoji: '🍄', voiceText: "Rusça G harfi. Qöziqorin.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter G', exampleWord: 'Mushroom', exampleEmoji: '🍄', voiceText: 'Letter G. Mushroom.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -770,7 +770,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       ru: { name: 'Буква Д', exampleWord: 'Дом', exampleEmoji: '🏠', voiceText: 'Буква Д. Уютный дом.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'D harfi', exampleWord: 'Uy', exampleEmoji: '🏠', voiceText: 'Ruscha D harfi. Uy.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'D harfi', exampleWord: 'Uy', exampleEmoji: '🏠', voiceText: 'Rusça D harfi. Uy.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter D', exampleWord: 'House', exampleEmoji: '🏠', voiceText: 'Letter D. House.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -782,7 +782,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       ru: { name: 'Буква Е', exampleWord: 'Енот', exampleEmoji: '🦝', voiceText: 'Буква Е. Забавный енот.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'E harfi', exampleWord: 'Yenot', exampleEmoji: '🦝', voiceText: 'Ruscha E harfi. Yenot.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'E harfi', exampleWord: 'Yenot', exampleEmoji: '🦝', voiceText: 'Rusça E harfi. Yenot.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter E', exampleWord: 'Raccoon', exampleEmoji: '🦝', voiceText: 'Russian letter E. Raccoon.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -794,7 +794,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       ru: { name: 'Буква Ё', exampleWord: 'Ёжик', exampleEmoji: '🦔', voiceText: 'Буква Ё. Колючий ёжик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'Yo harfi', exampleWord: 'Tipratikan', exampleEmoji: '🦔', voiceText: 'Ruscha Yo harfi. Tipratikan.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Yo harfi', exampleWord: 'Tipratikan', exampleEmoji: '🦔', voiceText: 'Rusça Yo harfi. Tipratikan.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Yo', exampleWord: 'Hedgehog', exampleEmoji: '🦔', voiceText: 'Russian letter Yo. Hedgehog.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -806,7 +806,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F97316',
     languages: {
       ru: { name: 'Буква Ж', exampleWord: 'Жираф', exampleEmoji: '🦒', voiceText: 'Буква Ж. Высокий жираф.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'J harfi', exampleWord: 'Jirafa', exampleEmoji: '🦒', voiceText: 'Ruscha J harfi. Uzun jirafa.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'J harfi', exampleWord: 'Jirafa', exampleEmoji: '🦒', voiceText: 'Rusça J harfi. Uzun jirafa.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Zh', exampleWord: 'Giraffe', exampleEmoji: '🦒', voiceText: 'Russian letter Zh. Tall giraffe.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -818,7 +818,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#14B8A6',
     languages: {
       ru: { name: 'Буква З', exampleWord: 'Зайчик', exampleEmoji: '🐰', voiceText: 'Буква З. Быстрый зайчик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'Z harfi', exampleWord: 'Quyoncha', exampleEmoji: '🐰', voiceText: 'Ruscha Z harfi. Quyoncha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Z harfi', exampleWord: 'Quyonça', exampleEmoji: '🐰', voiceText: 'Rusça Z harfi. Quyonça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Z', exampleWord: 'Bunny', exampleEmoji: '🐰', voiceText: 'Russian letter Z. Bunny.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -830,7 +830,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#6366F1',
     languages: {
       ru: { name: 'Буква И', exampleWord: 'Игрушка', exampleEmoji: '🧸', voiceText: 'Буква И. Мягкая игрушка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'I harfi', exampleWord: "O'yinchoq", exampleEmoji: '🧸', voiceText: "Ruscha I harfi. O'yinchoq.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'I harfi', exampleWord: "Öyinçoq", exampleEmoji: '🧸', voiceText: "Rusça I harfi. Öyinçoq.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter I', exampleWord: 'Toy', exampleEmoji: '🧸', voiceText: 'Russian letter I. Toy.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -842,7 +842,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#84CC16',
     languages: {
       ru: { name: 'Буква И краткое', exampleWord: 'Йогурт', exampleEmoji: '🥛', voiceText: 'Буква Й. Вкусный йогурт.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'Y harfi', exampleWord: 'Yogurt', exampleEmoji: '🥛', voiceText: 'Ruscha Y harfi. Muzday yogurt.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Y harfi', exampleWord: 'Yogurt', exampleEmoji: '🥛', voiceText: 'Rusça Y harfi. Muzday yogurt.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Short I', exampleWord: 'Yogurt', exampleEmoji: '🥛', voiceText: 'Russian letter Y. Yogurt.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -854,7 +854,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       ru: { name: 'Буква К', exampleWord: 'Кот', exampleEmoji: '🐱', voiceText: 'Буква К. Рыжий кот.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'K harfi', exampleWord: 'Mushuk', exampleEmoji: '🐱', voiceText: 'Ruscha K harfi. Mushuk.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'K harfi', exampleWord: 'Muşuk', exampleEmoji: '🐱', voiceText: 'Rusça K harfi. Muşuk.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter K', exampleWord: 'Cat', exampleEmoji: '🐱', voiceText: 'Letter K. Cat.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -866,7 +866,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       ru: { name: 'Буква Л', exampleWord: 'Лев', exampleEmoji: '🦁', voiceText: 'Буква Л. Храбрый лев.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'L harfi', exampleWord: 'Sher', exampleEmoji: '🦁', voiceText: 'Ruscha L harfi. Jasur sher.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'L harfi', exampleWord: 'Şer', exampleEmoji: '🦁', voiceText: 'Rusça L harfi. Jasur şer.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter L', exampleWord: 'Lion', exampleEmoji: '🦁', voiceText: 'Russian letter L. Brave lion.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -878,7 +878,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       ru: { name: 'Буква М', exampleWord: 'Медведь', exampleEmoji: '🐻', voiceText: 'Буква М. Добрый медведь.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'M harfi', exampleWord: 'Ayiq', exampleEmoji: '🐻', voiceText: 'Ruscha M harfi. Ayiq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'M harfi', exampleWord: 'Ayiq', exampleEmoji: '🐻', voiceText: 'Rusça M harfi. Ayiq.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter M', exampleWord: 'Bear', exampleEmoji: '🐻', voiceText: 'Letter M. Bear.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -890,7 +890,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F43F5E',
     languages: {
       ru: { name: 'Буква Н', exampleWord: 'Носорог', exampleEmoji: '🦏', voiceText: 'Буква Н. Большой носорог.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'N harfi', exampleWord: 'Karkidon', exampleEmoji: '🦏', voiceText: 'Ruscha N harfi. Karkidon.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'N harfi', exampleWord: 'Karkidon', exampleEmoji: '🦏', voiceText: 'Rusça N harfi. Karkidon.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter N', exampleWord: 'Rhino', exampleEmoji: '🦏', voiceText: 'Russian letter N. Rhino.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -902,7 +902,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EAB308',
     languages: {
       ru: { name: 'Буква О', exampleWord: 'Облако', exampleEmoji: '☁️', voiceText: 'Буква О. Белое облако.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'O harfi', exampleWord: 'Bulut', exampleEmoji: '☁️', voiceText: 'Ruscha O harfi. Oppog bulut.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'O harfi', exampleWord: 'Bulut', exampleEmoji: '☁️', voiceText: 'Rusça O harfi. Oppog bulut.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter O', exampleWord: 'Cloud', exampleEmoji: '☁️', voiceText: 'Russian letter O. Cloud.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -914,7 +914,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       ru: { name: 'Буква П', exampleWord: 'Пингвин', exampleEmoji: '🐧', voiceText: 'Буква П. Весёлый пингвин.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'P harfi', exampleWord: 'Pingvin', exampleEmoji: '🐧', voiceText: 'Ruscha P harfi. Qorli pingvin.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'P harfi', exampleWord: 'Pingvin', exampleEmoji: '🐧', voiceText: 'Rusça P harfi. Qorli pingvin.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter P', exampleWord: 'Penguin', exampleEmoji: '🐧', voiceText: 'Russian letter P. Penguin.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -926,7 +926,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       ru: { name: 'Буква Р', exampleWord: 'Радуга', exampleEmoji: '🌈', voiceText: 'Буква Р. Красивая радуга.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'R harfi', exampleWord: 'Kamalak', exampleEmoji: '🌈', voiceText: 'Ruscha R harfi. Rangli kamalak.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'R harfi', exampleWord: 'Kamalak', exampleEmoji: '🌈', voiceText: 'Rusça R harfi. Rangli kamalak.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter R', exampleWord: 'Rainbow', exampleEmoji: '🌈', voiceText: 'Russian letter R. Rainbow.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -938,7 +938,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F59E0B',
     languages: {
       ru: { name: 'Буква С', exampleWord: 'Солнце', exampleEmoji: '☀️', voiceText: 'Буква С. Тёплое солнце.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'S harfi', exampleWord: 'Quyosh', exampleEmoji: '☀️', voiceText: 'Ruscha S harfi. Nurli quyosh.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'S harfi', exampleWord: 'Quyoş', exampleEmoji: '☀️', voiceText: 'Rusça S harfi. Nurli quyoş.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter S', exampleWord: 'Sun', exampleEmoji: '☀️', voiceText: 'Russian letter S. Sun.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -950,7 +950,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EF4444',
     languages: {
       ru: { name: 'Буква Т', exampleWord: 'Тигр', exampleEmoji: '🐯', voiceText: 'Буква Т. Полосатый тигр.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'T harfi', exampleWord: "Yo'lbars", exampleEmoji: '🐯', voiceText: "Ruscha T harfi. Yo'lbarsvoy.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'T harfi', exampleWord: "Yölbars", exampleEmoji: '🐯', voiceText: "Rusça T harfi. Yölbarsvoy.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter T', exampleWord: 'Tiger', exampleEmoji: '🐯', voiceText: 'Russian letter T. Tiger.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -962,7 +962,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       ru: { name: 'Буква У', exampleWord: 'Улитка', exampleEmoji: '🐌', voiceText: 'Буква У. Маленькая улитка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'U harfi', exampleWord: 'Shilliqqurt', exampleEmoji: '🐌', voiceText: 'Ruscha U harfi. Shilliqqurt.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'U harfi', exampleWord: 'Şilliqqurt', exampleEmoji: '🐌', voiceText: 'Rusça U harfi. Şilliqqurt.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter U', exampleWord: 'Snail', exampleEmoji: '🐌', voiceText: 'Russian letter U. Snail.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -974,7 +974,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       ru: { name: 'Буква Ф', exampleWord: 'Фламинго', exampleEmoji: '🦩', voiceText: 'Буква Ф. Розовый фламинго.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'F harfi', exampleWord: 'Flamingo', exampleEmoji: '🦩', voiceText: 'Ruscha F harfi. Pushti flamingo.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'F harfi', exampleWord: 'Flamingo', exampleEmoji: '🦩', voiceText: 'Rusça F harfi. Puşti flamingo.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter F', exampleWord: 'Flamingo', exampleEmoji: '🦩', voiceText: 'Russian letter F. Flamingo.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -986,7 +986,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       ru: { name: 'Буква Х', exampleWord: 'Хомяк', exampleEmoji: '🐹', voiceText: 'Буква Х. Пушистый хомяк.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'X harfi', exampleWord: 'Xomyak', exampleEmoji: '🐹', voiceText: 'Ruscha X harfi. Xomyakcha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'X harfi', exampleWord: 'Xomyak', exampleEmoji: '🐹', voiceText: 'Rusça X harfi. Xomyakça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Kh', exampleWord: 'Hamster', exampleEmoji: '🐹', voiceText: 'Russian letter Kh. Hamster.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -998,7 +998,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F43F5E',
     languages: {
       ru: { name: 'Буква Ц', exampleWord: 'Цветок', exampleEmoji: '🌸', voiceText: 'Буква Ц. Нежный цветок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'TS harfi', exampleWord: 'Gul', exampleEmoji: '🌸', voiceText: 'Ruscha TS harfi. Chiroyli gul.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'TS harfi', exampleWord: 'Gul', exampleEmoji: '🌸', voiceText: 'Rusça TS harfi. Çiroyli gul.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Ts', exampleWord: 'Flower', exampleEmoji: '🌸', voiceText: 'Russian letter Ts. Flower.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1010,7 +1010,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EAB308',
     languages: {
       ru: { name: 'Буква Ч', exampleWord: 'Чайник', exampleEmoji: '🫖', voiceText: 'Буква Ч. Горячий чайник.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'CH harfi', exampleWord: 'Choynak', exampleEmoji: '🫖', voiceText: 'Ruscha CH harfi. Issiq choynak.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Ç harfi', exampleWord: 'Çoynak', exampleEmoji: '🫖', voiceText: 'Rusça Ç harfi. Issiq çoynak.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
       en: { name: 'Letter Ch', exampleWord: 'Teapot', exampleEmoji: '🫖', voiceText: 'Russian letter Ch. Teapot.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1022,7 +1022,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       ru: { name: 'Буква Ш', exampleWord: 'Шарик', exampleEmoji: '🎈', voiceText: 'Буква Ш. Воздушный шарик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'SH harfi', exampleWord: 'Shar', exampleEmoji: '🎈', voiceText: 'Ruscha SH harfi. Qizil havo shari.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Ş harfi', exampleWord: 'Şar', exampleEmoji: '🎈', voiceText: 'Rusça Ş harfi. Qizil havo şari.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
       en: { name: 'Letter Sh', exampleWord: 'Balloon', exampleEmoji: '🎈', voiceText: 'Russian letter Sh. Balloon.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1034,7 +1034,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       ru: { name: 'Буква Щ', exampleWord: 'Щука', exampleEmoji: '🐟', voiceText: 'Буква Щ. Речная щука.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'SHCH harfi', exampleWord: 'Cho‘rtan baliq', exampleEmoji: '🐟', voiceText: 'Ruscha SHCH harfi. Cho‘rtan baliq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'ŞÇ harfi', exampleWord: 'Çörtan baliq', exampleEmoji: '🐟', voiceText: 'Rusça ŞÇ harfi. Çörtan baliq.', correctFeedback: 'Töğri! Barakalla!', wrongFeedback: 'Xato! Qaytadan urinib kör!' },
       en: { name: 'Letter Shch', exampleWord: 'Pike fish', exampleEmoji: '🐟', voiceText: 'Russian letter Shch. Fish.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1046,7 +1046,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#F97316',
     languages: {
       ru: { name: 'Буква Э', exampleWord: 'Экскаватор', exampleEmoji: '🚜', voiceText: 'Буква Э. Мощный экскаватор.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'E harfi', exampleWord: 'Ekskavator', exampleEmoji: '🚜', voiceText: 'Ruscha E harfi. Katta ekskavator.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'E harfi', exampleWord: 'Ekskavator', exampleEmoji: '🚜', voiceText: 'Rusça E harfi. Katta ekskavator.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter E', exampleWord: 'Excavator', exampleEmoji: '🚜', voiceText: 'Russian letter E. Excavator.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1058,7 +1058,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       ru: { name: 'Буква Ю', exampleWord: 'Юла', exampleEmoji: '🪀', voiceText: 'Буква Ю. Быстрая юла.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'Yu harfi', exampleWord: 'Girgitton o‘yinchoq', exampleEmoji: '🪀', voiceText: 'Ruscha Yu harfi. Girgitton.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Yu harfi', exampleWord: 'Girgitton öyinçoq', exampleEmoji: '🪀', voiceText: 'Rusça Yu harfi. Girgitton.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Yu', exampleWord: 'Spinning top', exampleEmoji: '🪀', voiceText: 'Russian letter Yu. Spinning top.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1070,7 +1070,7 @@ export const RUSSIAN_LETTERS: LearnItem[] = [
     color: '#EF4444',
     languages: {
       ru: { name: 'Буква Я', exampleWord: 'Яблоко', exampleEmoji: '🍎', voiceText: 'Буква Я. Красное яблоко.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
-      uz: { name: 'Ya harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'Ruscha Ya harfi. Shirin olma.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Ya harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'Rusça Ya harfi. Şirin olma.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       en: { name: 'Letter Ya', exampleWord: 'Apple', exampleEmoji: '🍎', voiceText: 'Russian letter Ya. Apple.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
     },
   },
@@ -1086,7 +1086,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EF4444',
     languages: {
       en: { name: 'Letter A', exampleWord: 'Apple', exampleEmoji: '🍎', voiceText: 'Letter A. Red sweet apple.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'A harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'Inglizcha A harfi. Olma.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'A harfi', exampleWord: 'Olma', exampleEmoji: '🍎', voiceText: 'Inglizça A harfi. Olma.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква А', exampleWord: 'Яблоко', exampleEmoji: '🍎', voiceText: 'Английская буква А. Яблоко.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1098,7 +1098,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       en: { name: 'Letter B', exampleWord: 'Bear', exampleEmoji: '🐻', voiceText: 'Letter B. Big teddy bear.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'B harfi', exampleWord: 'Ayiqcha', exampleEmoji: '🐻', voiceText: 'Inglizcha B harfi. Ayiq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'B harfi', exampleWord: 'Ayiqça', exampleEmoji: '🐻', voiceText: 'Inglizça B harfi. Ayiq.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква B', exampleWord: 'Медвежонок', exampleEmoji: '🐻', voiceText: 'Английская буква B. Медвежонок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1110,7 +1110,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       en: { name: 'Letter C', exampleWord: 'Cat', exampleEmoji: '🐱', voiceText: 'Letter C. Cute little cat.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'C harfi', exampleWord: 'Mushukcha', exampleEmoji: '🐱', voiceText: 'Inglizcha C harfi. Mushukcha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'C harfi', exampleWord: 'Muşukça', exampleEmoji: '🐱', voiceText: 'Inglizça C harfi. Muşukça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква C', exampleWord: 'Котик', exampleEmoji: '🐱', voiceText: 'Английская буква C. Котик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1122,7 +1122,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EAB308',
     languages: {
       en: { name: 'Letter D', exampleWord: 'Dog', exampleEmoji: '🐶', voiceText: 'Letter D. Playful dog.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'D harfi', exampleWord: 'Kuchukcha', exampleEmoji: '🐶', voiceText: 'Inglizcha D harfi. Kuchukcha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'D harfi', exampleWord: 'Kuçukça', exampleEmoji: '🐶', voiceText: 'Inglizça D harfi. Kuçukça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква D', exampleWord: 'Собачка', exampleEmoji: '🐶', voiceText: 'Английская буква D. Собачка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1134,7 +1134,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       en: { name: 'Letter E', exampleWord: 'Elephant', exampleEmoji: '🐘', voiceText: 'Letter E. Giant elephant.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'E harfi', exampleWord: 'Filvoy', exampleEmoji: '🐘', voiceText: 'Inglizcha E harfi. Fil.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'E harfi', exampleWord: 'Filvoy', exampleEmoji: '🐘', voiceText: 'Inglizça E harfi. Fil.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква E', exampleWord: 'Слон', exampleEmoji: '🐘', voiceText: 'Английская буква E. Слон.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1146,7 +1146,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       en: { name: 'Letter F', exampleWord: 'Fish', exampleEmoji: '🐟', voiceText: 'Letter F. Swimming fish.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'F harfi', exampleWord: 'Baliqcha', exampleEmoji: '🐟', voiceText: 'Inglizcha F harfi. Baliq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'F harfi', exampleWord: 'Baliqça', exampleEmoji: '🐟', voiceText: 'Inglizça F harfi. Baliq.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква F', exampleWord: 'Рыбка', exampleEmoji: '🐟', voiceText: 'Английская буква F. Рыбка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1158,7 +1158,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       en: { name: 'Letter G', exampleWord: 'Giraffe', exampleEmoji: '🦒', voiceText: 'Letter G. Tall spotted giraffe.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'G harfi', exampleWord: 'Jirafa', exampleEmoji: '🦒', voiceText: 'Inglizcha G harfi. Jirafa.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'G harfi', exampleWord: 'Jirafa', exampleEmoji: '🦒', voiceText: 'Inglizça G harfi. Jirafa.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква G', exampleWord: 'Жираф', exampleEmoji: '🦒', voiceText: 'Английская буква G. Жираф.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1170,7 +1170,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#F59E0B',
     languages: {
       en: { name: 'Letter H', exampleWord: 'Horse', exampleEmoji: '🐴', voiceText: 'Letter H. Fast running horse.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'H harfi', exampleWord: 'Ot', exampleEmoji: '🐴', voiceText: 'Inglizcha H harfi. Chopqir ot.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'H harfi', exampleWord: 'Ot', exampleEmoji: '🐴', voiceText: 'Inglizça H harfi. Çopqir ot.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква H', exampleWord: 'Лошадка', exampleEmoji: '🐴', voiceText: 'Английская буква H. Лошадка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1182,7 +1182,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       en: { name: 'Letter I', exampleWord: 'Ice cream', exampleEmoji: '🍦', voiceText: 'Letter I. Delicious ice cream.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'I harfi', exampleWord: 'Muzqaymoq', exampleEmoji: '🍦', voiceText: 'Inglizcha I harfi. Muzqaymoq.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'I harfi', exampleWord: 'Muzqaymoq', exampleEmoji: '🍦', voiceText: 'Inglizça I harfi. Muzqaymoq.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква I', exampleWord: 'Мороженое', exampleEmoji: '🍦', voiceText: 'Английская буква I. Мороженое.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1194,7 +1194,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#F43F5E',
     languages: {
       en: { name: 'Letter J', exampleWord: 'Juice', exampleEmoji: '🧃', voiceText: 'Letter J. Sweet orange juice.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'J harfi', exampleWord: 'Sharbat', exampleEmoji: '🧃', voiceText: 'Inglizcha J harfi. Shirin sharbat.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'J harfi', exampleWord: 'Şarbat', exampleEmoji: '🧃', voiceText: 'Inglizça J harfi. Şirin şarbat.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква J', exampleWord: 'Сок', exampleEmoji: '🧃', voiceText: 'Английская буква J. Вкусный сок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1206,7 +1206,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       en: { name: 'Letter K', exampleWord: 'Kangaroo', exampleEmoji: '🦘', voiceText: 'Letter K. Jumping kangaroo.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'K harfi', exampleWord: 'Kenguru', exampleEmoji: '🦘', voiceText: 'Inglizcha K harfi. Sakrovchi kenguru.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'K harfi', exampleWord: 'Kenguru', exampleEmoji: '🦘', voiceText: 'Inglizça K harfi. Sakrovçi kenguru.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква K', exampleWord: 'Кенгуру', exampleEmoji: '🦘', voiceText: 'Английская буква K. Кенгуру.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1218,7 +1218,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EAB308',
     languages: {
       en: { name: 'Letter L', exampleWord: 'Lion', exampleEmoji: '🦁', voiceText: 'Letter L. King lion.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'L harfi', exampleWord: 'Sher', exampleEmoji: '🦁', voiceText: 'Inglizcha L harfi. Qudratli sher.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'L harfi', exampleWord: 'Şer', exampleEmoji: '🦁', voiceText: 'Inglizça L harfi. Qudratli şer.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква L', exampleWord: 'Лев', exampleEmoji: '🦁', voiceText: 'Английская буква L. Царь лев.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1230,7 +1230,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       en: { name: 'Letter M', exampleWord: 'Monkey', exampleEmoji: '🐵', voiceText: 'Letter M. Cheerful monkey.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'M harfi', exampleWord: 'Maymun', exampleEmoji: '🐵', voiceText: 'Inglizcha M harfi. Sho‘x maymuncha.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'M harfi', exampleWord: 'Maymun', exampleEmoji: '🐵', voiceText: 'Inglizça M harfi. Şöx maymunça.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква M', exampleWord: 'Обезьянка', exampleEmoji: '🐵', voiceText: 'Английская буква M. Обезьянка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1242,7 +1242,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       en: { name: 'Letter N', exampleWord: 'Nest', exampleEmoji: '🪺', voiceText: 'Letter N. Bird nest.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'N harfi', exampleWord: 'Uya', exampleEmoji: '🪺', voiceText: 'Inglizcha N harfi. Qush uyasi.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'N harfi', exampleWord: 'Uya', exampleEmoji: '🪺', voiceText: 'Inglizça N harfi. Quş uyasi.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква N', exampleWord: 'Гнездо', exampleEmoji: '🪺', voiceText: 'Английская буква N. Гнёздышко.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1254,7 +1254,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#F97316',
     languages: {
       en: { name: 'Letter O', exampleWord: 'Owl', exampleEmoji: '🦉', voiceText: 'Letter O. Wise owl.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'O harfi', exampleWord: 'Boyqush', exampleEmoji: '🦉', voiceText: 'Inglizcha O harfi. Aqlli boyqush.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'O harfi', exampleWord: 'Boyquş', exampleEmoji: '🦉', voiceText: 'Inglizça O harfi. Aqlli boyquş.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква O', exampleWord: 'Сова', exampleEmoji: '🦉', voiceText: 'Английская буква O. Мудрая сова.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1266,7 +1266,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       en: { name: 'Letter P', exampleWord: 'Panda', exampleEmoji: '🐼', voiceText: 'Letter P. Fluffy panda.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'P harfi', exampleWord: 'Panda', exampleEmoji: '🐼', voiceText: 'Inglizcha P harfi. Yoqimtoy panda.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'P harfi', exampleWord: 'Panda', exampleEmoji: '🐼', voiceText: 'Inglizça P harfi. Yoqimtoy panda.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква P', exampleWord: 'Панда', exampleEmoji: '🐼', voiceText: 'Английская буква P. Милая панда.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1278,7 +1278,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       en: { name: 'Letter Q', exampleWord: 'Queen', exampleEmoji: '👑', voiceText: 'Letter Q. Golden crown.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'Q harfi', exampleWord: 'Qirolicha', exampleEmoji: '👑', voiceText: 'Inglizcha Q harfi. Oltin toj.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Q harfi', exampleWord: 'Qiroliça', exampleEmoji: '👑', voiceText: 'Inglizça Q harfi. Oltin toj.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Q', exampleWord: 'Королева', exampleEmoji: '👑', voiceText: 'Английская буква Q. Корона.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1290,7 +1290,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EF4444',
     languages: {
       en: { name: 'Letter R', exampleWord: 'Rainbow', exampleEmoji: '🌈', voiceText: 'Letter R. Colorful rainbow.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'R harfi', exampleWord: 'Kamalak', exampleEmoji: '🌈', voiceText: 'Inglizcha R harfi. Yetti rangli kamalak.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'R harfi', exampleWord: 'Kamalak', exampleEmoji: '🌈', voiceText: 'Inglizça R harfi. Yetti rangli kamalak.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква R', exampleWord: 'Радуга', exampleEmoji: '🌈', voiceText: 'Английская буква R. Радуга.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1302,7 +1302,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#F59E0B',
     languages: {
       en: { name: 'Letter S', exampleWord: 'Sun', exampleEmoji: '☀️', voiceText: 'Letter S. Shining sun.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'S harfi', exampleWord: 'Quyosh', exampleEmoji: '☀️', voiceText: 'Inglizcha S harfi. Issiq quyosh.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'S harfi', exampleWord: 'Quyoş', exampleEmoji: '☀️', voiceText: 'Inglizça S harfi. Issiq quyoş.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква S', exampleWord: 'Солнце', exampleEmoji: '☀️', voiceText: 'Английская буква S. Солнышко.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1314,7 +1314,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#3B82F6',
     languages: {
       en: { name: 'Letter T', exampleWord: 'Tiger', exampleEmoji: '🐯', voiceText: 'Letter T. Strong tiger.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'T harfi', exampleWord: "Yo'lbars", exampleEmoji: '🐯', voiceText: "Inglizcha T harfi. Epchil yo'lbars.", correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'T harfi', exampleWord: "Yölbars", exampleEmoji: '🐯', voiceText: "Inglizça T harfi. Epçil yölbars.", correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква T', exampleWord: 'Тигр', exampleEmoji: '🐯', voiceText: 'Английская буква T. Тигрёнок.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1326,7 +1326,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       en: { name: 'Letter U', exampleWord: 'Umbrella', exampleEmoji: '☂️', voiceText: 'Letter U. Rainy umbrella.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'U harfi', exampleWord: 'Soyabon', exampleEmoji: '☂️', voiceText: 'Inglizcha U harfi. Rang-barang soyabon.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'U harfi', exampleWord: 'Soyabon', exampleEmoji: '☂️', voiceText: 'Inglizça U harfi. Rang-barang soyabon.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква U', exampleWord: 'Зонтик', exampleEmoji: '☂️', voiceText: 'Английская буква U. Зонтик.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1338,7 +1338,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#8B5CF6',
     languages: {
       en: { name: 'Letter V', exampleWord: 'Violin', exampleEmoji: '🎻', voiceText: 'Letter V. Sweet violin music.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'V harfi', exampleWord: 'Skripka', exampleEmoji: '🎻', voiceText: 'Inglizcha V harfi. Skripka musiqasi.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'V harfi', exampleWord: 'Skripka', exampleEmoji: '🎻', voiceText: 'Inglizça V harfi. Skripka musiqasi.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква V', exampleWord: 'Скрипка', exampleEmoji: '🎻', voiceText: 'Английская буква V. Скрипка.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1350,7 +1350,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#06B6D4',
     languages: {
       en: { name: 'Letter W', exampleWord: 'Watermelon', exampleEmoji: '🍉', voiceText: 'Letter W. Juicy sweet watermelon.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'W harfi', exampleWord: 'Tarvuz', exampleEmoji: '🍉', voiceText: 'Inglizcha W harfi. Shirin tarvuz.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'W harfi', exampleWord: 'Tarvuz', exampleEmoji: '🍉', voiceText: 'Inglizça W harfi. Şirin tarvuz.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква W', exampleWord: 'Арбуз', exampleEmoji: '🍉', voiceText: 'Английская буква W. Арбуз.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1362,7 +1362,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#EC4899',
     languages: {
       en: { name: 'Letter X', exampleWord: 'Xylophone', exampleEmoji: '🎶', voiceText: 'Letter X. Merry xylophone bells.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'X harfi', exampleWord: 'Ksilofon', exampleEmoji: '🎶', voiceText: 'Inglizcha X harfi. Ksilofon kuylari.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'X harfi', exampleWord: 'Ksilofon', exampleEmoji: '🎶', voiceText: 'Inglizça X harfi. Ksilofon kuylari.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква X', exampleWord: 'Ксилофон', exampleEmoji: '🎶', voiceText: 'Английская буква X. Ксилофон.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1374,7 +1374,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#F59E0B',
     languages: {
       en: { name: 'Letter Y', exampleWord: 'Yo-yo', exampleEmoji: '🪀', voiceText: 'Letter Y. Spinning yo-yo.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'Y harfi', exampleWord: 'Yo-yo', exampleEmoji: '🪀', voiceText: 'Inglizcha Y harfi. Yo-yo o‘yinchog‘i.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Y harfi', exampleWord: 'Yo-yo', exampleEmoji: '🪀', voiceText: 'Inglizça Y harfi. Yo-yo öyinçoği.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Y', exampleWord: 'Йо-йо', exampleEmoji: '🪀', voiceText: 'Английская буква Y. Йо-йо.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },
@@ -1386,7 +1386,7 @@ export const ENGLISH_LETTERS: LearnItem[] = [
     color: '#10B981',
     languages: {
       en: { name: 'Letter Z', exampleWord: 'Zebra', exampleEmoji: '🦓', voiceText: 'Letter Z. Striped zebra.', correctFeedback: 'Correct! Well done!', wrongFeedback: 'Incorrect! Try again!' },
-      uz: { name: 'Z harfi', exampleWord: 'Zebra', exampleEmoji: '🦓', voiceText: 'Inglizcha Z harfi. Chiziqli zebra.', correctFeedback: "To'g'ri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib ko'r!" },
+      uz: { name: 'Z harfi', exampleWord: 'Zebra', exampleEmoji: '🦓', voiceText: 'Inglizça Z harfi. Çiziqli zebra.', correctFeedback: "Töğri! Barakalla!", wrongFeedback: "Xato! Qaytadan urinib kör!" },
       ru: { name: 'Буква Z', exampleWord: 'Зебра', exampleEmoji: '🦓', voiceText: 'Английская буква Z. Зебра.', correctFeedback: 'Правильно! Молодец!', wrongFeedback: 'Неправильно! Попробуй ещё раз!' },
     },
   },

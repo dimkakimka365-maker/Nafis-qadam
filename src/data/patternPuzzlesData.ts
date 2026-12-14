@@ -4,7 +4,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 1-BOSQICH (Juda oson 2x2 - bolajon bitta bosish orqali darhol tushunib oladi)
   {
     id: 'p-step-1',
-    name: '1-Bosqich: Bitta qizil katak',
+    name: '1-Bosqiç: Bitta qizil katak',
     gridSize: 2,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -17,7 +17,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 2-BOSQICH (Oson 2x2 - 2 ta katak)
   {
     id: 'p-step-2',
-    name: '2-Bosqich: Ikki qizil katak',
+    name: '2-Bosqiç: Ikki qizil katak',
     gridSize: 2,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -30,7 +30,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 3-BOSQICH (2x2 - Ilk uchburchak)
   {
     id: 'p-step-3',
-    name: '3-Bosqich: Kichik uchburchak',
+    name: '3-Bosqiç: Kiçik uçburçak',
     gridSize: 2,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -43,7 +43,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 4-BOSQICH (2x2 - Kichik romashka / olmoscha)
   {
     id: 'p-step-4',
-    name: '4-Bosqich: Kichik olmoscha',
+    name: '4-Bosqiç: Kiçik olmosça',
     gridSize: 2,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -56,7 +56,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 5-BOSQICH (2x2 - Qizil burchak)
   {
     id: 'p-step-5',
-    name: '5-Bosqich: Qizil burchak',
+    name: '5-Bosqiç: Qizil burçak',
     gridSize: 2,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -69,7 +69,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 6-BOSQICH (3x3 - O'rta nuqta)
   {
     id: 'p-step-6',
-    name: "6-Bosqich: O'rta nuqta",
+    name: "6-Bosqiç: Örta nuqta",
     gridSize: 3,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -83,7 +83,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 7-BOSQICH (3x3 - Qizil xoch)
   {
     id: 'p-step-7',
-    name: '7-Bosqich: Qizil xoch',
+    name: '7-Bosqiç: Qizil xoç',
     gridSize: 3,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -97,7 +97,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 8-BOSQICH (3x3 - Qumsoat shakli)
   {
     id: 'p-step-8',
-    name: '8-Bosqich: Qumsoat',
+    name: '8-Bosqiç: Qumsoat',
     gridSize: 3,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -111,7 +111,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 9-BOSQICH (4x4 - Katta qizil ramka)
   {
     id: 'p-step-9',
-    name: '9-Bosqich: Sehrli ramka',
+    name: '9-Bosqiç: Sehrli ramka',
     gridSize: 4,
     color: '#E64A19',
     bgColor: '#EFF6EF',
@@ -126,7 +126,7 @@ export const PATTERN_PUZZLES: PatternPuzzle[] = [
   // 10-BOSQICH (4x4 - Rasmda so'ralgan Katta Aqliy Olmos!)
   {
     id: 'p-step-10',
-    name: '10-Bosqich: Katta Aqliy Olmos',
+    name: '10-Bosqiç: Katta Aqliy Olmos',
     gridSize: 4,
     color: '#E64A19',
     bgColor: '#EFF6EF',

@@ -49,12 +49,21 @@ async function handleTtsRequest(req: express.Request, res: express.Response) {
     if (result.ok) {
       res.setHeader("Content-Type", result.contentType);
       res.setHeader("X-TTS-Engine", result.engine);
+      res.setHeader("X-TTS-Voice", requestedVoice);
+      if ("model" in result && result.model) {
+        res.setHeader("X-TTS-Model", result.model);
+      }
       res.setHeader("Cache-Control", "public, max-age=86400, immutable");
       res.send(result.buffer);
       return;
     }
 
-    res.json({ fallback: true, reason: "reason" in result ? result.reason : "FALLBACK" });
+    res.json({
+      fallback: true,
+      reason: "reason" in result ? result.reason : "FALLBACK",
+      retryable: "retryable" in result ? Boolean(result.retryable) : false,
+      quotaExhausted: "quotaExhausted" in result ? Boolean(result.quotaExhausted) : false,
+    });
   } catch (error: unknown) {
     const errMessage = error instanceof Error ? error.message : String(error);
     console.warn("TTS request failed:", errMessage.slice(0, 120));

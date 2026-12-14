@@ -52,7 +52,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
       recordTopicAttempt('numbers', true, `${currentLevel.count} ta ${currentLevel.itemName}`);
       setIsPassed(true);
       confetti({ particleCount: 50, spread: 70, origin: { y: 0.7 } });
-      const msg = `To'g'ri! Jami ${currentLevel.count} ta ${currentLevel.itemName} bor!`;
+      const msg = `Töğri! Jami ${currentLevel.count} ta ${currentLevel.itemName} bor!`;
       setFeedback(msg);
       speakUzbek(msg);
       onEarnStars(2);
@@ -65,12 +65,12 @@ export const CountingGame: React.FC<CountingGameProps> = ({
           onAwardGift?.();
           const childName = userProfile?.firstName || 'Bolajon';
           playAchievementVoice('game', childName);
-        }, 700);
+        }, 2500);
       }
     } else {
       soundFx.playGentleRetry();
       recordTopicAttempt('numbers', false, `${currentLevel.count} ta ${currentLevel.itemName} (tanlandi: ${num})`);
-      const msg = `Yana sanab ko'ring! Buyumlarning ustiga bosing: 1, 2, 3...`;
+      const msg = `Yana sanab köring! Buyumlarning ustiga bosing: 1, 2, 3...`;
       setFeedback(msg);
       speakUzbek(msg);
     }
@@ -102,7 +102,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
           <button
             onClick={onBack}
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
-            title="Chiqish"
+            title="Çiqiş"
           >
             <ArrowLeft className="w-5 h-5 text-slate-700" />
           </button>
@@ -140,7 +140,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
 
         <button
           onClick={() => handleSpeak(currentLevel.prompt)}
-          title="Savolni ovozli eshitish"
+          title="Savolni ovozli eşitiş"
           className="p-2 rounded-2xl bg-purple-100 text-purple-700 hover:bg-purple-200 active:scale-90 transition-transform"
         >
           <Volume2 className="w-5 h-5" />
@@ -236,10 +236,10 @@ export const CountingGame: React.FC<CountingGameProps> = ({
                 <span>⭐</span>
               </div>
               <h3 className="text-xl font-black text-slate-800 mb-1">
-                Barakalla! Barcha sonlarni to'g'ri sanadingiz!
+                Barakalla! Barça sonlarni töğri sanadingiz!
               </h3>
               <p className="text-sm font-black text-purple-700 mb-3">
-                Siz yangi sovg'a bilan taqdirlandingiz!
+                Siz yangi sovğa bilan taqdirlandingiz!
               </p>
               <div className="flex flex-col sm:flex-row gap-2.5 items-center justify-center">
                 <button
@@ -250,7 +250,7 @@ export const CountingGame: React.FC<CountingGameProps> = ({
                   className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-base inline-flex items-center justify-center gap-2 shadow-lg ring-3 ring-amber-300 animate-bounce-gentle transition-transform active:scale-95"
                 >
                   <Sparkles className="w-5 h-5" />
-                  <span>🎁 Sovg'ani Olish!</span>
+                  <span>🎁 Sovğani Oliş!</span>
                 </button>
                 <button
                   onClick={() => {

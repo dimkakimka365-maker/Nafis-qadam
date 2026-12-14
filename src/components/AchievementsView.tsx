@@ -25,7 +25,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
     if (badge.unlocked) {
       speakUzbek(`Medal: ${badge.title}. ${badge.description}`);
     } else {
-      speakUzbek(`Ushbu medalni ochish uchun yana ${badge.requiredStars - stars} ta yulduzcha to'plashingiz kerak!`);
+      speakUzbek(`Uşbu medalni oçiş uçun yana ${badge.requiredStars - stars} ta yulduzça töplaşingiz kerak!`);
     }
   };
 
@@ -39,10 +39,10 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
               Mening Natijalarim
             </span>
             <h2 className="text-2xl sm:text-4xl font-black mt-2 tracking-tight">
-              Barakalla, {userName || 'Kichik Qahramon'}! 🌟
+              Barakalla, {userName || 'Kiçik Qahramon'}! 🌟
             </h2>
             <p className="text-white/90 text-sm sm:text-base mt-1 max-w-lg leading-relaxed">
-              Siz har kuni yangi bilimlarni qunt bilan o'rganmoqdasiz. Qanchalik ko'p dars va o'yin o'ynasangiz, shuncha ko'p yulduzlar sizniki bo'ladi!
+              Siz har kuni yangi bilimlarni qunt bilan örganmoqdasiz. Qançalik köp dars va öyin öynasangiz, şunça köp yulduzlar sizniki böladi!
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
           <div className="p-4 sm:p-5 rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 text-center shrink-0 min-w-[150px]">
             <div className="text-4xl animate-gentle-wiggle mb-1">⭐</div>
             <div className="text-3xl sm:text-4xl font-black">{stars}</div>
-            <div className="text-xs font-bold text-white/80">To'plangan Yulduzlar</div>
+            <div className="text-xs font-bold text-white/80">Töplangan Yulduzlar</div>
           </div>
         </div>
       </div>
@@ -62,7 +62,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
             📚
           </div>
           <div>
-            <div className="text-xs text-slate-500 font-bold">O'rganilgan Darslar</div>
+            <div className="text-xs text-slate-500 font-bold">Örganilgan Darslar</div>
             <div className="text-2xl font-black text-slate-900">{completedLessonsCount} ta</div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
             🏅
           </div>
           <div>
-            <div className="text-xs text-slate-500 font-bold">Ochilgan Medallar</div>
+            <div className="text-xs text-slate-500 font-bold">Oçilgan Medallar</div>
             <div className="text-2xl font-black text-slate-900">
               {unlockedCount} / {badges.length}
             </div>
@@ -93,7 +93,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
             onClick={onOpenCertificate}
             className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition-transform active:scale-95"
           >
-            Ko'rish
+            Köriş
           </button>
         </div>
       </div>

@@ -173,7 +173,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
   const handleVoicePrompt = () => {
     soundFx.playClick();
-    const prompt = `Bugun ${currentDay}-kunlik mashq. ${currentTier.name}. Namunaga qarab, xuddi shunday shaklni yig'ing!`;
+    const prompt = `Bugun ${currentDay}-kunlik maşq. ${currentTier.name}. Namunaga qarab, xuddi şunday şaklni yiğing!`;
     speakUzbek(prompt);
   };
 
@@ -232,8 +232,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
       const childName = userProfile?.firstName || 'Bolajon';
       if (nextTier.tier > currentTier.tier) {
         setShowTierCongrats(true);
-        speakUzbek(`Ofarin, ${childName}! Siz ${currentTier.name}ni muvaffaqiyatli yakunladingiz! Keyingi daraja yanada murakkabroq bo'ladi!`);
-        playAchievementVoice('test', childName);
+        speakUzbek(`Ofarin, ${childName}! Siz ${currentTier.name}ni muvaffaqiyatli yakunladingiz! Keyingi daraja yanada murakkabroq böladi!`);
       } else {
         playAchievementVoice('test', childName);
       }
@@ -257,7 +256,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
       soundFx.playGentleRetry();
       recordTopicAttempt('shapes', false, activePuzzle.name);
       setShowHint(true);
-      speakUzbek("Namunaga diqqat bilan qarang va yana bir bor urinib ko'ring!");
+      speakUzbek("Namunaga diqqat bilan qarang va yana bir bor urinib köring!");
     }
   };
 
@@ -270,7 +269,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
     setVariantIndex((prev) => prev + 1);
     setShowTierCongrats(false);
-    speakUzbek("Mana sizga yangi boshqacha mashq! Qani, buni ham yechib ko'ring!");
+    speakUzbek("Mana sizga yangi boşqaça maşq! Qani, buni ham yeçib köring!");
   };
 
   // Move to Next Day (progresses difficulty)
@@ -287,9 +286,9 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
 
     const newTier = getTierForDay(nextDay);
     if (newTier.tier > currentTier.tier) {
-      speakUzbek(`Tabriklaymiz! ${nextDay}-kunga xush kelibsiz! Yangi ${newTier.name} boshlandi!`);
+      speakUzbek(`Tabriklaymiz! ${nextDay}-kunga xuş kelibsiz! Yangi ${newTier.name} boşlandi!`);
     } else {
-      speakUzbek(`${nextDay}-kun mashqi boshlandi!`);
+      speakUzbek(`${nextDay}-kun maşqi boşlandi!`);
     }
   };
 
@@ -339,7 +338,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                 className="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-black text-xs sm:text-sm flex items-center gap-1 transition-transform active:scale-95"
               >
                 <ArrowLeft className="w-4 h-4 text-amber-600" />
-                <span>O'yinlar</span>
+                <span>Öyinlar</span>
               </button>
             )}
 
@@ -351,7 +350,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
             {userProfile && !isDualPlayer && (
               <span className="hidden sm:inline-flex items-center gap-1 text-xs font-black text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full border border-amber-300">
                 <span>{userProfile.avatar}</span>
-                <span>{userProfile.firstName} ({userProfile.age} yosh)</span>
+                <span>{userProfile.firstName} ({userProfile.age} yoş)</span>
               </span>
             )}
           </div>
@@ -367,7 +366,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
             <button
               onClick={handleNextVariantForToday}
               className="px-3 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-xs flex items-center gap-1 border border-sky-300 transition-transform active:scale-95 cursor-pointer"
-              title="Yana yangi boshqacha mashq olish"
+              title="Yana yangi boşqaça maşq oliş"
             >
               <Shuffle className="w-3.5 h-3.5" />
               <span>Yangi 🎲</span>
@@ -382,7 +381,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
             <button
               onClick={toggleBgTheme}
               className="p-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-700 transition-transform active:scale-95 flex items-center gap-1 text-xs font-bold"
-              title="Fonni o'zgartirish"
+              title="Fonni özgartiriş"
             >
               <Palette className="w-4 h-4" />
             </button>
@@ -480,7 +479,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                 <button
                   onClick={handleVoicePrompt}
                   className="p-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 shadow-xs transition-transform active:scale-90 cursor-pointer"
-                  title="Ovozli eshitish"
+                  title="Ovozli eşitiş"
                 >
                   <Volume2 className="w-5 h-5" />
                 </button>
@@ -501,12 +500,12 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
               className="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 font-bold text-xs flex items-center gap-1 shadow-xs border border-slate-200 transition-transform active:scale-95"
             >
               <Lightbulb className="w-3.5 h-3.5 text-amber-500" />
-              <span>{showHint ? 'Yashirish' : 'Yordam'}</span>
+              <span>{showHint ? 'Yaşiriş' : 'Yordam'}</span>
             </button>
             <button
               onClick={handleResetCurrent}
               className="p-1.5 rounded-xl bg-white/90 hover:bg-white text-slate-700 font-bold text-xs flex items-center gap-1 shadow-xs border border-slate-200 transition-transform active:scale-95"
-              title="Tozalash"
+              title="Tozalaş"
             >
               <RotateCcw className="w-4 h-4" />
             </button>
@@ -557,7 +556,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
             {/* Shape Tile Quick Picker */}
             <div className="mt-3 flex items-center justify-center gap-1.5 sm:gap-2 flex-wrap bg-white/90 p-2 rounded-2xl border border-amber-200 shadow-xs">
               <span className="text-[11px] sm:text-xs font-black text-slate-500 mr-1">
-                Bo'laklar:
+                Bölaklar:
               </span>
               {CYCLE_ORDER.map((pat) => (
                 <button
@@ -638,7 +637,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                     className="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-black text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95 cursor-pointer"
                   >
                     <CheckCircle2 className="w-5 h-5" />
-                    <span>Tekshirish ➔</span>
+                    <span>Tekşiriş ➔</span>
                   </button>
 
                   <button
@@ -646,7 +645,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                     className="w-full py-2 px-4 rounded-xl bg-white/90 hover:bg-white text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-300 shadow-2xs transition-transform active:scale-95"
                   >
                     <Shuffle className="w-3.5 h-3.5 text-sky-600" />
-                    <span>Yangi mashq 🎲</span>
+                    <span>Yangi maşq 🎲</span>
                   </button>
                 </>
               ) : (
@@ -662,7 +661,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                     className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-black text-sm sm:text-base flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95 cursor-pointer"
                   >
                     <Shuffle className="w-4 h-4" />
-                    <span>Yana boshqachasi! 🎲</span>
+                    <span>Yana boşqaçasi! 🎲</span>
                   </button>
 
                   {/* Move to Next Day / Stage */}
@@ -685,7 +684,7 @@ export const PatternTestView: React.FC<PatternTestViewProps> = ({
                       className="w-full py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs flex items-center justify-center gap-1.5 border border-amber-300 transition-transform active:scale-95"
                     >
                       <Award className="w-4 h-4 text-amber-600" />
-                      <span>Sertifikatni ko'rish</span>
+                      <span>Sertifikatni köriş</span>
                     </button>
                   )}
                 </div>

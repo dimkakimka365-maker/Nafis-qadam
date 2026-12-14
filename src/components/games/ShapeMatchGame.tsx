@@ -21,21 +21,21 @@ const SHAPE_LEVELS: ShapeLevel[] = [
     id: 1,
     shapeName: 'Doira (Dumaloq)',
     emoji: '⭕',
-    description: 'Burchaklari yo\'q, dumaloq shakl',
+    description: 'Burçaklari yöq, dumaloq şakl',
     options: [
       { name: 'Kvadrat', emoji: '⬛', isCorrect: false },
       { name: 'Doira', emoji: '⭕', isCorrect: true },
-      { name: 'Uchburchak', emoji: '🔺', isCorrect: false },
+      { name: 'Uçburçak', emoji: '🔺', isCorrect: false },
     ],
   },
   {
     id: 2,
-    shapeName: 'Uchburchak',
+    shapeName: 'Uçburçak',
     emoji: '🔺',
-    description: 'Uchta tomoni va uchta burchagi bor',
+    description: 'Uçta tomoni va uçta burçagi bor',
     options: [
-      { name: 'Uchburchak', emoji: '🔺', isCorrect: true },
-      { name: 'Yulduzcha', emoji: '⭐', isCorrect: false },
+      { name: 'Uçburçak', emoji: '🔺', isCorrect: true },
+      { name: 'Yulduzça', emoji: '⭐', isCorrect: false },
       { name: 'Doira', emoji: '⭕', isCorrect: false },
     ],
   },
@@ -43,20 +43,20 @@ const SHAPE_LEVELS: ShapeLevel[] = [
     id: 3,
     shapeName: 'Kvadrat',
     emoji: '⬛',
-    description: 'To\'rtta teng tomoni bor to\'rtburchak',
+    description: 'Törtta teng tomoni bor törtburçak',
     options: [
       { name: 'Doira', emoji: '⭕', isCorrect: false },
-      { name: 'Uchburchak', emoji: '🔺', isCorrect: false },
+      { name: 'Uçburçak', emoji: '🔺', isCorrect: false },
       { name: 'Kvadrat', emoji: '⬛', isCorrect: true },
     ],
   },
   {
     id: 4,
-    shapeName: 'Yulduzcha',
+    shapeName: 'Yulduzça',
     emoji: '⭐',
-    description: 'Yorqin nurlar sochuvchi chiroyli yulduz',
+    description: 'Yorqin nurlar soçuvçi çiroyli yulduz',
     options: [
-      { name: 'Yulduzcha', emoji: '⭐', isCorrect: true },
+      { name: 'Yulduzça', emoji: '⭐', isCorrect: true },
       { name: 'Kvadrat', emoji: '⬛', isCorrect: false },
       { name: 'Doira', emoji: '⭕', isCorrect: false },
     ],
@@ -89,7 +89,7 @@ export const ShapeMatchGame: React.FC<ShapeMatchGameProps> = ({ onEarnStars, onB
       onEarnStars(2);
     } else {
       soundFx.playGentleRetry();
-      const msg = `Bu ${shapeName}. Qani, ${currentLevel.shapeName} shaklini toping!`;
+      const msg = `Bu ${shapeName}. Qani, ${currentLevel.shapeName} şaklini toping!`;
       setFeedback(msg);
       speakUzbek(msg);
     }
@@ -102,11 +102,11 @@ export const ShapeMatchGame: React.FC<ShapeMatchGameProps> = ({ onEarnStars, onB
       setSelectedIdx(null);
       setFeedback(null);
       setIsPassed(false);
-      speakUzbek(`Keyingi shakl: ${SHAPE_LEVELS[levelIdx + 1].shapeName}ni toping!`);
+      speakUzbek(`Keyingi şakl: ${SHAPE_LEVELS[levelIdx + 1].shapeName}ni toping!`);
     } else {
       soundFx.playFanfare();
       confetti({ particleCount: 80, spread: 80 });
-      speakUzbek(`Ofarin! Barcha shakllarni to'g'ri o'z uyiga joylashtirdingiz!`);
+      speakUzbek(`Ofarin! Barça şakllarni töğri öz uyiga joylaştirdingiz!`);
     }
   };
 
@@ -117,7 +117,7 @@ export const ShapeMatchGame: React.FC<ShapeMatchGameProps> = ({ onEarnStars, onB
         <button
           onClick={onBack}
           className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
-          title="Chiqish"
+          title="Çiqiş"
         >
           <ArrowLeft className="w-5 h-5 text-slate-700" />
         </button>
@@ -154,7 +154,7 @@ export const ShapeMatchGame: React.FC<ShapeMatchGameProps> = ({ onEarnStars, onB
 
         <button
           onClick={() => handleSpeak(`${currentLevel.shapeName} qaysi biri?`)}
-          title="Savolni eshitish"
+          title="Savolni eşitiş"
           className="p-2 rounded-2xl bg-rose-100 text-rose-700 hover:bg-rose-200 active:scale-90 transition-transform"
         >
           <Volume2 className="w-5 h-5" />

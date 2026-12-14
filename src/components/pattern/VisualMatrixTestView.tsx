@@ -103,7 +103,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
     } else {
       soundFx.playGentleRetry();
       recordTopicAttempt('sorting_logic', false, currentSeq.title);
-      speakUzbek("Yana bir bor o'ylab ko'ring!");
+      speakUzbek("Yana bir bor öylab köring!");
     }
   };
 
@@ -148,7 +148,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
       setColSuccess(true);
       onEarnStars(3);
       onAwardGift?.();
-      speakUzbek("Ofarin! Rangli mozaikani to'liq mos keltirdingiz! ⭐ +3");
+      speakUzbek("Ofarin! Rangli mozaikani töliq mos keltirdingiz! ⭐ +3");
 
       // ⚡ AVTOMATIK KEYINGI QIYINROQ MOZAIKAGA O'TISH
       setColAutoAdvanceSec(2);
@@ -165,7 +165,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
     } else {
       soundFx.playGentleRetry();
       recordTopicAttempt('shapes', false, currentColPuzzle.name);
-      speakUzbek("Ranglarni namunaga qarab yana tekshiring!");
+      speakUzbek("Ranglarni namunaga qarab yana tekşiring!");
     }
   };
 
@@ -186,7 +186,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-black text-xs sm:text-sm flex items-center gap-1 shadow-xs transition-transform active:scale-95 cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5 text-slate-600" />
-            <span className="hidden sm:inline">Chiqish</span>
+            <span className="hidden sm:inline">Çiqiş</span>
           </button>
         )}
 
@@ -230,7 +230,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
             {/* Visual Progress Scale for Current Tier */}
             <div className="flex items-center gap-1 sm:gap-2">
               <span className="px-2.5 py-1 rounded-full bg-purple-100 border border-purple-200 text-purple-800 text-xs font-black">
-                {tierNumber}-bosqich
+                {tierNumber}-bosqiç
               </span>
               {[0, 1, 2, 3].map((stepIdx) => {
                 const isDone = stepIdx < tierProgress;
@@ -268,7 +268,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
                 speakUzbek(currentSeq.voicePrompt);
               }}
               className="p-2 rounded-2xl bg-purple-100 text-purple-800 flex items-center gap-1 text-xs font-bold active:scale-90 cursor-pointer"
-              title="Ovozli eshitish"
+              title="Ovozli eşitiş"
             >
               <Volume2 className="w-4 h-4" />
             </button>
@@ -297,7 +297,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
           </div>
 
           <p className="text-sm font-bold text-slate-600 mb-4">
-            Qaysi rasm tushishi kerak? Pastdagilardan birini bosing:
+            Qaysi rasm tuşişi kerak? Pastdagilardan birini bosing:
           </p>
 
           {/* Options Row */}
@@ -344,12 +344,12 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
                     )}
                   </button>
                   <p className="text-xs text-slate-500 mt-1 font-bold">
-                    🚀 Avtomatik keyingi qiyinroq qatorga o'tmoqda...
+                    🚀 Avtomatik keyingi qiyinroq qatorga ötmoqda...
                   </p>
                 </div>
               ) : (
                 <p className="text-rose-600 font-black text-sm">
-                  Yana bir bor urinib ko'ring! Boshqa variantni bosing.
+                  Yana bir bor urinib köring! Boşqa variantni bosing.
                 </p>
               )}
             </div>
@@ -362,16 +362,16 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
         <div className="bg-white/95 rounded-3xl p-5 sm:p-7 border-4 border-rose-300 shadow-xl backdrop-blur-xs">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-rose-100 gap-2">
             <span className="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black">
-              {colIdx + 1}-bosqich: {currentColPuzzle.name}
+              {colIdx + 1}-bosqiç: {currentColPuzzle.name}
             </span>
 
             <button
               onClick={() => {
                 soundFx.playClick();
-                speakUzbek("Namunadagi ranglarni o'ng tarafdagi kataklarga bosib bir xil qiling!");
+                speakUzbek("Namunadagi ranglarni öng tarafdagi kataklarga bosib bir xil qiling!");
               }}
               className="p-2 rounded-2xl bg-rose-100 text-rose-800 flex items-center gap-1 text-xs font-bold active:scale-90 cursor-pointer"
-              title="Ovozli yo'riqnoma"
+              title="Ovozli yöriqnoma"
             >
               <Volume2 className="w-4 h-4" />
             </button>
@@ -382,7 +382,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
             {/* Target Preview */}
             <div className="flex flex-col items-center">
               <span className="text-xs font-black text-slate-600 uppercase tracking-wider mb-2">
-                Namuna (Ko'rinish)
+                Namuna (Köriniş)
               </span>
               <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-100 border-2 border-slate-300 shadow-xs">
                 {currentColPuzzle.targetColors.map((row, r) =>
@@ -425,7 +425,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
                 onClick={handleVerifyColorGrid}
                 className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-black text-base shadow-lg transition-transform active:scale-95 cursor-pointer"
               >
-                Tekshirish ⭐
+                Tekşiriş ⭐
               </button>
             ) : (
               <div className="flex flex-col items-center gap-2">
@@ -442,7 +442,7 @@ export const VisualMatrixTestView: React.FC<VisualMatrixTestViewProps> = ({
                   )}
                 </button>
                 <p className="text-xs text-slate-500 font-bold">
-                  🚀 Avtomatik keyingi mozaikaga o'tmoqda...
+                  🚀 Avtomatik keyingi mozaikaga ötmoqda...
                 </p>
               </div>
             )}

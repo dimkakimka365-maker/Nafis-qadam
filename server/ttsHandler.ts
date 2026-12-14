@@ -2,9 +2,12 @@ import path from "path";
 import fs from "fs";
 import os from "os";
 import crypto from "crypto";
-import { GoogleGenAI } from "@google/genai";
 import { EdgeTTS } from "node-edge-tts";
-import { prepareSpeechText } from "../src/utils/uzbekPhonetics";
+import {
+  VALID_GEMINI_VOICES,
+  buildSpeechStyleAndText,
+  synthesizeWithUnifiedGemini,
+} from "./geminiTtsCore";
 
 export interface TtsRequestInput {
   text?: string;
@@ -18,49 +21,50 @@ export interface TtsAudioResult {
   buffer: Buffer;
   contentType: "audio/wav" | "audio/mpeg";
   engine: "cache" | "gemini" | "edge";
+  model?: string;
 }
 
 export interface TtsFallbackResult {
   ok: false;
   reason: string;
+  retryable?: boolean;
+  quotaExhausted?: boolean;
 }
 
 export type TtsResult = TtsAudioResult | TtsFallbackResult;
 
 const MAX_CACHE_ITEMS = 900;
-const ttsCache = new Map<string, { buffer: Buffer; contentType: "audio/wav" | "audio/mpeg" }>();
+const ttsCache = new Map<string, { buffer: Buffer; contentType: "audio/wav" | "audio/mpeg"; model?: string }>();
 const inFlightRequests = new Map<string, Promise<TtsResult>>();
 
-const DISK_CACHE_DIR = path.join(os.tmpdir(), "nafas-tts-cache-v3");
+const DISK_CACHE_DIR = path.join(os.tmpdir(), "nafas-tts-cache-v5");
 try {
   fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
 } catch {
   // Ignore if tmpdir is read-only
 }
 
-const GEMINI_TTS_MODELS = [
-  "gemini-2.5-flash-preview-tts",
-  "gemini-2.5-pro-preview-tts",
-  "gemini-3.8-flash-lite-tts",
-  "gemini-3.8-flash-tts",
-] as const;
-
-const modelCooldowns = new Map<string, number>();
 let edgeTtsDisabledUntil = 0;
-let speechMetadataSupported: boolean | null = null;
 
-function createGeminiClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || !apiKey.trim()) return null;
-  return new GoogleGenAI({
-    apiKey: apiKey.trim(),
-    apiVersion: "v1beta",
-    httpOptions: {
-      headers: {
-        "User-Agent": "aistudio-build",
-      },
-    },
+// Serialize upstream Gemini TTS calls slightly so rapid clicks / Fairy Tale auto-read
+// never burst-trigger 429 and cause jarring voice changes.
+let ttsQueueTail: Promise<void> = Promise.resolve();
+let lastUpstreamCallAt = 0;
+
+function enqueueUpstream<T>(task: () => Promise<T>): Promise<T> {
+  const run = ttsQueueTail.then(async () => {
+    const gap = Date.now() - lastUpstreamCallAt;
+    if (gap < 140) {
+      await new Promise((r) => setTimeout(r, 140 - gap));
+    }
+    lastUpstreamCallAt = Date.now();
+    return task();
   });
+  ttsQueueTail = run.then(
+    () => undefined,
+    () => undefined
+  );
+  return run;
 }
 
 function getDiskCachePath(cacheKey: string): string {
@@ -86,307 +90,27 @@ function writeDiskCache(cacheKey: string, wavBuffer: Buffer) {
   fs.promises.writeFile(filePath, wavBuffer).catch(() => {});
 }
 
-function buildWavHeader(dataSize: number, sampleRate: number = 24000, numChannels: number = 1): Buffer {
-  const byteRate = sampleRate * numChannels * 2;
-  const blockAlign = numChannels * 2;
-  const chunkSize = 36 + dataSize;
-  const header = Buffer.alloc(44);
-
-  header.write("RIFF", 0);
-  header.writeUInt32LE(chunkSize, 4);
-  header.write("WAVE", 8);
-  header.write("fmt ", 12);
-  header.writeUInt32LE(16, 16);
-  header.writeUInt16LE(1, 20);
-  header.writeUInt16LE(numChannels, 22);
-  header.writeUInt32LE(sampleRate, 24);
-  header.writeUInt32LE(byteRate, 28);
-  header.writeUInt16LE(blockAlign, 32);
-  header.writeUInt16LE(16, 34);
-  header.write("data", 36);
-  header.writeUInt32LE(dataSize, 40);
-
-  return header;
-}
-
-interface ParsedPcm {
-  pcm: Buffer;
-  sampleRate: number;
-  numChannels: number;
-}
-
-function extractPcmFromAudioBuffer(rawBuffer: Buffer): ParsedPcm {
-  if (rawBuffer.length < 12 || rawBuffer.toString("ascii", 0, 4) !== "RIFF") {
-    return { pcm: rawBuffer, sampleRate: 24000, numChannels: 1 };
-  }
-
-  let sampleRate = 24000;
-  let numChannels = 1;
-  let dataChunk: Buffer | null = null;
-
-  let offset = 12;
-  while (offset + 8 <= rawBuffer.length) {
-    const chunkId = rawBuffer.toString("ascii", offset, offset + 4);
-    const chunkSize = rawBuffer.readUInt32LE(offset + 4);
-    const payloadStart = offset + 8;
-    const payloadEnd = Math.min(rawBuffer.length, payloadStart + chunkSize);
-
-    if (chunkId === "fmt " && chunkSize >= 16 && payloadEnd - payloadStart >= 16) {
-      numChannels = rawBuffer.readUInt16LE(payloadStart + 2) || 1;
-      sampleRate = rawBuffer.readUInt32LE(payloadStart + 4) || 24000;
-    } else if (chunkId === "data") {
-      dataChunk = rawBuffer.subarray(payloadStart, payloadEnd);
-    }
-
-    offset = payloadStart + chunkSize + (chunkSize % 2);
-  }
-
-  if (dataChunk && dataChunk.length >= 2) {
-    return { pcm: dataChunk, sampleRate, numChannels };
-  }
-
-  return { pcm: rawBuffer.subarray(44), sampleRate, numChannels };
-}
-
-function masterWavBuffer(rawBuffer: Buffer): Buffer {
-  const { pcm, sampleRate, numChannels } = extractPcmFromAudioBuffer(rawBuffer);
-  const totalSamples = Math.floor(pcm.length / 2);
-  if (totalSamples < sampleRate * 0.04) {
-    return Buffer.concat([buildWavHeader(pcm.length, sampleRate, numChannels), pcm]);
-  }
-
-  const samples = new Float32Array(totalSamples);
-  let mean = 0;
-  for (let i = 0; i < totalSamples; i++) {
-    const val = pcm.readInt16LE(i * 2) / 32768;
-    samples[i] = val;
-    mean += val;
-  }
-  mean /= totalSamples;
-
-  for (let i = 0; i < totalSamples; i++) {
-    samples[i] -= mean;
-  }
-
-  const silenceThreshold = 0.0065;
-  let firstActive = 0;
-  while (firstActive < totalSamples && Math.abs(samples[firstActive]) < silenceThreshold) {
-    firstActive++;
-  }
-  let lastActive = totalSamples - 1;
-  while (lastActive > firstActive && Math.abs(samples[lastActive]) < silenceThreshold) {
-    lastActive--;
-  }
-
-  if (firstActive >= lastActive) {
-    return Buffer.concat([buildWavHeader(pcm.length, sampleRate, numChannels), pcm]);
-  }
-
-  const leadPadSamples = Math.floor(sampleRate * 0.022 * numChannels);
-  const tailPadSamples = Math.floor(sampleRate * 0.065 * numChannels);
-  const startIdx = Math.max(0, firstActive - leadPadSamples);
-  const endIdx = Math.min(totalSamples - 1, lastActive + tailPadSamples);
-  const outCount = endIdx - startIdx + 1;
-
-  let activeSqSum = 0;
-  let activeCount = 0;
-  for (let i = firstActive; i <= lastActive; i++) {
-    const abs = Math.abs(samples[i]);
-    if (abs > silenceThreshold * 1.4) {
-      activeSqSum += samples[i] * samples[i];
-      activeCount++;
-    }
-  }
-
-  const activeRms = activeCount > 0 ? Math.sqrt(activeSqSum / activeCount) : 0.12;
-  const targetRms = 0.165;
-  const gain = Math.min(2.6, Math.max(0.65, targetRms / Math.max(0.03, activeRms)));
-
-  const fadeInSamples = Math.min(Math.floor(sampleRate * 0.008), Math.floor(outCount / 6));
-  const fadeOutSamples = Math.min(Math.floor(sampleRate * 0.014), Math.floor(outCount / 6));
-  const outPcm = Buffer.allocUnsafe(outCount * 2);
-
-  for (let i = 0; i < outCount; i++) {
-    let v = samples[startIdx + i] * gain;
-
-    const abs = Math.abs(v);
-    if (abs > 0.78) {
-      const sign = v < 0 ? -1 : 1;
-      const excess = abs - 0.78;
-      v = sign * (0.78 + 0.15 * Math.tanh(excess / 0.25));
-    }
-
-    if (i < fadeInSamples) {
-      v *= i / fadeInSamples;
-    } else if (i >= outCount - fadeOutSamples) {
-      v *= (outCount - 1 - i) / fadeOutSamples;
-    }
-
-    const clamped = Math.max(-0.98, Math.min(0.98, v));
-    outPcm.writeInt16LE(Math.round(clamped * 32767), i * 2);
-  }
-
-  return Buffer.concat([buildWavHeader(outPcm.length, sampleRate, numChannels), outPcm]);
-}
-
-function buildStyleAndText(
-  rawText: string,
-  lang: string,
-  rate: number
-): { cleanText: string; style: string; rateBucket: string } {
-  const cleanText = prepareSpeechText(
-    rawText,
-    lang === "ru" || lang === "en" ? lang : "uz"
-  );
-  const lower = cleanText.toLowerCase();
-  const isSlow = rate <= 0.78;
-  const rateBucket = isSlow ? "slow" : "normal";
-
-  let mood = "warm, friendly, and reassuring";
-  if (lang === "ru") {
-    if (
-      lower.includes("молодец") ||
-      lower.includes("правильно") ||
-      lower.includes("отлично") ||
-      lower.includes("поздравляем") ||
-      lower.includes("супер")
-    ) {
-      mood = "cheerful, bright, and encouraging";
-    } else if (
-      lower.includes("попробуй") ||
-      lower.includes("ошибка") ||
-      lower.includes("неправильно")
-    ) {
-      mood = "soft, comforting, and patient";
-    }
-    const pace = isSlow
-      ? "Gentle, slightly slower educational pace with crisp syllables for a young child."
-      : "Natural, crisp, studio-clear educational pace.";
-    return {
-      cleanText,
-      style: `Consistent female teacher speaking clean standard Russian with crisp diction. Tone: ${mood}. ${pace}`,
-      rateBucket,
-    };
-  }
-
-  if (lang === "en") {
-    if (
-      lower.includes("correct") ||
-      lower.includes("well done") ||
-      lower.includes("great") ||
-      lower.includes("awesome") ||
-      lower.includes("star")
-    ) {
-      mood = "cheerful, bright, and encouraging";
-    } else if (lower.includes("try again") || lower.includes("incorrect")) {
-      mood = "soft, comforting, and patient";
-    }
-    const pace = isSlow
-      ? "Gentle, slightly slower educational pace with crisp words for a young child."
-      : "Natural, crisp, studio-clear educational pace.";
-    return {
-      cleanText,
-      style: `Consistent female teacher speaking clean standard English with crisp diction. Tone: ${mood}. ${pace}`,
-      rateBucket,
-    };
-  }
-
-  if (
-    lower.includes("barakalla") ||
-    lower.includes("ofarin") ||
-    lower.includes("tabriklaymiz") ||
-    lower.includes("to'ppa-to'g'ri") ||
-    lower.includes("to'g'ri") ||
-    lower.includes("qoyil") ||
-    lower.includes("ajoyib")
-  ) {
-    mood = "cheerful, bright, and encouraging";
-  } else if (
-    lower.includes("urinib ko'r") ||
-    lower.includes("yana bir bor") ||
-    lower.includes("hechqisi yo'q") ||
-    lower.includes("o'ylab ko'r")
-  ) {
-    mood = "soft, comforting, and patient";
-  }
-
-  const pace = isSlow
-    ? "Gentle, slightly slower educational pace, articulating every Uzbek syllable clearly."
-    : "Natural, clear, well-paced educational voice with clean diction.";
-
-  return {
-    cleanText,
-    style: `Consistent female Uzbek teacher speaking pure literary Uzbek (o'zbek tili) with crisp articulation of o', g', q, x, sh, ch, ng. Tone: ${mood}. ${pace}`,
-    rateBucket,
-  };
-}
-
 function setCachedAudio(
   key: string,
   buffer: Buffer,
-  contentType: "audio/wav" | "audio/mpeg"
+  contentType: "audio/wav" | "audio/mpeg",
+  model?: string
 ) {
   if (ttsCache.size >= MAX_CACHE_ITEMS) {
     const oldest = ttsCache.keys().next().value;
     if (oldest) ttsCache.delete(oldest);
   }
-  ttsCache.set(key, { buffer, contentType });
+  ttsCache.set(key, { buffer, contentType, model });
 }
 
 export function getTtsCacheSize(): number {
   return ttsCache.size;
 }
 
-function extractInlineAudioData(response: any): string | null {
-  const parts = response?.candidates?.[0]?.content?.parts;
-  if (!Array.isArray(parts)) return null;
-  for (const part of parts) {
-    const data = part?.inlineData?.data;
-    if (typeof data === "string" && data.length > 0) {
-      return data;
-    }
-  }
-  return null;
-}
-
-async function callGeminiTtsModel(
-  ai: GoogleGenAI,
-  model: string,
-  text: string,
-  style: string,
-  voiceName: string,
-  useSpeechMetadata: boolean
-) {
-  const part: Record<string, unknown> = { text };
-  if (useSpeechMetadata && style) {
-    part.speechMetadata = { style };
-  }
-
-  return ai.models.generateContent({
-    model,
-    contents: [
-      {
-        role: "user",
-        parts: [part as any],
-      },
-    ],
-    config: {
-      responseModalities: ["AUDIO"],
-      speechConfig: {
-        voiceConfig: {
-          prebuiltVoiceConfig: {
-            voiceName,
-          },
-        },
-      },
-    },
-  });
-}
-
 async function performSynthesis(
   cleanText: string,
   style: string,
-  lang: string,
+  lang: "uz" | "ru" | "en",
   rate: number,
   geminiVoice: string,
   requestedVoice: string,
@@ -394,98 +118,60 @@ async function performSynthesis(
 ): Promise<TtsResult> {
   const diskWav = await readDiskCache(cacheKey);
   if (diskWav) {
-    setCachedAudio(cacheKey, diskWav, "audio/wav");
+    setCachedAudio(cacheKey, diskWav, "audio/wav", "disk");
     return {
       ok: true,
       buffer: diskWav,
       contentType: "audio/wav",
       engine: "cache",
+      model: "disk",
     };
   }
 
-  let lastReason = "NO_ENGINE";
-  const ai = createGeminiClient();
+  // 1. Primary Unified Voice Engine: Gemini 3.8 TTS ('Kore') via serialized queue
+  const geminiResult = await enqueueUpstream(() =>
+    synthesizeWithUnifiedGemini(cleanText, style, geminiVoice)
+  );
 
-  if (ai) {
-    for (const model of GEMINI_TTS_MODELS) {
-      const cooldownUntil = modelCooldowns.get(model) || 0;
-      if (Date.now() < cooldownUntil) {
-        lastReason = `${model}_COOLDOWN`;
-        continue;
-      }
-
-      try {
-        const tryMetadata = speechMetadataSupported !== false;
-        let response;
-        try {
-          response = await callGeminiTtsModel(
-            ai,
-            model,
-            cleanText,
-            style,
-            geminiVoice,
-            tryMetadata
-          );
-          if (tryMetadata && speechMetadataSupported === null) {
-            speechMetadataSupported = true;
-          }
-        } catch (metaErr: unknown) {
-          const metaMsg = metaErr instanceof Error ? metaErr.message : String(metaErr);
-          if (
-            tryMetadata &&
-            (metaMsg.toLowerCase().includes("speechmetadata") ||
-              metaMsg.toLowerCase().includes("unknown name"))
-          ) {
-            speechMetadataSupported = false;
-            response = await callGeminiTtsModel(
-              ai,
-              model,
-              cleanText,
-              style,
-              geminiVoice,
-              false
-            );
-          } else {
-            throw metaErr;
-          }
-        }
-
-        const base64Data = extractInlineAudioData(response);
-        if (base64Data) {
-          const rawBuffer = Buffer.from(base64Data, "base64");
-          const wavBuffer = masterWavBuffer(rawBuffer);
-
-          setCachedAudio(cacheKey, wavBuffer, "audio/wav");
-          writeDiskCache(cacheKey, wavBuffer);
-
-          return {
-            ok: true,
-            buffer: wavBuffer,
-            contentType: "audio/wav",
-            engine: "gemini",
-          };
-        }
-        lastReason = "GEMINI_EMPTY_AUDIO";
-      } catch (err: unknown) {
-        const msg = err instanceof Error ? err.message : String(err);
-        lastReason = msg.slice(0, 140);
-        const lower = msg.toLowerCase();
-        if (
-          lower.includes("429") ||
-          lower.includes("resource_exhausted") ||
-          lower.includes("quota") ||
-          lower.includes("rate-limit")
-        ) {
-          modelCooldowns.set(model, Date.now() + 4000);
-        } else if (lower.includes("not found") || lower.includes("404")) {
-          modelCooldowns.set(model, Date.now() + 60 * 60 * 1000);
-        }
-      }
-    }
-  } else {
-    lastReason = "MISSING_API_KEY";
+  if (geminiResult.ok && "wavBuffer" in geminiResult) {
+    setCachedAudio(cacheKey, geminiResult.wavBuffer, "audio/wav", geminiResult.model);
+    writeDiskCache(cacheKey, geminiResult.wavBuffer);
+    return {
+      ok: true,
+      buffer: geminiResult.wavBuffer,
+      contentType: "audio/wav",
+      engine: "gemini",
+      model: geminiResult.model,
+    };
   }
 
+  const isRetryable = "retryable" in geminiResult ? geminiResult.retryable : false;
+  const isDailyQuota =
+    "dailyQuotaExhausted" in geminiResult ? geminiResult.dailyQuotaExhausted : false;
+  let lastReason = "reason" in geminiResult ? geminiResult.reason : "GEMINI_FAILED";
+
+  // If Gemini hit a transient burst rate-limit, let the client retry briefly
+  // rather than jarring the child with a completely different robotic fallback voice.
+  if (isRetryable) {
+    return {
+      ok: false,
+      reason: lastReason,
+      retryable: true,
+    };
+  }
+
+  // If daily Free Tier quota is exhausted, skip dead 3.3s client retry loops
+  // and skip blocked Edge fallback if Edge is already known disabled.
+  if (isDailyQuota && Date.now() < edgeTtsDisabledUntil) {
+    return {
+      ok: false,
+      reason: lastReason,
+      retryable: false,
+      quotaExhausted: true,
+    };
+  }
+
+  // 2. Fallback to EdgeTTS only if API key is missing or Gemini failed non-transiently
   if (Date.now() >= edgeTtsDisabledUntil) {
     try {
       let voice = "uz-UZ-MadinaNeural";
@@ -538,7 +224,7 @@ async function performSynthesis(
     }
   }
 
-  return { ok: false, reason: lastReason };
+  return { ok: false, reason: lastReason, retryable: false };
 }
 
 export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResult> {
@@ -547,18 +233,22 @@ export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResul
     return { ok: false, reason: "EMPTY_TEXT" };
   }
 
-  const lang = input.lang === "ru" || input.lang === "en" ? input.lang : "uz";
   const rate = typeof input.rate === "number" && input.rate > 0 ? input.rate : 0.88;
-  const validVoices = ["Kore", "Aoede", "Puck", "Zephyr", "Fenrir", "Charon"];
   const requestedVoice = input.voice || "Kore";
-  const geminiVoice = validVoices.includes(requestedVoice) ? requestedVoice : "Kore";
+  const geminiVoice = (VALID_GEMINI_VOICES as readonly string[]).includes(requestedVoice)
+    ? requestedVoice
+    : "Kore";
 
-  const { cleanText, style, rateBucket } = buildStyleAndText(rawText, lang, rate);
+  const { cleanText, style, rateBucket, normalizedLang } = buildSpeechStyleAndText(
+    rawText,
+    input.lang || "uz",
+    rate
+  );
   if (!cleanText) {
     return { ok: false, reason: "EMPTY_TEXT" };
   }
 
-  const cacheKey = `v3::${lang}::${geminiVoice}::${rateBucket}::${cleanText}`;
+  const cacheKey = `v5::${normalizedLang}::${geminiVoice}::${rateBucket}::${cleanText}`;
   const cached = ttsCache.get(cacheKey);
   if (cached) {
     return {
@@ -566,6 +256,7 @@ export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResul
       buffer: cached.buffer,
       contentType: cached.contentType,
       engine: "cache",
+      model: cached.model,
     };
   }
 
@@ -577,7 +268,7 @@ export async function synthesizeSpeech(input: TtsRequestInput): Promise<TtsResul
   const job = performSynthesis(
     cleanText,
     style,
-    lang,
+    normalizedLang,
     rate,
     geminiVoice,
     requestedVoice,

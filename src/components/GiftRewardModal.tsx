@@ -141,7 +141,7 @@ export const GiftRewardModal: React.FC<GiftRewardModalProps> = ({
             boxShadow: `0 22px 0px ${currentGift.shadowHex}, 0 35px 60px rgba(0,0,0,0.5)`,
           }}
           className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 rounded-[52px] sm:rounded-[68px] border-6 sm:border-8 border-white flex items-center justify-center active:scale-95 transition-all cursor-pointer animate-pop-bounce relative group select-none"
-          title="Sovg'ani bosing va tabrikni eshiting!"
+          title="Sovğani bosing va tabrikni eşiting!"
         >
           {/* Subtle glossy 3D shine effect */}
           <div className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/35 to-transparent rounded-t-[46px] sm:rounded-t-[60px] pointer-events-none" />
@@ -160,7 +160,7 @@ export const GiftRewardModal: React.FC<GiftRewardModalProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/25 hover:bg-white/40 text-white font-black text-xs sm:text-sm backdrop-blur-md border border-white/40 shadow-lg active:scale-95 transition-all cursor-pointer"
           >
             <Volume2 className="w-4 h-4 text-yellow-300" />
-            <span>{childName || 'Bolajon'} uchun ovozli rag'batlantirish 🔊</span>
+            <span>{childName || 'Bolajon'} uçun ovozli rağbatlantiriş 🔊</span>
           </button>
         </div>
 

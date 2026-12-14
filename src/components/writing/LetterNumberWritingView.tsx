@@ -39,12 +39,12 @@ interface LetterNumberWritingViewProps {
 
 // 6 Fun Magic Pen Colors for Kids
 const PEN_COLORS = [
-  { id: 'blue', hex: '#2563EB', name: "Ko'k" },
+  { id: 'blue', hex: '#2563EB', name: "Kök" },
   { id: 'red', hex: '#DC2626', name: 'Qizil' },
-  { id: 'green', hex: '#059669', name: 'Yashil' },
-  { id: 'purple', hex: '#7C3AED', name: 'Binafsha' },
+  { id: 'green', hex: '#059669', name: 'Yaşil' },
+  { id: 'purple', hex: '#7C3AED', name: 'Binafşa' },
   { id: 'amber', hex: '#D97706', name: 'Sariq' },
-  { id: 'pink', hex: '#DB2777', name: 'Pushti' },
+  { id: 'pink', hex: '#DB2777', name: 'Puşti' },
 ];
 
 export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = ({
@@ -303,7 +303,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
             ? 'Молодец! Ты выучил все буквы! Теперь переходим к цифрам!'
             : lang === 'en'
             ? 'Awesome! You learned all the letters! Now let us learn numbers!'
-            : "Barakalla! Barcha harflarni muvaffaqiyatli yozib bo'ldingiz! Endi sonlarni o'rganamiz!";
+            : "Barakalla! Barça harflarni muvaffaqiyatli yozib böldingiz! Endi sonlarni örganamiz!";
         speakLanguage(praiseMsg, lang as SupportedSpeechLang);
       } else {
         // Completed numbers -> auto advance to letters!
@@ -314,7 +314,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
             ? 'Отлично! Ты выучил все цифры! Теперь переходим к буквам!'
             : lang === 'en'
             ? 'Super! You learned all numbers! Now let us learn letters!'
-            : "Ajoyib! Barcha sonlarni o'rganib chiqdingiz! Harflar qismiga o'tamiz!";
+            : "Ajoyib! Barça sonlarni örganib çiqdingiz! Harflar qismiga ötamiz!";
         speakLanguage(praiseMsg, lang as SupportedSpeechLang);
       }
     }
@@ -385,7 +385,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
         }`}
       >
         <span className="text-base sm:text-lg">📖</span>
-        <span className="whitespace-nowrap">Katta so'zlar</span>
+        <span className="whitespace-nowrap">Katta sözlar</span>
       </button>
 
       <button
@@ -407,7 +407,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
         }`}
       >
         <span className="text-base sm:text-lg">🔤</span>
-        <span className="whitespace-nowrap">Bo'g'inlar</span>
+        <span className="whitespace-nowrap">Böğinlar</span>
       </button>
 
       <button
@@ -429,7 +429,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
         }`}
       >
         <span className="text-base sm:text-lg">➕</span>
-        <span className="whitespace-nowrap">Qo'shish</span>
+        <span className="whitespace-nowrap">Qöşiş</span>
       </button>
     </div>
   );
@@ -531,7 +531,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                 }`}
               >
                 <span>🇺🇿</span>
-                <span>O'zbek</span>
+                <span>Özbek</span>
               </button>
 
               <button
@@ -644,7 +644,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <PenTool className="w-4 h-4" />
-              <span>Yozish</span>
+              <span>Yoziş</span>
             </button>
 
             <button
@@ -666,7 +666,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>O'qish</span>
+              <span>Öqiş</span>
             </button>
 
             <button
@@ -688,7 +688,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
-              <span>Barchasi</span>
+              <span>Barçasi</span>
             </button>
           </div>
         </div>
@@ -792,10 +792,10 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     boxShadow: '0 4px 0px #D49206',
                   }}
                   className="px-3.5 py-2 rounded-2xl text-white font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all active:translate-y-1 cursor-pointer border border-white/60"
-                  title="Ovozli eshitish"
+                  title="Ovozli eşitiş"
                 >
                   <Volume2 className="w-4 h-4 text-white animate-pulse" />
-                  <span className="hidden sm:inline">Eshitish</span>
+                  <span className="hidden sm:inline">Eşitiş</span>
                 </button>
 
                 <button
@@ -900,12 +900,12 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     {evalResult === 'correct' ? (
                       <>
                         <CheckCircle2 className="w-6 h-6 text-white shrink-0 animate-bounce" />
-                        <span>{feedbackMessage || "To'g'ri! Barakalla! ⭐ +2 🎁 Yangi Sovg'a!"}</span>
+                        <span>{feedbackMessage || "Töğri! Barakalla! ⭐ +2 🎁 Yangi Sovğa!"}</span>
                       </>
                     ) : (
                       <>
                         <XCircle className="w-6 h-6 text-white shrink-0 animate-pulse" />
-                        <span>{feedbackMessage || "Xato! Qaytadan urinib ko'r!"}</span>
+                        <span>{feedbackMessage || "Xato! Qaytadan urinib kör!"}</span>
                       </>
                     )}
                   </div>
@@ -923,7 +923,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     className="px-5 py-2.5 rounded-2xl text-white font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all active:translate-y-1 cursor-pointer border border-white/60"
                   >
                     <RotateCcw className="w-4 h-4 text-white" />
-                    <span>Tozalash</span>
+                    <span>Tozalaş</span>
                   </button>
 
                   {/* Tekshirish Button */}
@@ -936,7 +936,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     className="px-7 py-2.5 rounded-2xl text-white font-black text-sm sm:text-base flex items-center gap-2 transition-all active:translate-y-1 cursor-pointer border border-white/60 hover:brightness-105"
                   >
                     <Sparkles className="w-5 h-5 text-white animate-spin" />
-                    <span>Tekshirish</span>
+                    <span>Tekşiriş</span>
                   </button>
 
                   {/* Keyingisi Button if correct */}
@@ -1006,7 +1006,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                     className="mt-5 px-7 py-3 rounded-full text-slate-800 font-black text-sm sm:text-base flex items-center gap-2 border border-slate-200 transition-all active:translate-y-1 cursor-pointer hover:bg-amber-50"
                   >
                     <Volume2 className="w-5 h-5 text-orange-500 animate-pulse" />
-                    <span>Eshitish</span>
+                    <span>Eşitiş</span>
                   </button>
                 </div>
 
@@ -1050,7 +1050,7 @@ export const LetterNumberWritingView: React.FC<LetterNumberWritingViewProps> = (
                   className="text-xs font-black text-indigo-600 hover:text-indigo-800 cursor-pointer flex items-center gap-1"
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
-                  <span>Barchasi</span>
+                  <span>Barçasi</span>
                 </button>
               </div>
 

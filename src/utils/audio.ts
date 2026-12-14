@@ -490,9 +490,29 @@ export const DEFAULT_SPEECH_RATE = 0.88;
 
 // In-memory + IndexedDB audio cache for instant repeat playback across sessions and sections
 const MAX_CLIENT_AUDIO_CACHE = 300;
-const IDB_NAME = 'nafas_tts_audio_db_v2';
+const IDB_NAME = 'nafas_tts_audio_db_v5';
 const IDB_STORE = 'clips';
 const MAX_IDB_CLIPS = 350;
+
+// Clean up any stale/inconsistent v1-v4 audio caches in the browser
+if (typeof window !== 'undefined' && 'indexedDB' in window) {
+  try {
+    [
+      'nafas_tts_audio_db_v1',
+      'nafas_tts_audio_db_v2',
+      'nafas_tts_audio_db_v3',
+      'nafas_tts_audio_db_v4',
+    ].forEach((oldDb) => {
+      try {
+        window.indexedDB.deleteDatabase(oldDb);
+      } catch {
+        // Ignore cleanup errors
+      }
+    });
+  } catch {
+    // Ignore
+  }
+}
 
 const clientAudioCache = new Map<string, string>();
 let activeAudio: HTMLAudioElement | null = null;
@@ -631,8 +651,10 @@ export type SupportedSpeechLang = 'uz' | 'ru' | 'en';
 let cachedVoices: SpeechSynthesisVoice[] = [];
 function getVoicesSafe(): SpeechSynthesisVoice[] {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
-  if (cachedVoices.length > 0) return cachedVoices;
-  cachedVoices = window.speechSynthesis.getVoices();
+  const latest = window.speechSynthesis.getVoices();
+  if (latest.length > 0) {
+    cachedVoices = latest;
+  }
   return cachedVoices;
 }
 
@@ -640,6 +662,32 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   window.speechSynthesis.onvoiceschanged = () => {
     cachedVoices = window.speechSynthesis.getVoices();
   };
+}
+
+function pickPreferredVoice(
+  voices: SpeechSynthesisVoice[],
+  langPrefixes: string[],
+  preferredFemaleNames: string[]
+): SpeechSynthesisVoice | undefined {
+  const candidates = voices.filter((v) =>
+    langPrefixes.some((p) => v.lang.toLowerCase().startsWith(p))
+  );
+  if (candidates.length === 0) return undefined;
+
+  const maleHints = ['tolga', 'dmitry', 'pavel', 'yuri', 'alex', 'daniel', 'david', 'mark', 'george', 'male', 'erkak'];
+  const scoreVoice = (v: SpeechSynthesisVoice): number => {
+    const name = v.name.toLowerCase();
+    let score = 0;
+    if (name.includes('google')) score += 40;
+    if (name.includes('natural') || name.includes('online') || name.includes('neural')) score += 35;
+    if (preferredFemaleNames.some((hint) => name.includes(hint))) score += 30;
+    if (name.includes('female') || name.includes('woman')) score += 20;
+    if (maleHints.some((hint) => name.includes(hint))) score -= 50;
+    if (!v.localService) score += 10;
+    return score;
+  };
+
+  return [...candidates].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
 }
 
 export const speakWithWebSpeech = (
@@ -687,23 +735,23 @@ export const speakWithWebSpeech = (
 
     if (lang === 'ru') {
       utterance.lang = 'ru-RU';
-      const ruVoice = voices.find((v) => v.lang.startsWith('ru'));
+      const ruVoice = pickPreferredVoice(voices, ['ru'], ['milena', 'svetlana', 'irina', 'dariya', 'katya']);
       if (ruVoice) {
         utterance.voice = ruVoice;
         utterance.lang = ruVoice.lang || 'ru-RU';
       }
     } else if (lang === 'en') {
       utterance.lang = 'en-US';
-      const enVoice = voices.find((v) => v.lang.startsWith('en'));
+      const enVoice = pickPreferredVoice(voices, ['en'], ['jenny', 'samantha', 'aria', 'zira', 'karen', 'victoria']);
       if (enVoice) {
         utterance.voice = enVoice;
         utterance.lang = enVoice.lang || 'en-US';
       }
     } else {
-      const uzVoice = voices.find((v) => v.lang.startsWith('uz') || v.lang.includes('UZ'));
-      const trVoice = voices.find((v) => v.lang.startsWith('tr') || v.lang.includes('TR'));
-      const azVoice = voices.find((v) => v.lang.startsWith('az'));
-      const ruVoice = voices.find((v) => v.lang.startsWith('ru'));
+      const uzVoice = pickPreferredVoice(voices, ['uz'], ['madina']);
+      const trVoice = pickPreferredVoice(voices, ['tr'], ['emel', 'yelda', 'türkçe']);
+      const azVoice = pickPreferredVoice(voices, ['az'], ['banu']);
+      const ruVoice = pickPreferredVoice(voices, ['ru'], ['milena', 'svetlana', 'irina']);
       const defaultVoice = voices.find((v) => v.default);
 
       if (uzVoice) {
@@ -833,7 +881,7 @@ export const speakLanguage = async (
   const thisRequestId = currentSpeechRequestId;
 
   const rateBucket = rate <= 0.78 ? 'slow' : 'normal';
-  const cacheKey = `v2::${lang}::${unifiedVoice}::${rateBucket}::${text}`;
+  const cacheKey = `v5::${lang}::${unifiedVoice}::${rateBucket}::${text}`;
 
   // 1a. Instant playback from in-memory cache
   const cachedUrl = clientAudioCache.get(cacheKey);
@@ -846,7 +894,7 @@ export const speakLanguage = async (
   // 1b. Persistent IndexedDB cache across reloads
   const persistedBlob = await readPersistentAudio(cacheKey);
   if (thisRequestId !== currentSpeechRequestId) return;
-  if (persistedBlob) {
+  if (persistedBlob && persistedBlob.size > 128) {
     const persistedUrl = URL.createObjectURL(persistedBlob);
     setClientCachedAudio(cacheKey, persistedUrl);
     const stillActive = await waitForChimeClear(thisRequestId);
@@ -854,50 +902,92 @@ export const speakLanguage = async (
     return playAudioUrl(persistedUrl);
   }
 
-  // 2. Fetch server-side Unified Neural Voice
-  const controller = new AbortController();
-  ttsAbortController = controller;
+  // Short debounce before hitting network so rapid card-flipping never wastes TTS quota;
+  // cached clips above play instantaneously in 0ms.
+  await new Promise((r) => setTimeout(r, 140));
+  if (thisRequestId !== currentSpeechRequestId) return;
 
-  try {
-    const res = await fetch('/api/tts', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        text,
-        lang,
-        voice: unifiedVoice,
-        rate,
-      }),
-    });
-
+  // 2. Fetch server-side Unified Neural Voice (with clean retry on transient 429 bursts)
+  for (let attempt = 0; attempt < 3; attempt++) {
     if (thisRequestId !== currentSpeechRequestId) return;
 
-    if (res.ok) {
-      const contentType = res.headers.get('content-type');
-      if (contentType && contentType.includes('audio')) {
-        const blob = await res.blob();
-        if (thisRequestId !== currentSpeechRequestId) return;
-        const audioUrl = URL.createObjectURL(blob);
-        setClientCachedAudio(cacheKey, audioUrl);
-        writePersistentAudio(cacheKey, blob);
-
-        const stillActive = await waitForChimeClear(thisRequestId);
-        if (!stillActive) return;
-        return playAudioUrl(audioUrl);
+    const controller = new AbortController();
+    ttsAbortController = controller;
+    let timedOut = false;
+    const timeoutId = setTimeout(() => {
+      timedOut = true;
+      try {
+        controller.abort();
+      } catch {
+        // Ignore
       }
-    }
-  } catch (err: unknown) {
-    if ((err as { name?: string })?.name === 'AbortError' || thisRequestId !== currentSpeechRequestId) {
-      return;
+    }, 14500);
+
+    try {
+      const res = await fetch('/api/tts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        signal: controller.signal,
+        body: JSON.stringify({
+          text,
+          lang,
+          voice: unifiedVoice,
+          rate,
+        }),
+      });
+      clearTimeout(timeoutId);
+
+      if (thisRequestId !== currentSpeechRequestId) return;
+
+      if (res.ok) {
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('audio')) {
+          const blob = await res.blob();
+          if (thisRequestId !== currentSpeechRequestId) return;
+          if (blob.size > 128) {
+            const audioUrl = URL.createObjectURL(blob);
+            setClientCachedAudio(cacheKey, audioUrl);
+            writePersistentAudio(cacheKey, blob);
+
+            const stillActive = await waitForChimeClear(thisRequestId);
+            if (!stillActive) return;
+            return playAudioUrl(audioUrl);
+          }
+        } else if (contentType.includes('json')) {
+          const payload = (await res.json().catch(() => null)) as {
+            retryable?: boolean;
+            quotaExhausted?: boolean;
+          } | null;
+          if (payload?.quotaExhausted) {
+            break;
+          }
+          if (payload?.retryable && attempt < 2) {
+            await new Promise((r) => setTimeout(r, attempt === 0 ? 1400 : 2500));
+            continue;
+          }
+        }
+      }
+      break;
+    } catch (err: unknown) {
+      clearTimeout(timeoutId);
+      if (thisRequestId !== currentSpeechRequestId) {
+        return;
+      }
+      if ((err as { name?: string })?.name === 'AbortError' && !timedOut) {
+        return;
+      }
+      if (attempt < 2) {
+        await new Promise((r) => setTimeout(r, 500));
+        continue;
+      }
     }
   }
 
   if (thisRequestId !== currentSpeechRequestId) return;
 
-  // 3. Fallback to client-side Web Speech API if offline
+  // 3. Fallback to client-side Web Speech API only if offline / API unavailable
   const stillActive = await waitForChimeClear(thisRequestId);
   if (!stillActive) return;
   return speakWithWebSpeech(text, lang, rate);

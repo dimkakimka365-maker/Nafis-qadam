@@ -27,9 +27,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Bola',
         syllablesText: 'Bo - la',
-        voiceReading: "Bo, la. Bola so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Bo, la. Bola sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Мама',
@@ -56,9 +56,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Olma',
         syllablesText: 'Ol - ma',
-        voiceReading: "Ol, ma. Olma so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Ol, ma. Olma sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Рыба',
@@ -85,9 +85,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Dada',
         syllablesText: 'Da - da',
-        voiceReading: "Da, da. Dada so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Da, da. Dada sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Папа',
@@ -114,9 +114,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Ona',
         syllablesText: 'O - na',
-        voiceReading: "O, na. Ona so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "O, na. Ona sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Каша',
@@ -143,9 +143,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Baliq',
         syllablesText: 'Ba - liq',
-        voiceReading: "Ba, liq. Baliq so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Ba, liq. Baliq sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Луна',
@@ -172,9 +172,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Kitob',
         syllablesText: 'Ki - tob',
-        voiceReading: "Ki, tob. Kitob so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Ki, tob. Kitob sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Книга',
@@ -194,16 +194,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_mushuk',
-    word: 'MUSHUK',
-    syllables: ['MU', 'SHUK'],
+    word: 'MUŞUK',
+    syllables: ['MU', 'ŞUK'],
     emoji: '🐱',
     languages: {
       uz: {
-        wordName: 'Mushuk',
-        syllablesText: 'Mu - shuk',
-        voiceReading: "Mu, shuk. Mushuk so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Muşuk',
+        syllablesText: 'Mu - şuk',
+        voiceReading: "Mu, şuk. Muşuk sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Котик',
@@ -223,16 +223,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_quyosh',
-    word: 'QUYOSH',
-    syllables: ['QU', 'YOSH'],
+    word: 'QUYOŞ',
+    syllables: ['QU', 'YOŞ'],
     emoji: '☀️',
     languages: {
       uz: {
-        wordName: 'Quyosh',
-        syllablesText: 'Qu - yosh',
-        voiceReading: "Qu, yosh. Quyosh so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Quyoş',
+        syllablesText: 'Qu - yoş',
+        voiceReading: "Qu, yoş. Quyoş sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Солнце',
@@ -252,16 +252,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_qiz',
-    word: 'QIZCHA',
-    syllables: ['QIZ', 'CHA'],
+    word: 'QIZÇA',
+    syllables: ['QIZ', 'ÇA'],
     emoji: '👧',
     languages: {
       uz: {
-        wordName: 'Qizcha',
-        syllablesText: 'Qiz - cha',
-        voiceReading: "Qiz, cha. Qizcha so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Qizça',
+        syllablesText: 'Qiz - ça',
+        voiceReading: "Qiz, ça. Qizça sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Девочка',
@@ -288,9 +288,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Ayiq',
         syllablesText: 'A - yiq',
-        voiceReading: "A, yiq. Ayiq so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "A, yiq. Ayiq sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Мишка',
@@ -317,9 +317,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Tulki',
         syllablesText: 'Tul - ki',
-        voiceReading: "Tul, ki. Tulki so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Tul, ki. Tulki sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Лиса',
@@ -339,16 +339,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_kuchuk',
-    word: 'KUCHUK',
-    syllables: ['KU', 'CHUK'],
+    word: 'KUÇUK',
+    syllables: ['KU', 'ÇUK'],
     emoji: '🐶',
     languages: {
       uz: {
-        wordName: 'Kuchuk',
-        syllablesText: 'Ku - chuk',
-        voiceReading: "Ku, chuk. Kuchuk so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Kuçuk',
+        syllablesText: 'Ku - çuk',
+        voiceReading: "Ku, çuk. Kuçuk sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Щенок',
@@ -375,9 +375,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Filvoy',
         syllablesText: 'Fil - voy',
-        voiceReading: "Fil, voy. Filvoy so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Fil, voy. Filvoy sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Слоник',
@@ -397,16 +397,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_sher',
-    word: 'SHERCHA',
-    syllables: ['SHER', 'CHA'],
+    word: 'ŞERÇA',
+    syllables: ['ŞER', 'ÇA'],
     emoji: '🦁',
     languages: {
       uz: {
-        wordName: 'Shercha',
-        syllablesText: 'Sher - cha',
-        voiceReading: "Sher, cha. Shercha so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Şerça',
+        syllablesText: 'Şer - ça',
+        voiceReading: "Şer, ça. Şerça sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Львёнок',
@@ -433,9 +433,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Quyon',
         syllablesText: 'Qu - yon',
-        voiceReading: "Qu, yon. Quyon so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Qu, yon. Quyon sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Зайчик',
@@ -462,9 +462,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Qalam',
         syllablesText: 'Qa - lam',
-        voiceReading: "Qa, lam. Qalam so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Qa, lam. Qalam sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Ручка',
@@ -491,9 +491,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Bulut',
         syllablesText: 'Bu - lut',
-        voiceReading: "Bu, lut. Bulut so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Bu, lut. Bulut sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Тучка',
@@ -520,9 +520,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Yulduz',
         syllablesText: 'Yul - duz',
-        voiceReading: "Yul, duz. Yulduz so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Yul, duz. Yulduz sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Звезда',
@@ -549,9 +549,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Gulzor',
         syllablesText: 'Gul - zor',
-        voiceReading: "Gul, zor. Gulzor so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Gul, zor. Gulzor sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Цветок',
@@ -578,9 +578,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Anor',
         syllablesText: 'A - nor',
-        voiceReading: "A, nor. Anor so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "A, nor. Anor sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Гранат',
@@ -607,9 +607,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Nonvoy',
         syllablesText: 'Non - voy',
-        voiceReading: "Non, voy. Nonvoy so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Non, voy. Nonvoy sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Хлебушек',
@@ -629,16 +629,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_sharik',
-    word: 'SHARIK',
-    syllables: ['SHA', 'RIK'],
+    word: 'ŞARIK',
+    syllables: ['ŞA', 'RIK'],
     emoji: '🎈',
     languages: {
       uz: {
-        wordName: 'Sharik',
-        syllablesText: 'Sha - rik',
-        voiceReading: "Sha, rik. Sharik so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Şarik',
+        syllablesText: 'Şa - rik',
+        voiceReading: "Şa, rik. Şarik sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Шарик',
@@ -665,9 +665,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Daraxt',
         syllablesText: 'Da - raxt',
-        voiceReading: "Da, raxt. Daraxt so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Da, raxt. Daraxt sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Дерево',
@@ -687,16 +687,16 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
   },
   {
     id: 'syl_mashina',
-    word: 'MASHINA',
-    syllables: ['MA', 'SHI', 'NA'],
+    word: 'MAŞINA',
+    syllables: ['MA', 'ŞI', 'NA'],
     emoji: '🚗',
     languages: {
       uz: {
-        wordName: 'Mashina',
-        syllablesText: 'Ma - shi - na',
-        voiceReading: "Ma, shi, na. Mashina so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        wordName: 'Maşina',
+        syllablesText: 'Ma - şi - na',
+        voiceReading: "Ma, şi, na. Maşina sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Машина',
@@ -723,9 +723,9 @@ export const SYLLABLE_WORDS: SyllableWord[] = [
       uz: {
         wordName: 'Kapalak',
         syllablesText: 'Ka - pa - lak',
-        voiceReading: "Ka, pa, lak. Kapalak so'zi!",
-        correctFeedback: "To'g'ri! Barakalla!",
-        wrongFeedback: "Xato! Qaytadan urinib ko'r!",
+        voiceReading: "Ka, pa, lak. Kapalak sözi!",
+        correctFeedback: "Töğri! Barakalla!",
+        wrongFeedback: "Xato! Qaytadan urinib kör!",
       },
       ru: {
         wordName: 'Бабочка',
@@ -789,9 +789,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [2, 3, 1],
     languages: {
       uz: {
-        speechPrompt: "Bitta olmaga yana bitta olma qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Birga birni qo'shsak ikki bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Bitta olmaga yana bitta olma qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Birga birni qöşsak ikki böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'К одному яблоку прибавить одно яблоко, сколько будет?',
@@ -815,9 +815,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [3, 4, 2],
     languages: {
       uz: {
-        speechPrompt: "Ikkita yulduzchaga bitta yulduzcha qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Ikkiga birni qo'shsak uch bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Ikkita yulduzçaga bitta yulduzça qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Ikkiga birni qöşsak uç böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'К двум звёздочкам прибавить одну звёздочку, сколько будет?',
@@ -841,9 +841,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [3, 4, 5],
     languages: {
       uz: {
-        speechPrompt: "Ikkita mashinaga ikkita mashina qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Ikkiga ikkini qo'shsak to'rt bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Ikkita maşinaga ikkita maşina qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Ikkiga ikkini qöşsak tört böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'К двум машинкам прибавить две машинки, сколько будет?',
@@ -867,9 +867,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [5, 4, 6],
     languages: {
       uz: {
-        speechPrompt: "Uchta sharga ikkita shar qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Uchga ikkini qo'shsak besh bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Uçta şarga ikkita şar qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Uçga ikkini qöşsak beş böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'К трём шарикам прибавить два шарика, сколько будет?',
@@ -893,9 +893,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [2, 1, 3],
     languages: {
       uz: {
-        speechPrompt: "Uchta o'rdakdan bittasi uchib ketsa, nechta qoladi?",
-        correctFeedback: "To'g'ri! Uchdan birni ayirsak ikki qoladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Uçta ördakdan bittasi uçib ketsa, neçta qoladi?",
+        correctFeedback: "Töğri! Uçdan birni ayirsak ikki qoladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'Из трёх уточек одна улетела, сколько осталось?',
@@ -919,9 +919,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [1, 2, 3],
     languages: {
       uz: {
-        speechPrompt: "To'rtta shirinlikdan ikkitasini yesak, nechta qoladi?",
-        correctFeedback: "To'g'ri! To'rtdan ikkini ayirsak ikki qoladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Törtta şirinlikdan ikkitasini yesak, neçta qoladi?",
+        correctFeedback: "Töğri! Törtdan ikkini ayirsak ikki qoladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'Из четырёх конфеток съели две, сколько осталось?',
@@ -945,9 +945,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [4, 3, 5],
     languages: {
       uz: {
-        speechPrompt: 'Beshta guldan bittasini olsak, nechta qoladi?',
-        correctFeedback: "To'g'ri! Beshdan birni ayirsak to'rt qoladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: 'Beşta guldan bittasini olsak, neçta qoladi?',
+        correctFeedback: "Töğri! Beşdan birni ayirsak tört qoladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'Из пяти цветочков убрали один, сколько осталось?',
@@ -971,9 +971,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [8, 7, 9],
     languages: {
       uz: {
-        speechPrompt: "Beshta quyonchaga uchta quyoncha qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Beshga uchni qo'shsak sakkiz bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Beşta quyonçaga uçta quyonça qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Beşga uçni qöşsak sakkiz böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'К пяти зайчикам прибавить три зайчика, сколько будет?',
@@ -997,9 +997,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [2, 3, 4],
     languages: {
       uz: {
-        speechPrompt: 'Beshta mushukchadan ikkitasi ketdi, nechta qoldi?',
-        correctFeedback: "To'g'ri! Beshdan ikkini ayirsak uch qoladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: 'Beşta muşukçadan ikkitasi ketdi, neçta qoldi?',
+        correctFeedback: "Töğri! Beşdan ikkini ayirsak uç qoladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'Из пяти котиков два убежали, сколько осталось?',
@@ -1023,9 +1023,9 @@ export const MATH_PROBLEMS: MathProblem[] = [
     options: [9, 10, 8],
     languages: {
       uz: {
-        speechPrompt: "Beshga beshni qo'shsak, nechta bo'ladi?",
-        correctFeedback: "To'g'ri! Beshga beshni qo'shsak o'n bo'ladi!",
-        wrongFeedback: "Xato! Qaytadan sanab ko'r!",
+        speechPrompt: "Beşga beşni qöşsak, neçta böladi?",
+        correctFeedback: "Töğri! Beşga beşni qöşsak ön böladi!",
+        wrongFeedback: "Xato! Qaytadan sanab kör!",
       },
       ru: {
         speechPrompt: 'Пять плюс пять, сколько будет?',

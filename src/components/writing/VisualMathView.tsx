@@ -104,7 +104,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
           ? 'Молодец! Ты правильно решил все примеры! Держи подарок!'
           : lang === 'en'
           ? 'Awesome! You solved all math problems correctly! Here is your gift!'
-          : "Barakalla! Barcha misollarni muvaffaqiyatli yechib bo'ldingiz! Sizga sovg'a berildi!";
+          : "Barakalla! Barça misollarni muvaffaqiyatli yeçib böldingiz! Sizga sovğa berildi!";
       speakLanguage(finishSpeech, lang as SupportedSpeechLang);
       setActiveIdx(0);
     }
@@ -142,7 +142,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
             </button>
           ) : (
             <div className="flex items-center gap-1.5 text-emerald-900 font-black text-sm whitespace-nowrap shrink-0">
-              <span>Qo'shish & Ayirish</span>
+              <span>Qöşiş & Ayiriş</span>
             </div>
           )}
 
@@ -211,7 +211,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
-              Barchasi
+              Barçasi
             </button>
 
             <button
@@ -227,7 +227,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
               }`}
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Qo'shish</span>
+              <span>Qöşiş</span>
             </button>
 
             <button
@@ -243,7 +243,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
               }`}
             >
               <Minus className="w-3.5 h-3.5" />
-              <span>Ayirish</span>
+              <span>Ayiriş</span>
             </button>
           </div>
         </div>
@@ -263,7 +263,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
               }`}
             >
               <span>🇺🇿</span>
-              <span>O'zbek</span>
+              <span>Özbek</span>
             </button>
 
             <button
@@ -334,7 +334,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
               className="px-3.5 py-1.5 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-2xs transition-transform active:scale-95 cursor-pointer"
             >
               <Volume2 className="w-4 h-4 text-amber-600 animate-pulse" />
-              <span>Eshitish 🔊</span>
+              <span>Eşitiş 🔊</span>
             </button>
 
             <button
@@ -449,7 +449,7 @@ export const VisualMathView: React.FC<VisualMathViewProps> = ({
           {/* Big Tactile Answer Options */}
           <div className="mt-6 flex flex-col items-center">
             <p className="text-xs sm:text-sm font-bold text-slate-500 mb-3">
-              To'g'ri javobni tanlang:
+              Töğri javobni tanlang:
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">

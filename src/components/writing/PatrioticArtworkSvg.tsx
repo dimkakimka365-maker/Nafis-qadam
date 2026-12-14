@@ -40,7 +40,7 @@ export const PatrioticArtworkSvg: React.FC<PatrioticArtworkSvgProps> = ({
         viewBox="0 0 320 220"
         className={className}
         role="img"
-        aria-label="O'zbekiston Bayrog'i"
+        aria-label="Özbekiston Bayroği"
       >
         <defs>
           <linearGradient id={poleGradId} x1="0" y1="0" x2="1" y2="0">
@@ -197,7 +197,7 @@ export const PatrioticArtworkSvg: React.FC<PatrioticArtworkSvgProps> = ({
       viewBox="0 0 260 260"
       className={className}
       role="img"
-      aria-label="O'zbekiston Gerbi"
+      aria-label="Özbekiston Gerbi"
     >
       <defs>
         <linearGradient id={goldId} x1="0" y1="0" x2="1" y2="1">
@@ -560,7 +560,7 @@ export const PatrioticArtworkSvg: React.FC<PatrioticArtworkSvgProps> = ({
           fontWeight="900"
           fill={s8 ? '#78350F' : '#64748B'}
         >
-          O'ZBEKISTON
+          ÖZBEKISTON
         </text>
       </g>
     </svg>

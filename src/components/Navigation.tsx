@@ -5,18 +5,20 @@ import { soundFx, speakUzbek } from '../utils/audio';
 interface NavigationProps {
   currentSection: SectionType;
   onSelectSection: (section: SectionType) => void;
+  isGamesLocked?: boolean;
 }
 
 export const Navigation: React.FC<NavigationProps> = ({
   currentSection,
   onSelectSection,
+  isGamesLocked = false,
 }) => {
   const tabs = [
     {
       id: 'lessons' as SectionType,
       title: 'Rasmlar',
       emoji: '🎨',
-      voicePrompt: "Rasmlar bo'limi!",
+      voicePrompt: "Rasmlar bölimi!",
       activeStyle:
         'bg-gradient-to-b from-rose-400 via-pink-500 to-rose-600 border-2 border-rose-300 border-b-[6px] border-b-rose-700 shadow-[0_6px_0_#9f1239,0_10px_20px_rgba(225,29,72,0.35)] text-white',
       inactiveStyle:
@@ -44,9 +46,9 @@ export const Navigation: React.FC<NavigationProps> = ({
     },
     {
       id: 'games' as SectionType,
-      title: "O'yinlar",
-      emoji: '🎮',
-      voicePrompt: "O'yinlar!",
+      title: isGamesLocked ? "Öyinlar 🔒" : "Öyinlar",
+      emoji: isGamesLocked ? '🔒' : '🎮',
+      voicePrompt: isGamesLocked ? "Bugungi vaqt tugadi! Öyinlar qulflandi!" : "Öyinlar!",
       activeStyle:
         'bg-gradient-to-b from-amber-400 via-orange-500 to-amber-600 border-2 border-amber-300 border-b-[6px] border-b-amber-800 shadow-[0_6px_0_#9a3412,0_10px_20px_rgba(249,115,22,0.35)] text-white',
       inactiveStyle:

@@ -120,7 +120,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
         onTaskProgress?.();
         const successSpeech =
           lang === 'uz'
-            ? `To'g'ri! Barakalla! ${langDetail.wordName} so'zi hosil bo'ldi!`
+            ? `Töğri! Barakalla! ${langDetail.wordName} sözi hosil böldi!`
             : lang === 'ru'
             ? `Правильно! Молодец! Получилось слово ${langDetail.wordName}!`
             : `Correct! Well done! Word ${langDetail.wordName}!`;
@@ -136,7 +136,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
         recordTopicAttempt('reading_syllables', false, langDetail.wordName);
         const wrongSpeech =
           lang === 'uz'
-            ? "Xato! Qaytadan urinib ko'r!"
+            ? "Xato! Qaytadan urinib kör!"
             : lang === 'ru'
             ? 'Неправильно! Попробуй ещё раз!'
             : 'Incorrect! Try again!';
@@ -168,7 +168,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
           ? 'Молодец! Ты собрал все слова! Держи новый подарок!'
           : lang === 'en'
           ? 'Awesome! You assembled all words! Here is your new gift!'
-          : "Barakalla! Barcha so'zlarni muvaffaqiyatli yig'dingiz! Yangi sovg'a berildi!";
+          : "Barakalla! Barça sözlarni muvaffaqiyatli yiğdingiz! Yangi sovğa berildi!";
       speakLanguage(finishSpeech, lang as SupportedSpeechLang);
       setActiveIdx(0);
     }
@@ -202,7 +202,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
           ) : (
             <div className="flex items-center gap-1.5 text-indigo-950 font-black text-sm sm:text-base">
               <span className="text-xl">📖</span>
-              <span>Bo'g'inlab O'qish</span>
+              <span>Böğinlab Öqiş</span>
             </div>
           )}
 
@@ -220,7 +220,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
               }`}
             >
               <span>🇺🇿</span>
-              <span>O'zbek</span>
+              <span>Özbek</span>
             </button>
 
             <button
@@ -268,7 +268,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>O'qish</span>
+              <span>Öqiş</span>
             </button>
 
             <button
@@ -283,7 +283,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
               }`}
             >
               <Puzzle className="w-3.5 h-3.5" />
-              <span>So'zni Yig'ish</span>
+              <span>Sözni Yiğiş</span>
             </button>
           </div>
         </div>
@@ -296,14 +296,14 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
           <button
             onClick={handlePrev}
             className="p-2.5 rounded-2xl bg-gradient-to-b from-white to-slate-100 border border-slate-200 border-b-[3px] border-b-slate-300 text-slate-800 transition-transform active:translate-y-0.5 active:border-b active:shadow-none cursor-pointer"
-            title="Oldingi so'z"
+            title="Oldingi söz"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
 
           <div className="text-center">
             <span className="text-xs font-bold text-indigo-500 uppercase tracking-wider">
-              {activeIdx + 1} / {SYLLABLE_WORDS.length} So'z
+              {activeIdx + 1} / {SYLLABLE_WORDS.length} Söz
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-slate-800">
               {langDetail.wordName}
@@ -313,7 +313,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
           <button
             onClick={handleNext}
             className="p-2.5 rounded-2xl bg-gradient-to-b from-indigo-500 to-indigo-600 border border-indigo-400 border-b-[3px] border-b-indigo-800 text-white transition-transform active:translate-y-0.5 active:border-b active:shadow-none cursor-pointer"
-            title="Keyingi so'z"
+            title="Keyingi söz"
           >
             <ArrowRight className="w-5 h-5" />
           </button>
@@ -333,7 +333,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
             </div>
 
             <p className="mt-3 text-xs sm:text-sm font-bold text-slate-500">
-              Bo'g'inlarni barmog'ingiz bilan bosing va ovozini eshiting:
+              Böğinlarni barmoğingiz bilan bosing va ovozini eşiting:
             </p>
 
             {/* Syllable Blocks Display (3D Colorful Bricks) */}
@@ -393,7 +393,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
               className="mt-6 px-8 py-3.5 rounded-3xl bg-gradient-to-b from-amber-400 via-orange-500 to-amber-600 border-2 border-amber-300 border-b-[6px] border-b-amber-800 shadow-[0_6px_0_#9a3412,0_10px_20px_rgba(249,115,22,0.35)] text-white font-black text-base sm:text-lg flex items-center gap-2.5 transition-transform active:translate-y-1 active:border-b-2 active:shadow-none cursor-pointer"
             >
               <Volume2 className="w-6 h-6 animate-pulse" />
-              <span>Ovozli eshitish 🔊</span>
+              <span>Ovozli eşitiş 🔊</span>
             </button>
           </div>
         )}
@@ -412,14 +412,14 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
             </div>
 
             <h4 className="mt-2 text-sm sm:text-base font-bold text-purple-900">
-              Bo'g'inlarni to'g'ri tartibda bosing:
+              Böğinlarni töğri tartibda bosing:
             </h4>
 
             {/* Drop Slots (Assembled so far) */}
             <div className="mt-4 flex items-center justify-center gap-2 min-h-[64px] p-2 rounded-2xl bg-slate-50 border-2 border-dashed border-indigo-200">
               {assembledSyllables.length === 0 ? (
                 <span className="text-xs sm:text-sm font-bold text-slate-400">
-                  Bo'g'inlarni pastdan tanlang...
+                  Böğinlarni pastdan tanlang...
                 </span>
               ) : (
                 assembledSyllables.map((syl, i) => (
@@ -498,7 +498,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
                 className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-xs sm:text-sm flex items-center gap-1.5 transition-transform active:scale-95 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Qayta boshlash</span>
+                <span>Qayta boşlaş</span>
               </button>
 
               {evalResult === 'correct' && (
@@ -506,7 +506,7 @@ export const SyllablesReadingView: React.FC<SyllablesReadingViewProps> = ({
                   onClick={handleNext}
                   className="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm sm:text-base flex items-center gap-1.5 shadow-md transition-transform active:scale-95 cursor-pointer animate-bounce-gentle"
                 >
-                  <span>Keyingi so'z ➔</span>
+                  <span>Keyingi söz ➔</span>
                 </button>
               )}
             </div>

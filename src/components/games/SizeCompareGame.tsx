@@ -43,7 +43,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
       recordTopicAttempt('shapes', true, `${item.name}`);
       setIsPassed(true);
       confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
-      const praise = currentLevel.target === 'big' ? `To'g'ri! ${item.name} ancha KATTA!` : `Ofarin! ${item.name} ancha KICHIK!`;
+      const praise = currentLevel.target === 'big' ? `Töğri! ${item.name} ança KATTA!` : `Ofarin! ${item.name} ança KIÇIK!`;
       setFeedback(praise);
       speakUzbek(praise);
       onEarnStars(2);
@@ -56,12 +56,12 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
           onAwardGift?.();
           const childName = userProfile?.firstName || 'Bolajon';
           playAchievementVoice('game', childName);
-        }, 700);
+        }, 2500);
       }
     } else {
       soundFx.playGentleRetry();
-      recordTopicAttempt('shapes', false, `Katta-kichik: ${item.name}`);
-      const retryText = currentLevel.target === 'big' ? 'Bu kichikroq. Kattasini tanlab ko\'ring!' : 'Bu kattaroq. Kichigini tanlang!';
+      recordTopicAttempt('shapes', false, `Katta-kiçik: ${item.name}`);
+      const retryText = currentLevel.target === 'big' ? 'Bu kiçikroq. Kattasini tanlab köring!' : 'Bu kattaroq. Kiçigini tanlang!';
       setFeedback(retryText);
       speakUzbek(retryText);
     }
@@ -92,7 +92,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
           <button
             onClick={onBack}
             className="p-2 sm:px-3 sm:py-1.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-sm flex items-center gap-1 transition-transform active:scale-95"
-            title="Chiqish"
+            title="Çiqiş"
           >
             <ArrowLeft className="w-5 h-5 text-slate-700" />
           </button>
@@ -130,7 +130,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
 
         <button
           onClick={() => handleSpeak(currentLevel.voicePrompt)}
-          title="Ovozli eshitish"
+          title="Ovozli eşitiş"
           className="p-2 rounded-2xl bg-emerald-100 text-emerald-700 hover:bg-emerald-200 active:scale-90 transition-transform"
         >
           <Volume2 className="w-5 h-5" />
@@ -217,10 +217,10 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
                 <span>⭐</span>
               </div>
               <h3 className="text-xl font-black text-slate-800 mb-1">
-                Barakalla! Barcha o'lchamlarni to'g'ri topdingiz!
+                Barakalla! Barça ölçamlarni töğri topdingiz!
               </h3>
               <p className="text-sm font-black text-amber-700 mb-3">
-                Siz yangi sovg'a bilan taqdirlandingiz!
+                Siz yangi sovğa bilan taqdirlandingiz!
               </p>
               <div className="flex flex-col sm:flex-row gap-2.5 items-center justify-center">
                 <button
@@ -231,7 +231,7 @@ export const SizeCompareGame: React.FC<SizeCompareGameProps> = ({
                   className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-pink-500 hover:from-amber-500 hover:to-pink-600 text-white font-black text-base inline-flex items-center justify-center gap-2 shadow-lg ring-3 ring-amber-300 animate-bounce-gentle transition-transform active:scale-95"
                 >
                   <Sparkles className="w-5 h-5" />
-                  <span>🎁 Sovg'ani Olish!</span>
+                  <span>🎁 Sovğani Oliş!</span>
                 </button>
                 <button
                   onClick={() => {

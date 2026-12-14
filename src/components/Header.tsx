@@ -57,10 +57,10 @@ export const Header: React.FC<HeaderProps> = ({
       onUpdateAvatar?.(compressed);
       soundFx.playSuccess();
       confetti({ particleCount: 50, spread: 60, origin: { y: 0.15 } });
-      speakUzbek("Profil rasmingiz yangilandi! Juda chiroyli!");
+      speakUzbek("Profil rasmingiz yangilandi! Juda çiroyli!");
     } catch (err: any) {
       soundFx.playGentleRetry();
-      speakUzbek(err?.message || "Rasmni yuklashda xatolik yuz berdi");
+      speakUzbek(err?.message || "Rasmni yuklaşda xatolik yuz berdi");
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = '';
     }
@@ -68,12 +68,12 @@ export const Header: React.FC<HeaderProps> = ({
 
   const handleStarsClick = () => {
     soundFx.playStar();
-    speakUzbek(`${stars} ta yulduzcha to'plandi! Barakalla!`);
+    speakUzbek(`${stars} ta yulduzça töplandi! Barakalla!`);
   };
 
   const handleGiftsClick = () => {
     soundFx.playSuccess();
-    speakUzbek(`${totalGifts} ta sovg'angiz bor! Qani, sandiqni ochamiz!`);
+    speakUzbek(`${totalGifts} ta sovğangiz bor! Qani, sandiqni oçamiz!`);
     onOpenGifts();
   };
 
@@ -120,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={handleProfileClick}
               className="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 border-2 border-white shadow-[0_4px_0_#b45309,0_8px_16px_rgba(180,83,9,0.25)] flex items-center justify-center p-0.5 group-hover:scale-105 active:scale-95 transition-transform overflow-hidden cursor-pointer"
-              title="Profil va rasmni ko'rish"
+              title="Profil va rasmni köriş"
             >
               <div className="absolute inset-x-0 top-0 h-1/2 bg-white/30 rounded-t-2xl pointer-events-none z-10" />
               <AnimalCharacterGraphic
@@ -139,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({
                 fileInputRef.current?.click();
               }}
               className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-tr from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white border-2 border-white shadow-md flex items-center justify-center transition-transform hover:scale-115 active:scale-95 cursor-pointer z-20"
-              title="Galereyadan yangi rasm yuklash / almashtirish"
+              title="Galereyadan yangi rasm yuklaş / almaştiriş"
             >
               <Camera className="w-3.5 h-3.5" />
             </button>
@@ -149,14 +149,14 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={handleProfileClick}
             className="hidden xs:block text-left group cursor-pointer"
-            title="Profilni ochish"
+            title="Profilni oçiş"
           >
             <span className="text-sm sm:text-base font-black text-slate-900 tracking-tight group-hover:text-amber-700 transition-colors block leading-tight">
               {displayName}
             </span>
             {age && (
               <p className="text-[10px] sm:text-xs font-bold text-amber-800 leading-tight">
-                {age} yosh
+                {age} yoş
               </p>
             )}
           </button>
@@ -165,7 +165,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={handleProfileClick}
             className="px-2 sm:px-2.5 py-1.5 rounded-2xl bg-gradient-to-b from-amber-50 via-amber-100 to-amber-200 hover:from-amber-100 hover:to-amber-300 border-2 border-amber-300 border-b-[4px] border-b-amber-500 text-amber-950 font-black text-xs flex items-center gap-1 shadow-[0_3px_0_#d97706] active:translate-y-1 active:border-b-2 active:shadow-none transition-all cursor-pointer"
-            title="Bolajon profilini ko'rish va o'zgartirish"
+            title="Bolajon profilini köriş va özgartiriş"
           >
             <Edit3 className="w-3.5 h-3.5 text-amber-700" />
             <span className="hidden sm:inline">Profil</span>
@@ -178,8 +178,8 @@ export const Header: React.FC<HeaderProps> = ({
               className="px-2 sm:px-2.5 py-1.5 rounded-2xl bg-gradient-to-b from-sky-50 via-sky-100 to-sky-200 hover:from-sky-100 hover:to-sky-300 border-2 border-sky-300 border-b-[4px] border-b-sky-500 text-sky-950 font-black text-xs flex items-center gap-1 shadow-[0_3px_0_#0284c7] active:translate-y-1 active:border-b-2 active:shadow-none transition-all cursor-pointer"
               title={
                 currentBgTheme === 'candy'
-                  ? "Shirinlik qasri foni faol (Osmon foniga o'tish)"
-                  : "Sehrli osmon foni faol (Qasr foniga o'tish)"
+                  ? "Şirinlik qasri foni faol (Osmon foniga ötiş)"
+                  : "Sehrli osmon foni faol (Qasr foniga ötiş)"
               }
             >
               <span className="text-sm">
@@ -202,7 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
             title={
               isDiplomaUnlocked
-                ? 'Diplom tayyor! Ochish uchun bosing'
+                ? 'Diplom tayyor! Oçiş uçun bosing'
                 : "Kunlik vazifalar va diplom holati"
             }
           >
@@ -220,7 +220,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={handleStarsClick}
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-2xl bg-gradient-to-b from-amber-300 via-yellow-400 to-amber-500 border-2 border-yellow-200 border-b-[4px] border-b-amber-600 text-amber-950 font-black text-xs sm:text-sm shadow-[0_3px_0_#b45309] active:translate-y-1 active:border-b-2 active:shadow-none transition-all cursor-pointer"
-            title="Yulduzchalaringiz soni"
+            title="Yulduzçalaringiz soni"
           >
             <span className="text-base sm:text-lg animate-gentle-wiggle">⭐</span>
             <span className="drop-shadow-xs">{stars}</span>
@@ -230,7 +230,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             onClick={handleGiftsClick}
             className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-2xl bg-gradient-to-b from-rose-400 via-pink-500 to-rose-600 border-2 border-pink-200 border-b-[4px] border-b-rose-700 text-white font-black text-xs sm:text-sm shadow-[0_3px_0_#9f1239] active:translate-y-1 active:border-b-2 active:shadow-none hover:scale-102 transition-all cursor-pointer"
-            title="Sehrli Sovg'alar Sandig'ini ochish"
+            title="Sehrli Sovğalar Sandiğini oçiş"
           >
             <span className="text-base sm:text-lg animate-bounce-gentle">🎁</span>
             <span className="bg-white/25 px-1.5 py-0.5 rounded-lg text-white font-black">
@@ -243,13 +243,13 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => {
               onToggleSound();
               if (soundEnabled) {
-                speakUzbek("Ovoz o'chirildi");
+                speakUzbek("Ovoz öçirildi");
               } else {
                 soundFx.playSuccess();
                 speakUzbek("Ovoz yoqildi");
               }
             }}
-            title={soundEnabled ? "Ovozni o'chirish" : "Ovozni yoqish"}
+            title={soundEnabled ? "Ovozni öçiriş" : "Ovozni yoqiş"}
             className={`w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center transition-all cursor-pointer active:translate-y-1 active:border-b-2 active:shadow-none ${
               soundEnabled
                 ? 'bg-gradient-to-b from-emerald-50 via-emerald-100 to-emerald-200 border-2 border-emerald-300 border-b-[4px] border-b-emerald-500 text-emerald-800 shadow-[0_3px_0_#059669]'

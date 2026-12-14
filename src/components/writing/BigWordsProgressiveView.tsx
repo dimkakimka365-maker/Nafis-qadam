@@ -25,6 +25,7 @@ interface BigWordsProgressiveViewProps {
 export interface WordItem {
   id: string;
   word: string;
+  spokenWord?: string;
   syllables: string[];
   letters: string[];
   emoji: string;
@@ -47,8 +48,8 @@ export interface WordLevel {
 export const BIG_WORDS_LEVELS: WordLevel[] = [
   {
     levelNum: 1,
-    title: '1-bosqich: Boshlang\'ich So\'zlar (3-4 harf)',
-    subtitle: 'Eng sodda, issiq va sevimli so\'zlarni harflardan yig\'ing',
+    title: '1-bosqiç: Boşlanğiç Sözlar (3-4 harf)',
+    subtitle: 'Eng sodda, issiq va sevimli sözlarni harflardan yiğing',
     badge: '🌱 Oson',
     difficulty: '3-4 harfli',
     words: [
@@ -69,8 +70,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['O', 'TA'],
         letters: ['O', 'T', 'A'],
         emoji: '👨',
-        voice: 'Ota! Har bir farzandning suyangan tog\'i!',
-        meaning: 'G\'amxo\'r padarimiz',
+        voice: 'Ota! Har bir farzandning suyangan toği!',
+        meaning: 'Ğamxör padarimiz',
         colorHex: '#388DFF',
         shadowHex: '#1764D1',
       },
@@ -80,8 +81,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['NON'],
         letters: ['N', 'O', 'N'],
         emoji: '🍞',
-        voice: 'Non! Dasturxonimiz ko\'rki, muqaddas rizqimiz!',
-        meaning: 'Eng ulug\' ne\'mat',
+        voice: 'Non! Dasturxonimiz körki, muqaddas rizqimiz!',
+        meaning: 'Eng uluğ ne\'mat',
         colorHex: '#FFBE26',
         shadowHex: '#D49206',
       },
@@ -102,8 +103,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['GUL'],
         letters: ['G', 'U', 'L'],
         emoji: '🌸',
-        voice: 'Gul! Bahorda ifor sochuvchi chiroyli g\'unsha!',
-        meaning: 'Go\'zal iforli o\'simlik',
+        voice: 'Gul! Bahorda ifor soçuvçi çiroyli ğunşa!',
+        meaning: 'Gözal iforli ösimlik',
         colorHex: '#EC4899',
         shadowHex: '#DB2777',
       },
@@ -113,19 +114,19 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['BO', 'LA'],
         letters: ['B', 'O', 'L', 'A'],
         emoji: '🧒',
-        voice: 'Bola! Quvnoq, aqlli va sho\'x bolajon!',
-        meaning: 'Shirin jajji farzand',
+        voice: 'Bola! Quvnoq, aqlli va şöx bolajon!',
+        meaning: 'Şirin jajji farzand',
         colorHex: '#10B981',
         shadowHex: '#059669',
       },
       {
         id: 'w1-quyosh',
-        word: 'QUYOSH',
-        syllables: ['QU', 'YOSH'],
-        letters: ['Q', 'U', 'Y', 'O', 'S', 'H'],
+        word: 'QUYOŞ',
+        syllables: ['QU', 'YOŞ'],
+        letters: ['Q', 'U', 'Y', 'O', 'Ş'],
         emoji: '☀️',
-        voice: 'Quyosh! Osmondan nur va iliqlik sochuvchi yulduz!',
-        meaning: 'Yerga hayot beruvchi yulduz',
+        voice: 'Quyoş! Osmondan nur va iliqlik soçuvçi yulduz!',
+        meaning: 'Yerga hayot beruvçi yulduz',
         colorHex: '#F59E0B',
         shadowHex: '#D97706',
       },
@@ -135,8 +136,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['DA', 'RAXT'],
         letters: ['D', 'A', 'R', 'A', 'X', 'T'],
         emoji: '🌳',
-        voice: 'Daraxt! Katta yashil barglari bor tabiat boyligi!',
-        meaning: 'Soya va meva beruvchi dov-daraxt',
+        voice: 'Daraxt! Katta yaşil barglari bor tabiat boyligi!',
+        meaning: 'Soya va meva beruvçi dov-daraxt',
         colorHex: '#14B8A6',
         shadowHex: '#0F766E',
       },
@@ -144,9 +145,9 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
   },
   {
     levelNum: 2,
-    title: '2-bosqich: Maktab va Bilim So\'zlari (5-6 harf)',
-    subtitle: 'Maktab, kitob, qalam va qiziqarli o\'quv qurollari',
-    badge: '📚 O\'rta',
+    title: '2-bosqiç: Maktab va Bilim Sözlari (5-6 harf)',
+    subtitle: 'Maktab, kitob, qalam va qiziqarli öquv qurollari',
+    badge: '📚 Örta',
     difficulty: '5-6 harfli',
     words: [
       {
@@ -155,7 +156,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['MAK', 'TAB'],
         letters: ['M', 'A', 'K', 'T', 'A', 'B'],
         emoji: '🏫',
-        voice: 'Maktab! Bilim va ma\'rifat o\'rganiladigan maskan!',
+        voice: 'Maktab! Bilim va ma\'rifat örganiladigan maskan!',
         meaning: 'Ilm maskani',
         colorHex: '#8B5CF6',
         shadowHex: '#7C3AED',
@@ -166,7 +167,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['KI', 'TOB'],
         letters: ['K', 'I', 'T', 'O', 'B'],
         emoji: '📖',
-        voice: 'Kitob! Insonning eng yaqin va dono sirdoshi!',
+        voice: 'Kitob! Insonning eng yaqin va dono sirdoşi!',
         meaning: 'Bilim xazinasi',
         colorHex: '#3B82F6',
         shadowHex: '#2563EB',
@@ -177,7 +178,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['QA', 'LAM'],
         letters: ['Q', 'A', 'L', 'A', 'M'],
         emoji: '✏️',
-        voice: 'Qalam! Chiroyli yozadigan va rasm chizadigan vosita!',
+        voice: 'Qalam! Çiroyli yozadigan va rasm çizadigan vosita!',
         meaning: 'Yozuv quroli',
         colorHex: '#F59E0B',
         shadowHex: '#D97706',
@@ -195,23 +196,23 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
       },
       {
         id: 'w2-shamol',
-        word: 'SHAMOL',
-        syllables: ['SHA', 'MOL'],
-        letters: ['S', 'H', 'A', 'M', 'O', 'L'],
+        word: 'ŞAMOL',
+        syllables: ['ŞA', 'MOL'],
+        letters: ['Ş', 'A', 'M', 'O', 'L'],
         emoji: '💨',
-        voice: 'Shamol! Havoni tozalab esuvchi yoqimli epkin!',
+        voice: 'Şamol! Havoni tozalab esuvçi yoqimli epkin!',
         meaning: 'Havo oqimi',
         colorHex: '#06B6D4',
         shadowHex: '#0891B2',
       },
       {
         id: 'w2-qushcha',
-        word: 'QUSHCHA',
-        syllables: ['QUSH', 'CHA'],
-        letters: ['Q', 'U', 'S', 'H', 'C', 'H', 'A'],
+        word: 'QUŞÇA',
+        syllables: ['QUŞ', 'ÇA'],
+        letters: ['Q', 'U', 'Ş', 'Ç', 'A'],
         emoji: '🐦',
-        voice: 'Qushcha! Osmonda chug\'urlab uchuvchi mitti sayroqi jonivor!',
-        meaning: 'Sayroqi qush',
+        voice: 'Quşça! Osmonda çuğurlab uçuvçi mitti sayroqi jonivor!',
+        meaning: 'Sayroqi quş',
         colorHex: '#EC4899',
         shadowHex: '#DB2777',
       },
@@ -221,7 +222,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['KA', 'MA', 'LAK'],
         letters: ['K', 'A', 'M', 'A', 'L', 'A', 'K'],
         emoji: '🌈',
-        voice: 'Kamalak! Yomg\'irdan so\'ng osmonda paydo bo\'luvchi 7 rang jilosi!',
+        voice: 'Kamalak! Yomğirdan söng osmonda paydo böluvçi 7 rang jilosi!',
         meaning: 'Yetti rangli kamalak',
         colorHex: '#6366F1',
         shadowHex: '#4F46E5',
@@ -232,7 +233,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['TA', 'BI', 'AT'],
         letters: ['T', 'A', 'B', 'I', 'A', 'T'],
         emoji: '🏞️',
-        voice: 'Tabiat! Tog\'lar, o\'rmonlar, daryolar va jonivorlar olami!',
+        voice: 'Tabiat! Toğlar, örmonlar, daryolar va jonivorlar olami!',
         meaning: 'Atrofimizdagi jonli dunyo',
         colorHex: '#14B8A6',
         shadowHex: '#0F766E',
@@ -241,18 +242,19 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
   },
   {
     levelNum: 3,
-    title: '3-bosqich: Katta va Go\'zal So\'zlar (7-8 harf)',
-    subtitle: 'Samarqand, O\'qituvchi, Navro\'z va aziz do\'stlik',
-    badge: '🌟 Katta so\'zlar',
+    title: '3-bosqiç: Katta va Gözal Sözlar (7-8 harf)',
+    subtitle: 'Samarqand, Öqituvçi, Navröz va aziz döstlik',
+    badge: '🌟 Katta sözlar',
     difficulty: '7-8 harfli',
     words: [
       {
         id: 'w3-oqituvchi',
-        word: 'OQITUVCHI',
-        syllables: ['O', 'QI', 'TUV', 'CHI'],
-        letters: ['O', 'Q', 'I', 'T', 'U', 'V', 'C', 'H', 'I'],
+        word: 'ÖQITUVÇI',
+        spokenWord: 'Öqituvçi',
+        syllables: ['Ö', 'QI', 'TUV', 'ÇI'],
+        letters: ['Ö', 'Q', 'I', 'T', 'U', 'V', 'Ç', 'I'],
         emoji: '👩‍🏫',
-        voice: 'O\'qituvchi! Bizga harflar, sonlar va hayot ilmini o\'rgatuvchi muallim!',
+        voice: 'Öqituvçi! Bizga harflar, sonlar va hayot ilmini örgatuvçi muallim!',
         meaning: 'Mehribon ustoz',
         colorHex: '#FF5376',
         shadowHex: '#D92348',
@@ -263,29 +265,31 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['SA', 'MAR', 'QAND'],
         letters: ['S', 'A', 'M', 'A', 'R', 'Q', 'A', 'N', 'D'],
         emoji: '🕌',
-        voice: 'Samarqand! Ming yillik tarixga ega ko\'hna va go\'zal shahrimiz!',
-        meaning: 'Tarixiy ko\'rkam shahar',
+        voice: 'Samarqand! Ming yillik tarixga ega köhna va gözal şahrimiz!',
+        meaning: 'Tarixiy körkam şahar',
         colorHex: '#388DFF',
         shadowHex: '#1764D1',
       },
       {
         id: 'w3-dostlik',
-        word: 'DOSTLIK',
-        syllables: ['DOST', 'LIK'],
-        letters: ['D', 'O', 'S', 'T', 'L', 'I', 'K'],
+        word: 'DÖSTLIK',
+        spokenWord: 'Döstlik',
+        syllables: ['DÖST', 'LIK'],
+        letters: ['D', 'Ö', 'S', 'T', 'L', 'I', 'K'],
         emoji: '🤝',
-        voice: 'Do\'stlik! Samimiy, ahil va vafodor bo\'lish insoniy fazilati!',
+        voice: 'Döstlik! Samimiy, ahil va vafodor böliş insoniy fazilati!',
         meaning: 'Vafodorlik va ahillik',
         colorHex: '#10B981',
         shadowHex: '#059669',
       },
       {
         id: 'w3-navroz',
-        word: 'NAVROZ',
-        syllables: ['NAV', 'ROZ'],
-        letters: ['N', 'A', 'V', 'R', 'O', 'Z'],
+        word: 'NAVRÖZ',
+        spokenWord: 'Navröz',
+        syllables: ['NAV', 'RÖZ'],
+        letters: ['N', 'A', 'V', 'R', 'Ö', 'Z'],
         emoji: '🌾',
-        voice: 'Navro\'z! Bahoriy yangi kun, sumalaklar va shodiyona bayrami!',
+        voice: 'Navröz! Bahoriy yangi kun, sumalaklar va şodiyona bayrami!',
         meaning: 'Bahoriy milliy bayram',
         colorHex: '#FFBE26',
         shadowHex: '#D49206',
@@ -297,7 +301,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         letters: ['K', 'A', 'P', 'A', 'L', 'A', 'K'],
         emoji: '🦋',
         voice: 'Kapalak! Qanotlari rang-barang nafis jonivor!',
-        meaning: 'Gullar uzra uchuvchi jonzot',
+        meaning: 'Gullar uzra uçuvçi jonzot',
         colorHex: '#8B5CF6',
         shadowHex: '#7C3AED',
       },
@@ -307,8 +311,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['YUL', 'DUZ', 'LAR'],
         letters: ['Y', 'U', 'L', 'D', 'U', 'Z', 'L', 'A', 'R'],
         emoji: '✨',
-        voice: 'Yulduzlar! Tungi osmonda nur taratuvchi milliardlab yulduzlar!',
-        meaning: 'Osmondagi charog\'on nurlar',
+        voice: 'Yulduzlar! Tungi osmonda nur taratuvçi milliardlab yulduzlar!',
+        meaning: 'Osmondagi çaroğon nurlar',
         colorHex: '#F59E0B',
         shadowHex: '#D97706',
       },
@@ -318,19 +322,19 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['TAR', 'VUZ'],
         letters: ['T', 'A', 'R', 'V', 'U', 'Z'],
         emoji: '🍉',
-        voice: 'Tarvuz! Qip-qizil va shirin yozgi poliz mevasi!',
-        meaning: 'Shirin sharbati bor meva',
+        voice: 'Tarvuz! Qip-qizil va şirin yozgi poliz mevasi!',
+        meaning: 'Şirin şarbati bor meva',
         colorHex: '#EC4899',
         shadowHex: '#DB2777',
       },
       {
         id: 'w3-shaftoli',
-        word: 'SHAFTOLI',
-        syllables: ['SHAF', 'TO', 'LI'],
-        letters: ['S', 'H', 'A', 'F', 'T', 'O', 'L', 'I'],
+        word: 'ŞAFTOLI',
+        syllables: ['ŞAF', 'TO', 'LI'],
+        letters: ['Ş', 'A', 'F', 'T', 'O', 'L', 'I'],
         emoji: '🍑',
-        voice: 'Shaftoli! Yumshoq, xushbo\'y va asaldek shirin meva!',
-        meaning: 'Xushbo\'y meva',
+        voice: 'Şaftoli! Yumşoq, xuşböy va asaldek şirin meva!',
+        meaning: 'Xuşböy meva',
         colorHex: '#F97316',
         shadowHex: '#C2410C',
       },
@@ -338,18 +342,19 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
   },
   {
     levelNum: 4,
-    title: '4-bosqich: Murakkab & Ilmiy So\'zlar (9-12 harf)',
-    subtitle: 'O\'zbekiston, Kosmonavt, Texnologiya va Koinot sirlari',
+    title: '4-bosqiç: Murakkab & Ilmiy Sözlar (9-12 harf)',
+    subtitle: 'Özbekiston, Kosmonavt, Texnologiya va Koinot sirlari',
     badge: '🚀 Murakkab',
     difficulty: '9-12 harfli',
     words: [
       {
         id: 'w4-ozbekiston',
-        word: 'OZBEKISTON',
-        syllables: ['OZ', 'BE', 'KIS', 'TON'],
-        letters: ['O', 'Z', 'B', 'E', 'K', 'I', 'S', 'T', 'O', 'N'],
+        word: 'ÖZBEKISTON',
+        spokenWord: 'Özbekiston',
+        syllables: ['ÖZ', 'BE', 'KIS', 'TON'],
+        letters: ['Ö', 'Z', 'B', 'E', 'K', 'I', 'S', 'T', 'O', 'N'],
         emoji: '🇺🇿',
-        voice: 'O\'zbekiston! Biz tug\'ilib o\'sgan muqaddas, tinch va go\'zal vatanimiz!',
+        voice: 'Özbekiston! Biz tuğilib ösgan muqaddas, tinç va gözal vatanimiz!',
         meaning: 'Bizning aziz Vatanimiz',
         colorHex: '#388DFF',
         shadowHex: '#1764D1',
@@ -360,8 +365,8 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['KOS', 'MO', 'NAVT'],
         letters: ['K', 'O', 'S', 'M', 'O', 'N', 'A', 'V', 'T'],
         emoji: '🧑‍🚀',
-        voice: 'Kosmonavt! Raketada koinotga uchib, fazoni tadqiq qiluvchi jasur inson!',
-        meaning: 'Fazo tadqiqotchisi',
+        voice: 'Kosmonavt! Raketada koinotga uçib, fazoni tadqiq qiluvçi jasur inson!',
+        meaning: 'Fazo tadqiqotçisi',
         colorHex: '#8B5CF6',
         shadowHex: '#7C3AED',
       },
@@ -371,7 +376,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['SAY', 'YO', 'RA', 'LAR'],
         letters: ['S', 'A', 'Y', 'Y', 'O', 'R', 'A', 'L', 'A', 'R'],
         emoji: '🪐',
-        voice: 'Sayyoralar! Quyosh atrofida aylanuvchi ulkan osmon jismlari!',
+        voice: 'Sayyoralar! Quyoş atrofida aylanuvçi ulkan osmon jismlari!',
         meaning: 'Koinotdagi ulkan jismlar',
         colorHex: '#F59E0B',
         shadowHex: '#D97706',
@@ -393,18 +398,18 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['MA', 'TE', 'MA', 'TI', 'KA'],
         letters: ['M', 'A', 'T', 'E', 'M', 'A', 'T', 'I', 'K', 'A'],
         emoji: '🧮',
-        voice: 'Matematika! Sonlar, shakllar va aniq hisob-kitoblar fani!',
-        meaning: 'Fanlar podshosi',
+        voice: 'Matematika! Sonlar, şakllar va aniq hisob-kitoblar fani!',
+        meaning: 'Fanlar podşosi',
         colorHex: '#FF5376',
         shadowHex: '#D92348',
       },
       {
         id: 'w4-dunyoqarash',
-        word: 'DUNYOQARASH',
-        syllables: ['DUN', 'YO', 'QA', 'RASH'],
-        letters: ['D', 'U', 'N', 'Y', 'O', 'Q', 'A', 'R', 'A', 'S', 'H'],
+        word: 'DUNYOQARAŞ',
+        syllables: ['DUN', 'YO', 'QA', 'RAŞ'],
+        letters: ['D', 'U', 'N', 'Y', 'O', 'Q', 'A', 'R', 'A', 'Ş'],
         emoji: '🌍',
-        voice: 'Dunyoqarash! Tevarak-atrofni keng, teran va go\'zal tushunish qobiliyati!',
+        voice: 'Dunyoqaraş! Tevarak-atrofni keng, teran va gözal tuşuniş qobiliyati!',
         meaning: 'Keng ong va idrok',
         colorHex: '#06B6D4',
         shadowHex: '#0891B2',
@@ -415,7 +420,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['KU', 'TUB', 'XO', 'NA'],
         letters: ['K', 'U', 'T', 'U', 'B', 'X', 'O', 'N', 'A'],
         emoji: '🏛️',
-        voice: 'Kutubxona! Minglab qimmatbaho kitoblar jamlangan ma\'rifat koshonasi!',
+        voice: 'Kutubxona! Minglab qimmatbaho kitoblar jamlangan ma\'rifat koşonasi!',
         meaning: 'Kitoblar saroyi',
         colorHex: '#EC4899',
         shadowHex: '#DB2777',
@@ -426,7 +431,7 @@ export const BIG_WORDS_LEVELS: WordLevel[] = [
         syllables: ['AS', 'TRO', 'NO', 'MI', 'YA'],
         letters: ['A', 'S', 'T', 'R', 'O', 'N', 'O', 'M', 'I', 'Y', 'A'],
         emoji: '🔭',
-        voice: 'Astronomiya! Yulduzlar, kometalar va galaktikalarni o\'rganuvchi koinot fani!',
+        voice: 'Astronomiya! Yulduzlar, kometalar va galaktikalarni örganuvçi koinot fani!',
         meaning: 'Koinot ilmi',
         colorHex: '#6366F1',
         shadowHex: '#4F46E5',
@@ -501,7 +506,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
     const pool = [...currentWord.letters];
     // Add extra decoy letter on levels >= 2
     if (currentLevelIdx >= 1) {
-      const DECOYS = ['A', 'O', 'I', 'E', 'B', 'M', 'R', 'T', 'L', 'S'];
+      const DECOYS = ['A', 'O', 'Ö', 'I', 'E', 'B', 'M', 'R', 'T', 'L', 'S', 'Ş', 'Ç', 'Ğ'];
       const extraLetter = DECOYS[Math.floor(Math.random() * DECOYS.length)];
       pool.push(extraLetter);
     }
@@ -560,13 +565,16 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
           return next;
         });
 
-        speakUzbek(`Barakalla! To'g'ri: ${currentWord.word}! ${currentWord.meaning}!`);
+        const spoken =
+          currentWord.spokenWord ||
+          currentWord.word.charAt(0).toUpperCase() + currentWord.word.slice(1).toLowerCase();
+        speakUzbek(`Barakalla! Töğri: ${spoken}! ${currentWord.meaning}!`);
       } else {
         // WRONG ORDER!
         setShakeWrong(true);
         soundFx.playGentleRetry();
         recordTopicAttempt('reading_syllables', false, currentWord.word);
-        speakUzbek('Qayta urinib ko\'ring!');
+        speakUzbek('Qayta urinib köring!');
         setTimeout(() => {
           setShakeWrong(false);
           initWordPuzzle();
@@ -612,7 +620,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
       origin: { y: 0.5 },
     });
     const nextLvlData = BIG_WORDS_LEVELS[nextLvl % BIG_WORDS_LEVELS.length];
-    speakUzbek(`Yangi ${nextLvl + 1}-bosqich boshlandi! ${nextLvlData.title}!`);
+    speakUzbek(`Yangi ${nextLvl + 1}-bosqiç boşlandi! ${nextLvlData.title}!`);
   };
 
   // Previous Level
@@ -622,7 +630,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
       const prevLvl = currentLevelIdx - 1;
       setCurrentLevelIdx(prevLvl);
       setActiveWordIdx(0);
-      speakUzbek(`${prevLvl + 1}-bosqichga qaytdik!`);
+      speakUzbek(`${prevLvl + 1}-bosqiçga qaytdik!`);
     }
   };
 
@@ -664,7 +672,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
             }`}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Oldingi bosqich</span>
+            <span className="hidden sm:inline">Oldingi bosqiç</span>
           </button>
 
           <span className="bg-amber-100 text-amber-900 font-black text-xs px-3 py-1.5 rounded-xl border border-amber-300">
@@ -675,7 +683,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
             onClick={handleNextLevel}
             className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-black text-xs flex items-center gap-1 shadow-sm active:scale-95 cursor-pointer"
           >
-            <span>Keyingi bosqich (Qiyinroq) 🚀</span>
+            <span>Keyingi bosqiç (Qiyinroq) 🚀</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -685,7 +693,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
       <div className="bg-white/90 rounded-2xl p-2.5 sm:p-3 border border-indigo-100 mb-4 flex items-center gap-3 shadow-xs">
         <div className="flex items-center gap-1 text-indigo-700 font-black text-xs shrink-0">
           <Award className="w-4 h-4 text-indigo-500" />
-          <span>O'zlashtirildi: {completedInLevel} / {words.length} ta so'z</span>
+          <span>Özlaştirildi: {completedInLevel} / {words.length} ta söz</span>
         </div>
         <div className="flex-1 bg-indigo-100 rounded-full h-3 overflow-hidden">
           <div
@@ -712,7 +720,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
 
           {/* Word Counter */}
           <div className="absolute top-3.5 left-3.5 bg-black/20 text-white font-black text-xs px-3 py-1 rounded-full border border-white/30 backdrop-blur-xs">
-            So'z: {activeWordIdx + 1} / {words.length}
+            Söz: {activeWordIdx + 1} / {words.length}
           </div>
 
           {/* Star Reward Badge */}
@@ -751,13 +759,13 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
             className="my-1 px-5 py-1.5 rounded-full bg-white text-slate-800 font-black text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-md hover:bg-amber-50 active:scale-95 cursor-pointer transition-all"
           >
             <Volume2 className="w-4 h-4 text-orange-500 fill-orange-500" />
-            <span>O'qib berish 🔊</span>
+            <span>Öqib beriş 🔊</span>
           </button>
 
           {/* Interactive Letter Builder Slots */}
           <div className="mt-4 mb-3">
             <p className="text-xs sm:text-sm text-white/90 font-bold mb-2">
-              Harflarni ketma-ket bosib so'zni yig'ing:
+              Harflarni ketma-ket bosib sözni yiğing:
             </p>
 
             <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap min-h-[56px]">
@@ -806,7 +814,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
             <div className="my-3 p-3 bg-emerald-500/90 text-white rounded-2xl border-2 border-white shadow-lg flex items-center justify-center gap-2 animate-bounce-gentle">
               <CheckCircle2 className="w-5 h-5 text-white" />
               <span className="font-black text-sm sm:text-base">
-                Ajoyib! "{currentWord.word}" so'zini to'g'ri yig'dingiz! 🎉
+                Ajoyib! "{currentWord.word}" sözini töğri yiğdingiz! 🎉
               </span>
             </div>
           )}
@@ -838,7 +846,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
               onClick={handleNextWord}
               className="px-5 py-2 rounded-2xl bg-white hover:bg-amber-50 text-slate-900 font-black text-xs sm:text-sm flex items-center gap-1.5 shadow-lg active:scale-95 cursor-pointer transition-transform"
             >
-              <span>{activeWordIdx < words.length - 1 ? 'Keyingi so\'z' : 'Keyingi bosqich 🚀'}</span>
+              <span>{activeWordIdx < words.length - 1 ? 'Keyingi söz' : 'Keyingi bosqiç 🚀'}</span>
               <ArrowRight className="w-4 h-4 text-emerald-600" />
             </button>
           </div>
@@ -849,7 +857,7 @@ export const BigWordsProgressiveView: React.FC<BigWordsProgressiveViewProps> = (
       <div className="mt-6 bg-white/95 rounded-3xl p-4 sm:p-6 border-2 border-indigo-200 shadow-md">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-black text-sm sm:text-base text-slate-800 flex items-center gap-2">
-            <span>Ushbu bosqichdagi barcha so'zlar:</span>
+            <span>Uşbu bosqiçdagi barça sözlar:</span>
           </h3>
           <span className="text-xs font-black text-indigo-600">
             {completedInLevel} / {words.length} bajarildi

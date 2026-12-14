@@ -25,14 +25,14 @@ interface MatrixLevelConfig {
 const MATRIX_LEVELS: MatrixLevelConfig[] = [
   { level: 1, gridSize: 2, targetCount: 1, memorizeDurationMs: 2000, label: 'Juda oson (2x2)' },
   { level: 2, gridSize: 2, targetCount: 2, memorizeDurationMs: 2000, label: 'Oson (2x2)' },
-  { level: 3, gridSize: 3, targetCount: 2, memorizeDurationMs: 2200, label: 'Boshlang\'ich (3x3)' },
-  { level: 4, gridSize: 3, targetCount: 3, memorizeDurationMs: 2200, label: 'O\'rta (3x3)' },
+  { level: 3, gridSize: 3, targetCount: 2, memorizeDurationMs: 2200, label: 'Boşlanğiç (3x3)' },
+  { level: 4, gridSize: 3, targetCount: 3, memorizeDurationMs: 2200, label: 'Örta (3x3)' },
   { level: 5, gridSize: 3, targetCount: 4, memorizeDurationMs: 2200, label: 'Diqqat (3x3)' },
   { level: 6, gridSize: 4, targetCount: 3, memorizeDurationMs: 2300, label: 'Katta maydon (4x4)' }, // Exact level from user screenshot
   { level: 7, gridSize: 4, targetCount: 4, memorizeDurationMs: 2400, label: 'Usta (4x4)' },
-  { level: 8, gridSize: 4, targetCount: 5, memorizeDurationMs: 2500, label: 'Kuchli (4x4)' },
+  { level: 8, gridSize: 4, targetCount: 5, memorizeDurationMs: 2500, label: 'Kuçli (4x4)' },
   { level: 9, gridSize: 4, targetCount: 6, memorizeDurationMs: 2600, label: 'Super (4x4)' },
-  { level: 10, gridSize: 5, targetCount: 6, memorizeDurationMs: 2700, label: 'Chempion (5x5)' },
+  { level: 10, gridSize: 5, targetCount: 6, memorizeDurationMs: 2700, label: 'Çempion (5x5)' },
 ];
 
 const getMatrixLevelConfig = (idx: number): MatrixLevelConfig => {
@@ -46,7 +46,7 @@ const getMatrixLevelConfig = (idx: number): MatrixLevelConfig => {
     gridSize: 5,
     targetCount: targets,
     memorizeDurationMs: Math.max(2800 - extra * 50, 1600),
-    label: `Cheksiz Zukko (${idx + 1}-bosqich, 5x5)`,
+    label: `Çeksiz Zukko (${idx + 1}-bosqiç, 5x5)`,
   };
 };
 
@@ -156,7 +156,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
           }
         }
 
-        speakUzbek("Barakalla! To'g'ri topdingiz!");
+        speakUzbek("Barakalla! Töğri topdingiz!");
 
         // ⚡ AVTOMATIK KEYINGI QIYINROQ BOSQICHGA O'TISH
         setAutoAdvanceSec(2);
@@ -201,7 +201,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
 
   const handleVoicePrompt = () => {
     soundFx.playClick();
-    speakUzbek(`Yonib o'chgan ${config.targetCount} ta katakchani eslab qoling va xotiradan bosing!`);
+    speakUzbek(`Yonib öçgan ${config.targetCount} ta katakçani eslab qoling va xotiradan bosing!`);
   };
 
   // Cell dimension class based on gridSize
@@ -244,7 +244,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
               <button
                 onClick={handleVoicePrompt}
                 className="p-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 transition-transform active:scale-90 cursor-pointer"
-                title="Ovozli eshitish"
+                title="Ovozli eşitiş"
               >
                 <Volume2 className="w-4 h-4" />
               </button>
@@ -256,7 +256,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
             {userProfile && !isDualPlayer && (
               <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#090d19]/90 border border-amber-400/40 text-amber-300 font-black text-xs shadow-md">
                 <span>{userProfile.avatar}</span>
-                <span>{userProfile.firstName} ({userProfile.age} yosh)</span>
+                <span>{userProfile.firstName} ({userProfile.age} yoş)</span>
               </div>
             )}
             <div className="px-3 py-1.5 rounded-xl bg-[#090d19]/90 border border-white/20 text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-1">
@@ -303,7 +303,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
                       ? 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600'
                       : 'bg-slate-900/90 text-slate-600 border border-slate-800'
                   }`}
-                  title={`${lvl.level}-bosqich`}
+                  title={`${lvl.level}-bosqiç`}
                 >
                   {isPassed ? '✓' : lvl.level}
                 </button>
@@ -329,7 +329,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
             {phase === 'recall' && (
               <div className="text-sky-300 font-black text-xs sm:text-sm flex items-center gap-1.5 bg-sky-950/70 px-4 py-1 rounded-full border border-sky-500/40">
                 <span className="text-base">👆</span>
-                <span className="text-sky-200">Katakchalarni bosing</span>
+                <span className="text-sky-200">Katakçalarni bosing</span>
               </div>
             )}
             {phase === 'success' && (
@@ -430,7 +430,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
                   className="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 hover:from-amber-500 text-white font-black text-base flex items-center gap-2 shadow-xl ring-3 ring-amber-300 animate-pulse transition-transform active:scale-95 cursor-pointer"
                   title="Keyingisi"
                 >
-                  <span>Keyingi qiyinroq bosqich</span>
+                  <span>Keyingi qiyinroq bosqiç</span>
                   <ArrowRight className="w-6 h-6" />
                   {autoAdvanceSec !== null && autoAdvanceSec > 0 && (
                     <span className="ml-1 px-2 py-0.5 rounded-full bg-white/25 text-xs font-black">
@@ -456,7 +456,7 @@ export const MemoryMatrixGame: React.FC<MemoryMatrixGameProps> = ({
               <button
                 onClick={handleRetryCurrent}
                 className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-400 hover:text-white flex items-center gap-1 border border-slate-700 transition-transform active:scale-95"
-                title="Qayta boshlash"
+                title="Qayta boşlaş"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>

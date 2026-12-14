@@ -44,29 +44,29 @@ export const AnimalCharacterGraphic: React.FC<AnimalCharacterGraphicProps> = ({
 
   // Mapping from emoji or alias to character type
   let charType = 'bunny';
-  if (normalized.includes('🦁') || normalized.includes('sher') || normalized.includes('arslon') || normalized.includes('lion')) {
+  if (normalized.includes('🦁') || normalized.includes('şer') || normalized.includes('sher') || normalized.includes('arslon') || normalized.includes('lion')) {
     charType = 'lion';
   } else if (normalized.includes('🐻') || normalized.includes('ayiq') || normalized.includes('bear')) {
     charType = 'bear';
   } else if (normalized.includes('🦊') || normalized.includes('tulki') || normalized.includes('fox')) {
     charType = 'fox';
-  } else if (normalized.includes('🐶') || normalized.includes('kuchuk') || normalized.includes('it') || normalized.includes('dog')) {
+  } else if (normalized.includes('🐶') || normalized.includes('kuçuk') || normalized.includes('kuchuk') || normalized.includes('it') || normalized.includes('dog')) {
     charType = 'puppy';
   } else if (normalized.includes('🐼') || normalized.includes('panda')) {
     charType = 'panda';
-  } else if (normalized.includes('🐱') || normalized.includes('mushuk') || normalized.includes('cat')) {
+  } else if (normalized.includes('🐱') || normalized.includes('muşuk') || normalized.includes('mushuk') || normalized.includes('cat')) {
     charType = 'kitty';
   } else if (normalized.includes('🐘') || normalized.includes('fil') || normalized.includes('elephant')) {
     charType = 'elephant';
   } else if (normalized.includes('🐵') || normalized.includes('maymun') || normalized.includes('monkey')) {
     charType = 'monkey';
-  } else if (normalized.includes('👦') || normalized.includes('bola') || normalized.includes('o\'g\'il') || normalized.includes('boy')) {
+  } else if (normalized.includes('👦') || normalized.includes('bola') || normalized.includes('öğil') || normalized.includes("o'g'il") || normalized.includes('boy')) {
     charType = 'boy';
   } else if (normalized.includes('👧') || normalized.includes('qiz') || normalized.includes('girl')) {
     charType = 'girl';
   } else if (normalized.includes('🐮') || normalized.includes('sigir') || normalized.includes('cow')) {
     charType = 'cow';
-  } else if (normalized.includes('🐑') || normalized.includes('qo\'y') || normalized.includes('sheep')) {
+  } else if (normalized.includes('🐑') || normalized.includes('qöy') || normalized.includes("qo'y") || normalized.includes('sheep')) {
     charType = 'sheep';
   } else if (normalized.includes('🐧') || normalized.includes('pingvin') || normalized.includes('penguin')) {
     charType = 'penguin';

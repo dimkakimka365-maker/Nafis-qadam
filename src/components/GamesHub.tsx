@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Play, User, Users } from 'lucide-react';
+import { Play, User, Users, Lock, ShieldCheck } from 'lucide-react';
 import { GameType, UserProfile } from '../types';
 import { DailyTaskId } from '../utils/dailyTasks';
 import { soundFx, speakUzbek, setDualArenaQuietSpeech, stopSpeech } from '../utils/audio';
@@ -25,6 +25,8 @@ interface GamesHubProps {
   onTaskProgress?: (taskId: DailyTaskId) => void;
   onAwardGift?: () => void;
   onOpenProfile?: () => void;
+  isTimeLimitLocked?: boolean;
+  onRequestUnlockTime?: () => void;
 }
 
 interface GameCardConfig {
@@ -42,47 +44,47 @@ interface GameCardConfig {
 const ALL_GAMES: GameCardConfig[] = [
   {
     id: 'coloring',
-    title: "Rasm Bo'yash",
+    title: "Rasm Böyaş",
     emoji: '🎨',
     cardBgHex: '#10B981',
     cardShadowHex: '#059669',
     textShadowHex: '#064E3B',
     starsReward: 3,
     dualTargetScore: 3,
-    voiceIntro: "Rasm bo'yash o'yini! Rangsiz rasmlarni har xil chiroyli ranglarga bo'yaymiz!",
+    voiceIntro: "Rasm böyaş öyini! Rangsiz rasmlarni har xil çiroyli ranglarga böyaymiz!",
   },
   {
     id: 'sorting',
-    title: 'Saralash',
+    title: 'Saralaş',
     emoji: '🧺',
     cardBgHex: '#FF6B9D',
     cardShadowHex: '#C83B6B',
     textShadowHex: '#7B1136',
     starsReward: 3,
     dualTargetScore: 6,
-    voiceIntro: "Saralash o'yini! Har xil narsalarni ajratib, o'z savatchasiga joylaymiz!",
+    voiceIntro: "Saralaş öyini! Har xil narsalarni ajratib, öz savatçasiga joylaymiz!",
   },
   {
     id: 'picture_quiz',
-    title: 'Topishmoqlar',
+    title: 'Topişmoqlar',
     emoji: '🌟',
     cardBgHex: '#54D66E',
     cardShadowHex: '#24A640',
     textShadowHex: '#0F5E22',
     starsReward: 3,
     dualTargetScore: 8,
-    voiceIntro: 'Qiziqarli topishmoqlar! Savollarga javob beramiz!',
+    voiceIntro: 'Qiziqarli topişmoqlar! Savollarga javob beramiz!',
   },
   {
     id: 'odd_one_out',
-    title: 'Ortiqchasini Top',
+    title: 'Ortiqçasini Top',
     emoji: '🔍',
     cardBgHex: '#42DDF2',
     cardShadowHex: '#16B4CA',
     textShadowHex: '#096976',
     starsReward: 2,
     dualTargetScore: 8,
-    voiceIntro: "Ortiqchasini top! Mos kelmaydigan rasmni ko'rsat!",
+    voiceIntro: "Ortiqçasini top! Mos kelmaydigan rasmni körsat!",
   },
   {
     id: 'memory',
@@ -93,29 +95,29 @@ const ALL_GAMES: GameCardConfig[] = [
     textShadowHex: '#7A3606',
     starsReward: 2,
     dualTargetScore: 5,
-    voiceIntro: 'Juftini top! Bir xil kartalarni ochamiz!',
+    voiceIntro: 'Juftini top! Bir xil kartalarni oçamiz!',
   },
   {
     id: 'pattern',
-    title: 'Shaklni Yasa',
+    title: 'Şaklni Yasa',
     emoji: '🎯',
     cardBgHex: '#FFB82E',
     cardShadowHex: '#D18A08',
     textShadowHex: '#784A00',
     starsReward: 3,
     dualTargetScore: 6,
-    voiceIntro: 'Shaklni yasa! Namunaga qarab teramiz!',
+    voiceIntro: 'Şaklni yasa! Namunaga qarab teramiz!',
   },
   {
     id: 'memory_matrix',
-    title: 'Xotira Chiroqlari',
+    title: 'Xotira Çiroqlari',
     emoji: '🧠',
     cardBgHex: '#388DFF',
     cardShadowHex: '#1764D1',
     textShadowHex: '#0D3D8A',
     starsReward: 3,
     dualTargetScore: 6,
-    voiceIntro: "Xotira chiroqlari! Yonib o'chgan kataklarni eslab qol!",
+    voiceIntro: "Xotira çiroqlari! Yonib öçgan kataklarni eslab qol!",
   },
   {
     id: 'visual_sequence',
@@ -126,7 +128,7 @@ const ALL_GAMES: GameCardConfig[] = [
     textShadowHex: '#4C1B8A',
     starsReward: 2,
     dualTargetScore: 6,
-    voiceIntro: 'Qatorni top! Yetishmayotgan rasmni topamiz!',
+    voiceIntro: 'Qatorni top! Yetişmayotgan rasmni topamiz!',
   },
   {
     id: 'writing',
@@ -137,7 +139,7 @@ const ALL_GAMES: GameCardConfig[] = [
     textShadowHex: '#3A2891',
     starsReward: 3,
     dualTargetScore: 6,
-    voiceIntro: "Harf va sonlarni yozish va o'qishni o'rganamiz!",
+    voiceIntro: "Harf va sonlarni yoziş va öqişni örganamiz!",
   },
 ];
 
@@ -148,6 +150,8 @@ export const GamesHub: React.FC<GamesHubProps> = ({
   userProfile,
   onTaskProgress,
   onAwardGift,
+  isTimeLimitLocked = false,
+  onRequestUnlockTime,
 }) => {
   const [activeGame, setActiveGame] = useState<GameType | null>(null);
   const [playerMode, setPlayerMode] = useState<1 | 2>(1);
@@ -160,17 +164,43 @@ export const GamesHub: React.FC<GamesHubProps> = ({
     };
   }, []);
 
+  // Immediately exit any open game if the daily time limit expires
+  useEffect(() => {
+    if (isTimeLimitLocked && activeGame !== null) {
+      setDualArenaQuietSpeech(false);
+      stopSpeech();
+      setActiveGame(null);
+    }
+  }, [isTimeLimitLocked, activeGame]);
+
   const handleGameEarnStars = (amount: number) => {
     onEarnStars(amount);
     onTaskProgress?.('games');
   };
 
+  const AUTO_SPEAKING_GAMES = new Set<GameType>([
+    'writing',
+    'memory',
+    'odd_one_out',
+    'sorting',
+    'picture_quiz',
+  ]);
+
   const handleStartGame = (game: GameCardConfig) => {
+    if (isTimeLimitLocked) {
+      soundFx.playGentleRetry();
+      speakUzbek("Bugungi vaqt tugadi! Öyinlar qulflandi!");
+      onRequestUnlockTime?.();
+      return;
+    }
+
     soundFx.playClick();
     setActiveGame(game.id);
     if (playerMode === 1) {
       setDualArenaQuietSpeech(false);
-      speakUzbek(game.voiceIntro);
+      if (!AUTO_SPEAKING_GAMES.has(game.id)) {
+        speakUzbek(game.voiceIntro);
+      }
     } else {
       setDualArenaQuietSpeech(true);
     }
@@ -318,10 +348,10 @@ export const GamesHub: React.FC<GamesHubProps> = ({
   };
 
   // Active game view: supports both 1-player and 2-player simultaneous competition
-  if (activeGame !== null) {
+  if (activeGame !== null && !isTimeLimitLocked) {
     const activeMeta = ALL_GAMES.find((g) => g.id === activeGame) || {
       id: activeGame,
-      title: activeGame === 'size_compare' ? 'Katta-Kichik' : 'Sanash',
+      title: activeGame === 'size_compare' ? 'Katta-Kiçik' : 'Sanaş',
       emoji: activeGame === 'size_compare' ? '📏' : '🔢',
       starsReward: 2,
       dualTargetScore: 6,
@@ -407,34 +437,84 @@ export const GamesHub: React.FC<GamesHubProps> = ({
           </div>
         </div>
 
+        {/* Time Limit Lock Banner */}
+        {isTimeLimitLocked && (
+          <div className="mb-5 bg-white/95 border border-rose-200 rounded-2xl p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-700 shrink-0">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm sm:text-base font-black text-slate-900">
+                  Bugungi vaqt tugadi — öyinlar qulflandi
+                </p>
+                <p className="text-xs font-semibold text-slate-600">
+                  Ertaga yana davom etamiz yoki ota-ona ruxsati bilan vaqt qöşing.
+                </p>
+              </div>
+            </div>
+            {onRequestUnlockTime && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playClick();
+                  onRequestUnlockTime();
+                }}
+                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4 text-amber-300" />
+                <span>Ota-ona ruxsati</span>
+              </button>
+            )}
+          </div>
+        )}
+
         {/* 3D Tactile Games Grid (Claymorphic Style) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3 sm:gap-5 md:gap-6">
           {displayedGames.map((game) => (
             <button
               key={game.id}
               id={`btn-game-${game.id}`}
+              aria-disabled={isTimeLimitLocked}
               onClick={() => handleStartGame(game)}
               style={{
                 backgroundColor: game.cardBgHex,
-                boxShadow: `0 10px 0px ${game.cardShadowHex}, 0 16px 22px rgba(0,0,0,0.22)`,
+                boxShadow: isTimeLimitLocked
+                  ? `0 6px 0px ${game.cardShadowHex}`
+                  : `0 10px 0px ${game.cardShadowHex}, 0 16px 22px rgba(0,0,0,0.22)`,
               }}
-              className="group relative rounded-[28px] sm:rounded-[34px] p-4 sm:p-6 flex flex-col items-center justify-between border-2 border-white/60 transition-all duration-150 transform hover:-translate-y-1 hover:brightness-105 active:translate-y-2 active:brightness-95 select-none overflow-hidden cursor-pointer"
+              className={`group relative rounded-[28px] sm:rounded-[34px] p-4 sm:p-6 flex flex-col items-center justify-between border-2 border-white/60 transition-all duration-150 select-none overflow-hidden ${
+                isTimeLimitLocked
+                  ? 'opacity-65 grayscale-[30%] cursor-not-allowed'
+                  : 'transform hover:-translate-y-1 hover:brightness-105 active:translate-y-2 active:brightness-95 cursor-pointer'
+              }`}
             >
               {/* Top glossy reflection rim */}
               <div className="absolute inset-x-4 top-1 h-3 bg-gradient-to-b from-white/40 to-transparent rounded-full pointer-events-none" />
 
-              {/* Top-Right Star Pill Badge */}
-              <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-white rounded-full px-2 sm:px-2.5 py-0.5 shadow-sm flex items-center gap-1 border border-amber-100/60 z-10">
-                <span className="text-amber-500 text-xs sm:text-sm">⭐</span>
-                <span className="text-amber-600 font-black text-xs sm:text-sm tracking-tight tabular-nums">
-                  +{game.starsReward}
-                </span>
-              </div>
+              {/* Top-Right Star Pill Badge or Lock */}
+              {isTimeLimitLocked ? (
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-slate-900/85 text-white rounded-full px-2.5 py-1 shadow-sm flex items-center gap-1 z-10 text-xs font-bold">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Qulflangan</span>
+                </div>
+              ) : (
+                <div className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-white rounded-full px-2 sm:px-2.5 py-0.5 shadow-sm flex items-center gap-1 border border-amber-100/60 z-10">
+                  <span className="text-amber-500 text-xs sm:text-sm">⭐</span>
+                  <span className="text-amber-600 font-black text-xs sm:text-sm tracking-tight tabular-nums">
+                    +{game.starsReward}
+                  </span>
+                </div>
+              )}
 
               {/* Giant 3D Toy Emoji Visual */}
-              <div className="w-full flex items-center justify-center my-2 sm:my-3 filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)] group-hover:scale-110 group-active:scale-95 transition-transform duration-200">
+              <div
+                className={`w-full flex items-center justify-center my-2 sm:my-3 filter drop-shadow-[0_8px_14px_rgba(0,0,0,0.25)] transition-transform duration-200 ${
+                  isTimeLimitLocked ? '' : 'group-hover:scale-110 group-active:scale-95'
+                }`}
+              >
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/25 backdrop-blur-xs border-2 border-white/60 flex items-center justify-center text-5xl sm:text-6xl shadow-inner">
-                  {game.emoji}
+                  {isTimeLimitLocked ? '🔒' : game.emoji}
                 </div>
               </div>
 
@@ -448,10 +528,19 @@ export const GamesHub: React.FC<GamesHubProps> = ({
                 {game.title}
               </h3>
 
-              {/* Bottom Pill Button: "O'ynash" */}
-              <div className="w-auto px-4 sm:px-6 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center gap-1.5 text-slate-800 font-black text-xs sm:text-sm group-hover:bg-amber-50 group-active:scale-95 transition-all whitespace-nowrap">
-                <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 shrink-0" />
-                <span>{playerMode === 2 ? '2 Bola' : "O'ynash"}</span>
+              {/* Bottom Pill Button: "O'ynash" or "Vaqt tugadi" */}
+              <div className="w-auto px-4 sm:px-6 py-1 sm:py-1.5 rounded-full bg-white shadow-[0_3px_8px_rgba(0,0,0,0.18)] flex items-center justify-center gap-1.5 text-slate-800 font-black text-xs sm:text-sm whitespace-nowrap">
+                {isTimeLimitLocked ? (
+                  <>
+                    <Lock className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                    <span className="text-rose-700">Vaqt tugadi</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-500 fill-orange-500 shrink-0" />
+                    <span>{playerMode === 2 ? '2 Bola' : "Öynaş"}</span>
+                  </>
+                )}
               </div>
             </button>
           ))}

@@ -1420,16 +1420,21 @@ export const ThreeDCardGraphic: React.FC<ThreeDCardGraphicProps> = ({ cardId, em
       const rawTarget = (emoji || baseId || cardId).toLowerCase();
       const isBird =
         baseId.startsWith('bird-') ||
+        rawTarget.includes('quş') ||
         rawTarget.includes('qush') ||
         rawTarget.includes('burgut') ||
         rawTarget.includes('tovus') ||
+        rawTarget.includes('boyquş') ||
         rawTarget.includes('boyqush') ||
+        rawTarget.includes('qaldirğ') ||
         rawTarget.includes('qaldirg') ||
         rawTarget.includes('kakku') ||
         rawTarget.includes('laylak') ||
         rawTarget.includes('flamingo') ||
         rawTarget.includes('parrot') ||
+        rawTarget.includes('oqquş') ||
         rawTarget.includes('oqqush') ||
+        rawTarget.includes('tuyaquş') ||
         rawTarget.includes('tuyaqush') ||
         (emoji && ['🦅', '🦚', '🦉', '🐦', '🪶', '🪽', '🦩', '🦜', '🦢', '🐧', '🦆'].includes(emoji));
 
@@ -1449,16 +1454,16 @@ export const ThreeDCardGraphic: React.FC<ThreeDCardGraphicProps> = ({ cardId, em
 
       // 3. Check if it's an animal handled specifically by AnimalCharacterGraphic
       const isKnownAnimalGraphic =
-        rawTarget.includes('sher') || rawTarget.includes('lion') || rawTarget.includes('🦁') ||
+        rawTarget.includes('şer') || rawTarget.includes('sher') || rawTarget.includes('lion') || rawTarget.includes('🦁') ||
         rawTarget.includes('ayiq') || rawTarget.includes('bear') || rawTarget.includes('🐻') ||
         rawTarget.includes('tulki') || rawTarget.includes('fox') || rawTarget.includes('🦊') ||
-        rawTarget.includes('kuchuk') || rawTarget.includes('dog') || rawTarget.includes('🐶') ||
-        rawTarget.includes('mushuk') || rawTarget.includes('cat') || rawTarget.includes('🐱') ||
+        rawTarget.includes('kuçuk') || rawTarget.includes('kuchuk') || rawTarget.includes('dog') || rawTarget.includes('🐶') ||
+        rawTarget.includes('muşuk') || rawTarget.includes('mushuk') || rawTarget.includes('cat') || rawTarget.includes('🐱') ||
         rawTarget.includes('fil') || rawTarget.includes('elephant') || rawTarget.includes('🐘') ||
         rawTarget.includes('maymun') || rawTarget.includes('monkey') || rawTarget.includes('🐵') ||
         rawTarget.includes('panda') || rawTarget.includes('🐼') ||
         rawTarget.includes('sigir') || rawTarget.includes('cow') || rawTarget.includes('🐮') ||
-        rawTarget.includes('qo\'y') || rawTarget.includes('sheep') || rawTarget.includes('🐑') ||
+        rawTarget.includes('qöy') || rawTarget.includes('qo\'y') || rawTarget.includes('sheep') || rawTarget.includes('🐑') ||
         rawTarget.includes('pingvin') || rawTarget.includes('penguin') || rawTarget.includes('🐧') ||
         rawTarget.includes('quyon') || rawTarget.includes('rabbit') || rawTarget.includes('bunny') || rawTarget.includes('🐰');
 

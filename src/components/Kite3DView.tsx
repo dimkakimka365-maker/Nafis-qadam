@@ -368,12 +368,12 @@ export const Kite3DView: React.FC<Kite3DViewProps> = ({ className, onInteractive
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       className={`relative w-full h-[360px] sm:h-[420px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-none select-none ${className || ''}`}
-      title="Uchar Varrakni 3D formatda aylantiring yoki bosing!"
+      title="Uçar Varrakni 3D formatda aylantiring yoki bosing!"
     >
       {/* Subtle wind hint badge on hover */}
       {isHovered && (
         <div className="absolute bottom-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-white/90 text-xs font-semibold pointer-events-none transition-opacity animate-fade-in">
-          Aylantirish uchun suring 🖐️
+          Aylantiriş uçun suring 🖐️
         </div>
       )}
     </div>

@@ -3,8 +3,8 @@ import { VisualSequencePuzzle } from '../types';
 export const VISUAL_SEQUENCES: VisualSequencePuzzle[] = [
   {
     id: 'seq-1',
-    title: 'Qaysi meva yetishmayapti?',
-    voicePrompt: 'Qatorga diqqat bilan qarang. Bo\'sh joyga qaysi meva tushishi kerak?',
+    title: 'Qaysi meva yetişmayapti?',
+    voicePrompt: 'Qatorga diqqat bilan qarang. Böş joyga qaysi meva tuşişi kerak?',
     grid: ['🍎', '🍌', '🍎', null],
     options: [
       { id: '1', emoji: '🍌', isCorrect: true },
@@ -23,31 +23,31 @@ export const VISUAL_SEQUENCES: VisualSequencePuzzle[] = [
       { id: '2', emoji: '🔵', isCorrect: false },
       { id: '3', emoji: '🟢', isCorrect: false },
     ],
-    explanation: 'Ajoyib! Sariq rang to\'g\'ri javob!',
+    explanation: 'Ajoyib! Sariq rang töğri javob!',
   },
   {
     id: 'seq-3',
-    title: 'Shakllar qatori',
-    voicePrompt: 'Doira, kvadrat, doira va keyingi shakl qaysi?',
+    title: 'Şakllar qatori',
+    voicePrompt: 'Doira, kvadrat, doira va keyingi şakl qaysi?',
     grid: ['⭕', '🟩', '⭕', null],
     options: [
       { id: '1', emoji: '🟩', isCorrect: true },
       { id: '2', emoji: '🔺', isCorrect: false },
       { id: '3', emoji: '⭐', isCorrect: false },
     ],
-    explanation: 'Barakalla! Kvadrat shakli tushishi kerak edi!',
+    explanation: 'Barakalla! Kvadrat şakli tuşişi kerak edi!',
   },
   {
     id: 'seq-4',
-    title: 'Katta va kichik hayvonlar',
-    voicePrompt: 'Kuchukcha, filcha, kuchukcha va...?',
+    title: 'Katta va kiçik hayvonlar',
+    voicePrompt: 'Kuçukça, filça, kuçukça va...?',
     grid: ['🐶', '🐘', '🐶', null],
     options: [
       { id: '1', emoji: '🐘', isCorrect: true },
       { id: '2', emoji: '🐜', isCorrect: false },
       { id: '3', emoji: '🐱', isCorrect: false },
     ],
-    explanation: 'Juda to\'g\'ri! Filcha bo\'lishi kerak!',
+    explanation: 'Juda töğri! Filça bölişi kerak!',
   },
   {
     id: 'seq-5',
@@ -64,38 +64,38 @@ export const VISUAL_SEQUENCES: VisualSequencePuzzle[] = [
   {
     id: 'seq-6',
     title: 'Kun va Tun navbati',
-    voicePrompt: 'Quyosh, oy, yulduz, quyosh, oy va keyin...?',
+    voicePrompt: 'Quyoş, oy, yulduz, quyoş, oy va keyin...?',
     grid: ['☀️', '🌙', '⭐', '☀️', '🌙', null],
     options: [
       { id: '1', emoji: '⭐', isCorrect: true },
       { id: '2', emoji: '☁️', isCorrect: false },
       { id: '3', emoji: '☀️', isCorrect: false },
     ],
-    explanation: 'Barakalla! Quyosh va oydan keyin miltillagan yulduzcha keladi!',
+    explanation: 'Barakalla! Quyoş va oydan keyin miltillagan yulduzça keladi!',
   },
   {
     id: 'seq-7',
     title: 'Hajmlar qonuniyati',
-    voicePrompt: 'Kichik toshbaqa, o\'rtacha toshbaqa, katta fil va yana...?',
+    voicePrompt: 'Kiçik toşbaqa, örtaça toşbaqa, katta fil va yana...?',
     grid: ['🐢', '🐢', '🐘', '🐢', '🐢', null],
     options: [
       { id: '1', emoji: '🐘', isCorrect: true },
       { id: '2', emoji: '🐜', isCorrect: false },
       { id: '3', emoji: '🐢', isCorrect: false },
     ],
-    explanation: 'Juda zukko! Ikkita toshbaqadan keyin ulkan filcha keladi!',
+    explanation: 'Juda zukko! Ikkita toşbaqadan keyin ulkan filça keladi!',
   },
   {
     id: 'seq-8',
     title: 'Geometrik ritm',
-    voicePrompt: 'Doira, uchburchak, doira, uchburchak va...?',
+    voicePrompt: 'Doira, uçburçak, doira, uçburçak va...?',
     grid: ['🔵', '🔺', '🔵', '🔺', null],
     options: [
       { id: '1', emoji: '🔵', isCorrect: true },
       { id: '2', emoji: '⬛', isCorrect: false },
       { id: '3', emoji: '🟡', isCorrect: false },
     ],
-    explanation: 'Ofarin! Navbat yana ko\'k doirachaga keldi!',
+    explanation: 'Ofarin! Navbat yana kök doiraçaga keldi!',
   },
   {
     id: 'seq-9',
@@ -107,7 +107,7 @@ export const VISUAL_SEQUENCES: VisualSequencePuzzle[] = [
       { id: '2', emoji: '🍎', isCorrect: false },
       { id: '3', emoji: '🍌', isCorrect: false },
     ],
-    explanation: 'Ajoyib mantiqiy fikrlash! Yana ko\'k meva tushishi kerak!',
+    explanation: 'Ajoyib mantiqiy fikrlaş! Yana kök meva tuşişi kerak!',
   },
 ];
 
@@ -124,7 +124,7 @@ export function getEndlessSequence(index: number): VisualSequencePuzzle {
       grid: ['🍓', '🍋', '🍉', '🍓', '🍋', null],
       correct: '🍉',
       wrongs: ['🍌', '🍇'],
-      explanation: 'Ofarin! Qatorda tarvuz tushishi kerak edi!',
+      explanation: 'Ofarin! Qatorda tarvuz tuşişi kerak edi!',
     },
     {
       title: 'Transport mantiqi',
@@ -132,23 +132,23 @@ export function getEndlessSequence(index: number): VisualSequencePuzzle {
       grid: ['✈️', '🚁', '🚆', '✈️', '🚁', null],
       correct: '🚆',
       wrongs: ['🚗', '🚲'],
-      explanation: 'Barakalla! Poyezd ketma-ketlikni to\'ldiradi!',
+      explanation: 'Barakalla! Poyezd ketma-ketlikni töldiradi!',
     },
     {
-      title: 'Yurakchalar rangi',
-      prompt: 'Qizil yurak, sariq yurak, yashil yurak va yana qizil, sariq...?',
+      title: 'Yurakçalar rangi',
+      prompt: 'Qizil yurak, sariq yurak, yaşil yurak va yana qizil, sariq...?',
       grid: ['❤️', '💛', '💚', '❤️', '💛', null],
       correct: '💚',
       wrongs: ['💜', '💙'],
-      explanation: 'Ofarin! Yashil yurakcha qatordagi to\'g\'ri javob!',
+      explanation: 'Ofarin! Yaşil yurakça qatordagi töğri javob!',
     },
     {
       title: 'Harakat va sport',
-      prompt: 'Futbol to\'pi, basketbol to\'pi, tennis to\'pi va yana futbol, basketbol...?',
+      prompt: 'Futbol töpi, basketbol töpi, tennis töpi va yana futbol, basketbol...?',
       grid: ['⚽', '🏀', '🎾', '⚽', '🏀', null],
       correct: '🎾',
       wrongs: ['⚾', '🏈'],
-      explanation: 'Ajoyib zukkolik! Tennis to\'pi qatorni yakunlaydi!',
+      explanation: 'Ajoyib zukkolik! Tennis töpi qatorni yakunlaydi!',
     },
   ];
 
@@ -167,7 +167,7 @@ export function getEndlessSequence(index: number): VisualSequencePuzzle {
 
   return {
     id: `seq-endless-${index}`,
-    title: `${index + 1}-bosqich: ${item.title}`,
+    title: `${index + 1}-bosqiç: ${item.title}`,
     voicePrompt: item.prompt,
     grid: item.grid,
     options,
@@ -193,7 +193,7 @@ export const COLOR_MATRIX_PUZZLES: ColorMatrixPuzzle[] = [
   },
   {
     id: 'col-2',
-    name: 'Kamalak Chiziqlari',
+    name: 'Kamalak Çiziqlari',
     targetColors: [
       ['#EF4444', '#EF4444', '#EF4444'],
       ['#EAB308', '#EAB308', '#EAB308'],
@@ -202,7 +202,7 @@ export const COLOR_MATRIX_PUZZLES: ColorMatrixPuzzle[] = [
   },
   {
     id: 'col-3',
-    name: 'To\'rt Rangli Katakcha',
+    name: 'Tört Rangli Katakça',
     targetColors: [
       ['#EF4444', '#EAB308', '#22C55E'],
       ['#3B82F6', '#EC4899', '#8B5CF6'],

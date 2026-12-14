@@ -35,7 +35,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
     soundFx.playClick();
-    onUpdateUserName(nameInput.trim() || 'Kichkintoy');
+    onUpdateUserName(nameInput.trim() || 'Kiçkintoy');
     setSavedNotice(true);
     setTimeout(() => setSavedNotice(false), 2000);
   };
@@ -61,7 +61,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
           </div>
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900">
-              Ota-onalar va Murabbiylar Bo'limi
+              Ota-onalar va Murabbiylar Bölimi
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 font-medium">
               Maxsus ta'lim, metodik tavsiyalar va sozlamalar
@@ -75,7 +75,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
           <div className="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
             <h3 className="text-sm font-black text-indigo-950 flex items-center gap-2 mb-2">
               <User className="w-4 h-4 text-indigo-600" />
-              <span>O'quvchi (bola)ning ismi</span>
+              <span>Öquvçi (bola)ning ismi</span>
             </h3>
             <form onSubmit={handleSaveName} className="flex gap-2">
               <input
@@ -89,7 +89,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
                 type="submit"
                 className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs transition-colors shrink-0"
               >
-                Saqlash
+                Saqlaş
               </button>
             </form>
             {savedNotice && (
@@ -103,7 +103,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
             <h3 className="text-sm font-black text-slate-900 flex items-center gap-2 mb-3">
               <Settings2 className="w-4 h-4 text-amber-500" />
-              <span>Ovozli Yordamchi va Qulaylik Sozlamalari</span>
+              <span>Ovozli Yordamçi va Qulaylik Sozlamalari</span>
             </h3>
 
             <div className="space-y-3 text-xs sm:text-sm">
@@ -112,7 +112,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
                 <div className="flex items-center gap-1">
                   {[
                     { label: 'Sekin', val: 0.7 },
-                    { label: 'O\'rtacha', val: 0.85 },
+                    { label: 'Örtaça', val: 0.85 },
                     { label: 'Oddiy', val: 1.0 },
                   ].map((speed) => (
                     <button
@@ -131,7 +131,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700">Shrift kattaligi:</span>
+                <span className="font-bold text-slate-700">Şrift kattaligi:</span>
                 <div className="flex items-center gap-1">
                   {[
                     { label: 'Oddiy', val: 'normal' },
@@ -159,43 +159,43 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
           <div>
             <h3 className="text-base font-black text-slate-900 flex items-center gap-2 mb-3">
               <Lightbulb className="w-5 h-5 text-amber-500" />
-              <span>Aqliy Rivojlanishda Defektologik Tavsiyalar</span>
+              <span>Aqliy Rivojlanişda Defektologik Tavsiyalar</span>
             </h3>
 
             <div className="space-y-2.5">
               <div className="p-3 rounded-2xl bg-amber-50/70 border border-amber-200">
                 <h4 className="font-black text-amber-950 text-xs sm:text-sm">
-                  1. Doimiy ijobiy rag'batlantirish va mehr
+                  1. Doimiy ijobiy rağbatlantiriş va mehr
                 </h4>
                 <p className="text-xs text-amber-900/80 mt-1 leading-relaxed">
-                  Bola xato qilgan taqdirda ham hech qachon "yomon", "noto'g'ri" demang. Faqatgina "Yana bir bor urinib ko'ramiz, sen albatta uddalaysan!" deb dalda bering.
+                  Bola xato qilgan taqdirda ham heç qaçon "yomon", "notöğri" demang. Faqatgina "Yana bir bor urinib köramiz, sen albatta uddalaysan!" deb dalda bering.
                 </p>
               </div>
 
               <div className="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200">
                 <h4 className="font-black text-emerald-950 text-xs sm:text-sm">
-                  2. Qisqa vaqt oralig'ida mashg'ulot (10-15 daqiqa)
+                  2. Qisqa vaqt oraliğida maşğulot (10-15 daqiqa)
                 </h4>
                 <p className="text-xs text-emerald-900/80 mt-1 leading-relaxed">
-                  Aqliy rivojlanishida kechikish bo'lgan bolalar tez toliqadi. Kuniga 2-3 marta 10-15 daqiqadan shug'ullanish, 1 soatlik uzluksiz darsdan ancha samaraliroq.
+                  Aqliy rivojlanişida keçikiş bölgan bolalar tez toliqadi. Kuniga 2-3 marta 10-15 daqiqadan şuğullaniş, 1 soatlik uzluksiz darsdan ança samaraliroq.
                 </p>
               </div>
 
               <div className="p-3 rounded-2xl bg-blue-50/70 border border-blue-200">
                 <h4 className="font-black text-blue-950 text-xs sm:text-sm">
-                  3. Darslarni kundalik hayot bilan bog'lang
+                  3. Darslarni kundalik hayot bilan boğlang
                 </h4>
                 <p className="text-xs text-blue-900/80 mt-1 leading-relaxed">
-                  Masalan, platformada "Qizil olma" mavzusini o'rganganingizdan so'ng, oshxonadan haqiqiy olmani olib, qo'liga bering, hidlatib ko'ring va rangini takrorlang.
+                  Masalan, platformada "Qizil olma" mavzusini örganganingizdan söng, oşxonadan haqiqiy olmani olib, qöliga bering, hidlatib köring va rangini takrorlang.
                 </p>
               </div>
 
               <div className="p-3 rounded-2xl bg-purple-50/70 border border-purple-200">
                 <h4 className="font-black text-purple-950 text-xs sm:text-sm">
-                  4. Sensor va eshitish yordami
+                  4. Sensor va eşitiş yordami
                 </h4>
                 <p className="text-xs text-purple-900/80 mt-1 leading-relaxed">
-                  Har bir dars va savolda "Ovozli tinglash" tugmasi mavjud. Bolaning so'zlarni eshitishi va talaffuzini eslab qolishi uchun tugmalardan faol foydalaning.
+                  Har bir dars va savolda "Ovozli tinglaş" tugmasi mavjud. Bolaning sözlarni eşitişi va talaffuzini eslab qolişi uçun tugmalardan faol foydalaning.
                 </p>
               </div>
             </div>
@@ -209,12 +209,12 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
                 className="text-xs font-bold text-slate-500 hover:text-rose-600 flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Natijalar va yulduzchalarni yangidan boshlash</span>
+                <span>Natijalar va yulduzçalarni yangidan boşlaş</span>
               </button>
             ) : (
               <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200">
                 <p className="text-xs font-bold text-rose-800">
-                  Haqiqatan ham barcha natijalarni tozalab, yangidan boshlamoqchimisiz?
+                  Haqiqatan ham barça natijalarni tozalab, yangidan boşlamoqçimisiz?
                 </p>
                 <div className="flex gap-2 mt-2">
                   <button
@@ -231,7 +231,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
                     onClick={() => setShowResetConfirm(false)}
                     className="px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs"
                   >
-                    Bekor qilish
+                    Bekor qiliş
                   </button>
                 </div>
               </div>
@@ -248,7 +248,7 @@ export const ParentGuideModal: React.FC<ParentGuideModalProps> = ({
             }}
             className="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm"
           >
-            Tushundim, Rahmat
+            Tuşundim, Rahmat
           </button>
         </div>
       </div>

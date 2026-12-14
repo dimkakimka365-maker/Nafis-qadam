@@ -86,10 +86,10 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
       confetti({ particleCount: 60, spread: 70, origin: { y: 0.65 } });
       setScore((prev) => prev + 1);
       onEarnStars(2);
-      speakUzbek(`Barakalla! To'g'ri topdingiz!`);
+      speakUzbek(`Barakalla! Töğri topdingiz!`);
     } else {
       soundFx.playGentleRetry();
-      speakUzbek(`Yana bir bor urinib ko'ramiz!`);
+      speakUzbek(`Yana bir bor urinib köramiz!`);
     }
   };
 
@@ -136,16 +136,16 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                 {childFullName}
               </h3>
               <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">
-                {age} yosh
+                {age} yoş
               </span>
               <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs">
-                {ageGroup === 'junior' && "🧸 Kichkintoylar guruhi (3-4 yosh)"}
-                {ageGroup === 'middle' && "🎨 Bog'cha / Tayyorlov (5-6 yosh)"}
-                {ageGroup === 'senior' && "🚀 Maktab davri (7+ yosh)"}
+                {ageGroup === 'junior' && "🧸 Kiçkintoylar guruhi (3-4 yoş)"}
+                {ageGroup === 'middle' && "🎨 Boğça / Tayyorlov (5-6 yoş)"}
+                {ageGroup === 'senior' && "🚀 Maktab davri (7+ yoş)"}
               </span>
             </div>
             <p className="text-xs text-slate-500 font-medium line-clamp-1 mt-0.5">
-              {userProfile?.bio ? `🎯 ${userProfile.bio}` : "Testlar bolajonning yoshiga qarab avtomatik moslashtirildi"}
+              {userProfile?.bio ? `🎯 ${userProfile.bio}` : "Testlar bolajonning yoşiga qarab avtomatik moslaştirildi"}
             </p>
           </div>
         </div>
@@ -158,7 +158,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
           className="px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-black text-xs flex items-center gap-1.5 transition-transform active:scale-95 shrink-0"
         >
           <Edit3 className="w-4 h-4 text-amber-600" />
-          <span>Profil & Yoshni o'zgartirish</span>
+          <span>Profil & Yoşni özgartiriş</span>
         </button>
       </div>
 
@@ -240,7 +240,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
           }`}
         >
           <span className="text-lg">🌟</span>
-          <span>Topishmoqlar</span>
+          <span>Topişmoqlar</span>
           {ageGroup === 'junior' && (
             <span className="text-[10px] bg-emerald-300 text-emerald-950 font-black px-1.5 py-0.5 rounded-md shadow-xs">
               Tavsiya ⭐
@@ -293,7 +293,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                   Barakalla, {userProfile?.firstName || userName}! 🌟
                 </h2>
                 <p className="text-slate-600 font-bold text-base mt-1">
-                  Siz {age} yosh uchun tayyorlangan barcha rasmli savollarni zo'r bajardingiz!
+                  Siz {age} yoş uçun tayyorlangan barça rasmli savollarni zör bajardingiz!
                 </p>
 
                 <div className="my-6 p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 inline-block">
@@ -309,14 +309,14 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                     className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-500 text-white font-black text-base flex items-center justify-center gap-2 shadow-md transition-transform active:scale-95"
                   >
                     <Award className="w-5 h-5" />
-                    <span>Diplomni Ko'rish 📜</span>
+                    <span>Diplomni Köriş 📜</span>
                   </button>
                   <button
                     onClick={handleRestart}
                     className="px-6 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-base flex items-center justify-center gap-2 transition-transform active:scale-95"
                   >
                     <RotateCcw className="w-5 h-5" />
-                    <span>Boshidan Boshlash</span>
+                    <span>Boşidan Boşlaş</span>
                   </button>
                 </div>
               </div>
@@ -360,7 +360,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                     className="mt-3 px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 active:scale-95 transition-transform"
                   >
                     <Volume2 className="w-4 h-4 text-amber-600" />
-                    <span>Ovozli eshitish 🔊</span>
+                    <span>Ovozli eşitiş 🔊</span>
                   </button>
                 )}
 
@@ -396,7 +396,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                     {isCorrect ? (
                       <div className="flex flex-col items-center">
                         <span className="text-emerald-700 font-black text-lg mb-3">
-                          🎉 Barakalla, to'g'ri topdingiz! ⭐ +2
+                          🎉 Barakalla, töğri topdingiz! ⭐ +2
                         </span>
                         <button
                           onClick={handleNext}
@@ -407,7 +407,7 @@ export const TestQuiz: React.FC<TestQuizProps> = ({
                       </div>
                     ) : (
                       <p className="text-rose-600 font-black text-sm">
-                        Boshqa javobni sinab ko'ring! Qaytadan bosing. 💡
+                        Boşqa javobni sinab köring! Qaytadan bosing. 💡
                       </p>
                     )}
                   </div>

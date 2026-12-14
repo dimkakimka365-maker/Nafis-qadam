@@ -4,20 +4,20 @@
  */
 export async function processGalleryImage(file: File, maxSize = 320): Promise<string> {
   if (!file.type.startsWith('image/')) {
-    throw new Error('Faqat rasm fayllarini yuklash mumkin!');
+    throw new Error('Faqat rasm fayllarini yuklaş mumkin!');
   }
 
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
 
     reader.onerror = () => {
-      reject(new Error('Rasmni o‘qishda xatolik yuz berdi.'));
+      reject(new Error('Rasmni öqişda xatolik yuz berdi.'));
     };
 
     reader.onload = () => {
       const img = new Image();
       img.onerror = () => {
-        reject(new Error('Rasm formatini yuklab bo‘lmadi.'));
+        reject(new Error('Rasm formatini yuklab bölmadi.'));
       };
 
       img.onload = () => {

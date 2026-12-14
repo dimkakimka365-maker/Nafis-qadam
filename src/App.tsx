@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SectionType, UserProfile } from './types';
 import { Header } from './components/Header';
 import { Navigation } from './components/Navigation';
@@ -17,6 +17,7 @@ import { UserProfileModal } from './components/UserProfileModal';
 import { DailyTasksModal } from './components/DailyTasksModal';
 import { GiftRewardModal } from './components/GiftRewardModal';
 import { GiftChestModal } from './components/GiftChestModal';
+import { DailyTimeLimitOverlay } from './components/DailyTimeLimitOverlay';
 import {
   DailyTasksState,
   DailyTaskId,
@@ -25,9 +26,19 @@ import {
   getDailyTasksProgress,
 } from './utils/dailyTasks';
 import { GiftItem, AwardResult, awardKidGift, getTotalGiftsCount } from './utils/gifts';
-import { soundFx, speakUzbek } from './utils/audio';
+import { soundFx, speakUzbek, stopSpeech, isDualArenaQuietSpeech } from './utils/audio';
 import { playProfileWelcomeVoice, playAchievementVoice } from './utils/encouragementAudio';
 import { getActiveProfile, saveProfile, switchActiveProfile } from './utils/profileStorage';
+import {
+  StoredDailyTimeRecord,
+  computeDailyTimeStatus,
+  formatDurationMMSS,
+  getLocalDateKey,
+  grantBonusMinutes,
+  readStoredDailyTime,
+  writeStoredDailyTime,
+} from './utils/dailyTimeLimit';
+import { AlertTriangle, Clock } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import candyBg from './assets/images/fairytale_candy_castle_1788798177338.jpg';
 import skyBg from './assets/images/kids_magical_sky_1788786010838.jpg';
@@ -106,6 +117,143 @@ export default function App() {
 
   const dailyProgress = getDailyTasksProgress(dailyTasksState);
 
+  const activeProfileId = userProfile?.id || 'default';
+  const activeChildAge = userProfile?.age ?? 5;
+
+  const [dailyTimeRecord, setDailyTimeRecord] = useState<StoredDailyTimeRecord>(() =>
+    readStoredDailyTime(userProfile?.id || 'default')
+  );
+  const dailyTimeRecordRef = useRef<StoredDailyTimeRecord>(dailyTimeRecord);
+  dailyTimeRecordRef.current = dailyTimeRecord;
+  const isPageActiveRef = useRef<boolean>(
+    typeof document !== 'undefined' ? document.visibilityState === 'visible' : true
+  );
+
+  const dailyTimeStatus = computeDailyTimeStatus(
+    activeProfileId,
+    activeChildAge,
+    dailyTimeRecord
+  );
+
+  // Sync daily time record when switching child profiles
+  useEffect(() => {
+    const loaded = readStoredDailyTime(activeProfileId);
+    dailyTimeRecordRef.current = loaded;
+    setDailyTimeRecord(loaded);
+  }, [activeProfileId]);
+
+  // Active usage timer: counts only while page is visible/open, saves every second,
+  // freezes immediately on exit/background, and resumes strictly from remaining time.
+  useEffect(() => {
+    if (isInitialSetup || isProfileModalOpen) return;
+
+    isPageActiveRef.current = document.visibilityState === 'visible';
+
+    const flushRecord = () => {
+      writeStoredDailyTime(activeProfileId, dailyTimeRecordRef.current);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        isPageActiveRef.current = true;
+        const stored = readStoredDailyTime(activeProfileId);
+        const current = dailyTimeRecordRef.current;
+        if (stored.date !== current.date || stored.usedSeconds > current.usedSeconds) {
+          dailyTimeRecordRef.current = stored;
+          setDailyTimeRecord(stored);
+        }
+      } else {
+        isPageActiveRef.current = false;
+        flushRecord();
+      }
+    };
+
+    const handlePageHide = () => {
+      isPageActiveRef.current = false;
+      flushRecord();
+    };
+
+    const handlePageShow = () => {
+      isPageActiveRef.current = document.visibilityState === 'visible';
+      const stored = readStoredDailyTime(activeProfileId);
+      const current = dailyTimeRecordRef.current;
+      if (stored.date !== current.date || stored.usedSeconds > current.usedSeconds) {
+        dailyTimeRecordRef.current = stored;
+        setDailyTimeRecord(stored);
+      }
+    };
+
+    const timer = window.setInterval(() => {
+      if (!isPageActiveRef.current || document.visibilityState !== 'visible') return;
+
+      const today = getLocalDateKey();
+      const prev = dailyTimeRecordRef.current;
+      const base: StoredDailyTimeRecord =
+        prev.date === today
+          ? prev
+          : { date: today, usedSeconds: 0, bonusMinutes: 0, warnedTwoMin: false };
+
+      const statusBefore = computeDailyTimeStatus(activeProfileId, activeChildAge, base);
+      if (statusBefore.isLimitReached) {
+        return;
+      }
+
+      const nextUsed = base.usedSeconds + 1;
+      const remainingAfter = Math.max(0, statusBefore.totalAllowedSeconds - nextUsed);
+
+      let warnedTwoMin = Boolean(base.warnedTwoMin);
+      let shouldWarnTwoMin = false;
+      if (remainingAfter > 120) {
+        warnedTwoMin = false;
+      } else if (!warnedTwoMin && remainingAfter <= 120 && remainingAfter > 0) {
+        warnedTwoMin = true;
+        shouldWarnTwoMin = true;
+      }
+
+      const nextRecord: StoredDailyTimeRecord = {
+        ...base,
+        usedSeconds: nextUsed,
+        warnedTwoMin,
+      };
+
+      dailyTimeRecordRef.current = nextRecord;
+      setDailyTimeRecord(nextRecord);
+      writeStoredDailyTime(activeProfileId, nextRecord);
+
+      if (shouldWarnTwoMin && soundEnabled && !isDualArenaQuietSpeech()) {
+        speakUzbek("Diqqat! Bugungi dars va öyin vaqtingizdan ikki daqiqa qoldi!");
+      }
+
+      if (remainingAfter === 0) {
+        stopSpeech();
+        if (soundEnabled) {
+          soundFx.playGentleRetry();
+          speakUzbek("Bugungi vaqt tugadi! Közlaringizga dam bering!");
+        }
+      }
+    }, 1000);
+
+    window.addEventListener('beforeunload', handlePageHide);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('pageshow', handlePageShow);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('beforeunload', handlePageHide);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('pageshow', handlePageShow);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      flushRecord();
+    };
+  }, [activeProfileId, activeChildAge, isInitialSetup, isProfileModalOpen, soundEnabled]);
+
+  const handleGrantExtraMinutes = (minutes: number) => {
+    const updated = grantBonusMinutes(activeProfileId, minutes);
+    dailyTimeRecordRef.current = updated;
+    setDailyTimeRecord(updated);
+  };
+
   // Load remaining state if any
   useEffect(() => {
     try {
@@ -161,7 +309,7 @@ export default function App() {
           firstName: userName,
           lastName: '',
           age: 5,
-          bio: "Aqliy rivojlanish mashqlari",
+          bio: "Aqliy rivojlaniş maşqlari",
           avatar: newAvatar,
           createdAt: new Date().toISOString(),
         };
@@ -239,8 +387,8 @@ export default function App() {
     }
     speakUzbek(
       next === 'candy'
-        ? "Shirinlik qasri foni tanlandi!"
-        : "Sehrli havo sharlari foni tanlandi!"
+        ? "Şirinlik qasri foni tanlandi!"
+        : "Sehrli havo şarlari foni tanlandi!"
     );
   };
 
@@ -292,6 +440,7 @@ export default function App() {
         totalGifts={totalGifts}
         currentSection={currentSection}
         dailyCompletedCount={dailyProgress.completedCount}
+        timeStatus={dailyTimeStatus}
         onNavigateSection={setCurrentSection}
       />
 
@@ -299,7 +448,36 @@ export default function App() {
       <Navigation
         currentSection={currentSection}
         onSelectSection={setCurrentSection}
+        isGamesLocked={dailyTimeStatus.isLimitReached}
       />
+
+      {/* 2-Minute Remaining Warning Banner */}
+      {!isInitialSetup &&
+        !isProfileModalOpen &&
+        !dailyTimeStatus.isLimitReached &&
+        dailyTimeStatus.remainingSeconds > 0 &&
+        dailyTimeStatus.remainingSeconds <= 120 && (
+          <div className="max-w-5xl mx-auto w-full px-3 sm:px-4 mt-2">
+            <div
+              role="status"
+              aria-live="polite"
+              className="flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-amber-950 shadow-sm"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-8 h-8 rounded-xl bg-amber-200 text-amber-900 flex items-center justify-center shrink-0">
+                  <AlertTriangle className="w-4 h-4" />
+                </span>
+                <p className="text-xs sm:text-sm font-black leading-snug">
+                  Diqqat! Bugungi foydalaniş vaqtingizdan 2 daqiqa kam qoldi.
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-900 text-white text-xs sm:text-sm font-black tabular-nums whitespace-nowrap shrink-0">
+                <Clock className="w-3.5 h-3.5" />
+                <span>Qoldi: {formatDurationMMSS(dailyTimeStatus.remainingSeconds)}</span>
+              </div>
+            </div>
+          </div>
+        )}
 
       {/* Main Picture Content Views */}
       <main className="flex-1">
@@ -343,6 +521,7 @@ export default function App() {
               setIsInitialSetup(false);
               setIsProfileModalOpen(true);
             }}
+            isTimeLimitLocked={dailyTimeStatus.isLimitReached}
           />
         )}
       </main>
@@ -352,7 +531,7 @@ export default function App() {
         <div className="max-w-md mx-auto flex items-center justify-between text-xs sm:text-sm font-black text-slate-700">
           <div className="flex items-center gap-1.5">
             <span className="text-xl">🎈</span>
-            <span>Nafis Qadam — Bolalar uchun quvnoq ta'lim</span>
+            <span>Nafis Qadam — Bolalar uçun quvnoq ta'lim</span>
           </div>
           <button
             onClick={handleOpenDiplomaOrTasks}
@@ -363,7 +542,7 @@ export default function App() {
             }`}
             title={
               dailyProgress.isAllCompleted
-                ? 'Diplom tayyor! Ochish uchun bosing'
+                ? 'Diplom tayyor! Oçiş uçun bosing'
                 : `Kunlik vazifalar: ${dailyProgress.completedCount}/${dailyProgress.totalCount} (Diplom qulfi)`
             }
           >
@@ -426,6 +605,22 @@ export default function App() {
         isOpen={isGiftChestOpen}
         onClose={() => setIsGiftChestOpen(false)}
         onClaimBonusStar={() => handleEarnStars(1)}
+      />
+
+      {/* Age-Based Daily Time Limit Lock Overlay */}
+      <DailyTimeLimitOverlay
+        isOpen={
+          !isInitialSetup &&
+          !isProfileModalOpen &&
+          dailyTimeStatus.isLimitReached
+        }
+        childName={userName}
+        timeStatus={dailyTimeStatus}
+        onAddBonusMinutes={handleGrantExtraMinutes}
+        onSwitchProfile={() => {
+          setIsInitialSetup(false);
+          setIsProfileModalOpen(true);
+        }}
       />
     </div>
   );
